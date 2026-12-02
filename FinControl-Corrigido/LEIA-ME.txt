@@ -1,0 +1,44 @@
+FINCONTROL — VERSÃO INSTALÁVEL (PWA)
+
+O que está incluído:
+- index.html: seu sistema original, com apenas os metadados e o registro do service worker necessários ao PWA.
+- manifest.webmanifest: configura a instalação como aplicativo.
+- sw.js: guarda os arquivos principais para abertura posterior.
+- icons/: ícones do aplicativo.
+
+COMO COLOCAR NO CELULAR ANDROID
+1. Publique TODO o conteúdo desta pasta em um serviço de hospedagem HTTPS.
+   Importante: não abra o index.html diretamente pelo gerenciador de arquivos.
+2. Abra o endereço HTTPS publicado no Google Chrome do Android.
+3. No menu ⋮ do Chrome, toque em "Instalar app" ou "Adicionar à tela inicial".
+4. Confirme. O FinControl aparecerá na tela inicial e abrirá em janela própria.
+
+IMPORTANTE
+- A instalação PWA exige endereço HTTPS (ou localhost).
+- Os dados financeiros continuam no armazenamento local do navegador, como no arquivo original.
+- O cache permite abrir a estrutura principal depois da primeira visita, mas bibliotecas externas (como gráficos carregados por CDN) podem depender de internet.
+- Faça exportações de backup regularmente. Limpar os dados do navegador pode apagar os dados financeiros.
+- Esta pasta não cria uma conta, sincronização em nuvem nem hospedagem automaticamente.
+
+
+ATUALIZAÇÃO — CONTROLE DE CAIXA
+- Despesas novas começam como pendentes e não reduzem o saldo até serem marcadas como pagas.
+- Receitas com data futura ficam como "A receber" e só entram no saldo quando chegar a data prevista ou forem marcadas como recebidas.
+- O status pode ser alterado diretamente na lista de transações.
+- O painel de planejamento calcula saldo disponível, contas e faturas pendentes, limite semanal e média diária até o fim do mês.
+- Aportes em metas são considerados dinheiro reservado e reduzem o saldo disponível.
+
+
+ATUALIZAÇÃO — FINCONTROL AZUL / EXTRATOS
+- A aba Transações agora possui filtros separados: Todas, Pix, Débito e Crédito.
+- O extrato dos cartões permanece na aba Cartões, com compras e faturas vinculadas ao cartão.
+- Compras parceladas cadastradas com data inicial no passado marcam automaticamente as parcelas anteriores à data de hoje como histórico quitado. Essas parcelas não representam novas saídas de caixa.
+- Identidade visual atualizada para paleta azul.
+
+IMPORTANTE: faça backup pelo botão Exportar Dados antes de substituir a publicação. Os dados locais do navegador não são enviados junto com o ZIP.
+
+
+ATUALIZAÇÃO 3.0.1 — AUDITORIA E CORREÇÕES
+- Cartões e transações voltam a aparecer na tela; backup completo (inclui planejamento salarial, contas e patrimônio).
+- A cada publicação, aumente VERSION em sw.js e o <meta name="fincontrol-build"> no index.html.
+- Veja RELATORIO-TECNICO.md.

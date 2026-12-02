@@ -1,0 +1,11 @@
+# Netlify — o navegador sempre revalida o app e o service worker (evita JavaScript antigo depois de publicar).
+/
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+/manifest.webmanifest
+  Cache-Control: no-cache
+/icons/*
+  Cache-Control: public, max-age=86400
