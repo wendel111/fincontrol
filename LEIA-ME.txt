@@ -42,3 +42,12 @@ ATUALIZAÇÃO 3.0.1 — AUDITORIA E CORREÇÕES
 - Cartões e transações voltam a aparecer na tela; backup completo (inclui planejamento salarial, contas e patrimônio).
 - A cada publicação, aumente VERSION em sw.js e o <meta name="fincontrol-build"> no index.html.
 - Veja RELATORIO-TECNICO.md.
+
+
+ATUALIZAÇÃO 3.0.2 — PLANEJAMENTO FINANCEIRO MENSAL
+- Novo painel "Planejamento Financeiro" no Início, com seletor de mês (‹ ›), "Quanto vai sobrar no final do mês?", contas a pagar e faturas por cartão (Pendente / Parcialmente paga / Paga / Vencida) e botões "Marcar paga" / "Pagar fatura".
+- Projeção = saldo atual + receitas ainda não recebidas − contas e faturas pendentes até o fim do mês (fatura parcial entra só pelo restante; compra parcelada entra só pela parcela da fatura do mês).
+- Contas/faturas VENCIDAS de meses anteriores continuam sendo dívida e entram na projeção (linha "Pendências de meses anteriores").
+- Não há mudança de formato de dados: nenhum dado migrado, backup/restauração inalterados.
+- Substitui o painel antigo "Planejamento até o próximo mês".
+- Suba a pasta inteira; VERSION do sw.js e fincontrol-build já estão em 3.0.2.
