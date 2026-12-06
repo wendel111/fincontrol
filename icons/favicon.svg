@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-label="FinControl — carteira com barras coloridas">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#143760"/>
+      <stop offset="1" stop-color="#050E1C"/>
+    </linearGradient>
+    <linearGradient id="w1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2B5C92"/>
+      <stop offset="1" stop-color="#17385C"/>
+    </linearGradient>
+    <linearGradient id="w2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3B74AF"/>
+      <stop offset="1" stop-color="#23507F"/>
+    </linearGradient>
+    <linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F9BFF"/><stop offset="1" stop-color="#1F6DE0"/></linearGradient>
+    <linearGradient id="b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#0E9F6E"/></linearGradient>
+    <linearGradient id="b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD24A"/><stop offset="1" stop-color="#EAA000"/></linearGradient>
+    <linearGradient id="b4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A3D"/><stop offset="1" stop-color="#F26A0A"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <circle cx="512" cy="430" r="340" fill="#2F80FF" opacity=".10"/>
+  <g>
+    <rect x="268" y="330" width="102" height="300" rx="26" fill="url(#b1)"/>
+    <rect x="400" y="278" width="102" height="352" rx="26" fill="url(#b2)"/>
+    <rect x="532" y="222" width="102" height="408" rx="26" fill="url(#b3)"/>
+    <rect x="664" y="164" width="102" height="466" rx="26" fill="url(#b4)"/>
+  </g>
+  <rect x="168" y="438" width="688" height="332" rx="54" fill="url(#w1)" stroke="#5C94D1" stroke-width="7"/>
+  <rect x="168" y="398" width="688" height="118" rx="56" fill="url(#w2)" stroke="#5C94D1" stroke-width="7"/>
+  <rect x="198" y="468" width="628" height="272" rx="34" fill="none" stroke="#D6EAFF" stroke-opacity=".8" stroke-width="6" stroke-dasharray="13 12"/>
+  <line x1="206" y1="430" x2="818" y2="430" stroke="#D6EAFF" stroke-opacity=".6" stroke-width="5" stroke-dasharray="12 13"/>
+  <rect x="704" y="548" width="190" height="112" rx="40" fill="#EAF3FF" stroke="#ADD1ED" stroke-width="5"/>
+  <circle cx="846" cy="604" r="30" fill="#16385E"/>
+  <circle cx="846" cy="604" r="14" fill="#78B1EE"/>
+  <line x1="214" y1="470" x2="700" y2="470" stroke="#FFFFFF" stroke-opacity=".32" stroke-width="5" stroke-linecap="round"/>
+</svg>
