@@ -49,3 +49,20 @@ index.html (módulos app, backup, cards, goals, storage, transactions, ui, cards
 ## NÃO verificado
 - Aparência real dos gráficos (Chart.js vem de CDN e não carregou no ambiente de teste), Android real/Chrome instalado, ciclo de atualização do Service Worker, tema claro além do Planejamento, teclado virtual sobre formulários, acessibilidade com leitor de tela.
 - Limites: ao trocar o mês nas Análises, a aba Transações não é afetada (filtros independentes).
+
+---
+# 3.4.0 — Cartões (resumo técnico)
+## Alterações (localizadas sobre o 3.3.0)
+- index.html, módulo `modules/cards/format.js`: `inkFor` usava limiar de luminância 0,5 (texto branco em cores médias, ex.: âmbar, ~2:1). Novo `cardTones(hex)` escolhe o texto de maior contraste e calcula o fim do degradê (se afasta do texto, o contraste não cai). `inkFor` continua exportado.
+- `modules/cards/ui.js`: novo `cardVisual` (rótulo acessível, `role="radio"`, tabindex itinerante), `handleKeydown` (setas/Home/End/Enter/Espaço; setas nas abas), `selectCard` mantém o foco e rola até os detalhes só se ficarem fora da tela; abas com `role=tab/tabpanel`, botões com nome acessível, `aria-pressed` nas cores, erros com `role="alert"`.
+- CSS: bloco final "FinControl 3.4 — Cartões" (cartão, prévia como mini cartão, detalhes, foco visível, redução de movimento).
+- Não alterados: engine, service, formato dos dados, navegação, tema geral, personalização do nome.
+- Versão 3.4.0 em sw.js, meta `fincontrol-build` e `APP_VERSION`.
+## Verificado (Playwright/Chromium, dados de teste isolados, CDN bloqueada)
+- Criar cartão com cor (salvo com as mesmas chaves do original), editar nome/cor, prévia e cartão exibem a cor salva.
+- Troca de cartão por clique, setas, Home/End e Espaço; abas por clique e seta; pagar fatura (saldo −R$ 400) e reabrir (saldo restaurado); excluir: cancelar mantém, confirmar exclui e preserva as transações.
+- 360, 390, 430 e 1280 px, tema escuro e claro: sem rolagem horizontal e sem texto cortado nos cartões; sem erros de JS.
+- Contraste: mínimo 4,58:1 em 30.000 cores aleatórias; regras financeiras (testes anteriores) seguem passando.
+## NÃO verificado
+- Leitor de tela real (NVDA/TalkBack/VoiceOver); apenas atributos e navegação por teclado foram testados.
+- Android real e ciclo de atualização do Service Worker; backup/importação com a nova versão (nenhuma chave de dados mudou).

@@ -5,7 +5,7 @@
 //  - A cada publicação, aumente VERSION aqui E o <meta name="fincontrol-build"> no index.html.
 // IMPORTANTE: este arquivo NUNCA toca em localStorage (os dados financeiros ficam fora do cache) e só apaga
 // caches antigos do próprio FinControl (prefixo abaixo).
-const VERSION = "3.3.0";
+const VERSION = "3.4.0";
 const CACHE_PREFIX = "fincontrol-pwa-";
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const NETWORK_TIMEOUT_MS = 4000;

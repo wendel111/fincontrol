@@ -1306,7 +1306,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="theme-color" content="#060c17"><meta name="fincontrol-build" content="3.3.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
+    <meta name="theme-color" content="#060c17"><meta name="fincontrol-build" content="3.4.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -2151,6 +2151,69 @@ form{display:grid;gap:12px}
 [data-theme="light"] .payment-debito{color:#1749a6;background:#e9f0ff;border-color:#b7cbf7}
 [data-theme="light"] .payment-credito{color:#984600;background:#fff1df;border-color:#f3c38c}
 [data-theme="light"] .payment-dinheiro{color:#087a52;background:#e4f5ed;border-color:#a4dec2}
+/* ============================================================
+   FinControl 3.4 — Cartões: carteira digital (somente apresentação)
+   ============================================================ */
+.cm-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.cm-head h2{margin:0}
+.cm-head .cm-sub{margin:2px 0 0}
+.cm-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-bottom:18px}
+@media (min-width:640px){.cm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){.cm-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.cm-cell{min-width:0}
+.cm-card{
+  --cm-ink:#fff;position:relative;display:grid;gap:9px;min-width:0;padding:16px 16px 14px;border-radius:20px;overflow:hidden;cursor:pointer;
+  color:var(--cm-ink);border:1px solid color-mix(in srgb,var(--cm-ink) 22%,transparent);
+  background:linear-gradient(135deg,var(--cm-color,#2563eb),var(--cm-color-2,color-mix(in srgb,var(--cm-color,#2563eb) 60%,#071426)));
+  box-shadow:0 12px 26px color-mix(in srgb,var(--cm-color,#2563eb) 22%,transparent);
+  transition:transform .18s ease,box-shadow .18s ease;-webkit-tap-highlight-color:transparent;
+}
+.cm-card::after{content:"";position:absolute;width:150px;height:150px;right:-60px;bottom:-84px;border:1px solid color-mix(in srgb,var(--cm-ink) 22%,transparent);border-radius:50%;box-shadow:0 0 0 16px color-mix(in srgb,var(--cm-ink) 8%,transparent);pointer-events:none}
+.cm-card>*{position:relative;z-index:1}
+.cm-card:hover{transform:translateY(-2px)}
+.cm-card:focus{outline:none}
+.cm-card:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+.cm-card.is-selected{box-shadow:0 0 0 3px var(--text-primary),0 14px 30px color-mix(in srgb,var(--cm-color,#2563eb) 30%,transparent)}
+.cm-card-top{display:flex;align-items:center;gap:10px;min-width:0}
+.cm-card-name{flex:1;min-width:0;font-size:1.02rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-brand{flex:none;padding:4px 10px;border-radius:99px;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cm-ink);background:color-mix(in srgb,var(--cm-ink) 16%,transparent);border:1px solid color-mix(in srgb,var(--cm-ink) 28%,transparent)}
+.cm-check{position:absolute!important;top:12px;right:12px;display:none}
+.cm-avail small,.cm-card-foot small,.cm-used-line{opacity:1;color:var(--cm-ink)}
+.cm-avail small,.cm-card-foot small{display:block;font-size:.74rem;font-weight:500}
+.cm-avail strong{display:block;margin-top:1px;font-size:clamp(1.55rem,7.4vw,1.9rem);font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cm-bar{height:7px;border-radius:99px;background:color-mix(in srgb,var(--cm-ink) 24%,transparent);overflow:hidden}
+.cm-bar>div{height:100%;border-radius:99px;background:var(--cm-ink)}
+.cm-bar.is-warn>div{background:#fbbf24}.cm-bar.is-danger>div{background:#f87171}
+.cm-used-line{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;font-variant-numeric:tabular-nums}
+.cm-used-line span{min-width:0;overflow-wrap:anywhere}
+.cm-card-foot{display:flex;justify-content:space-between;gap:12px;padding-top:9px;border-top:1px solid color-mix(in srgb,var(--cm-ink) 26%,transparent)}
+.cm-card-foot>div{min-width:0}
+.cm-card-foot>div:last-child{text-align:right}
+.cm-card-foot b{display:block;font-size:.95rem;font-variant-numeric:tabular-nums}
+.cm-late b::after{content:" · vencida";font-weight:600}
+/* prévia do formulário = mini cartão */
+.cm-preview{--cm-ink:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:76px;padding:16px;border-radius:18px;color:var(--cm-ink);font-weight:800;font-size:1.02rem;
+  background:linear-gradient(135deg,var(--cm-color,#2563eb),var(--cm-color-2,color-mix(in srgb,var(--cm-color,#2563eb) 60%,#071426)));border:1px solid color-mix(in srgb,var(--cm-ink) 22%,transparent);box-shadow:0 10px 22px color-mix(in srgb,var(--cm-color,#2563eb) 22%,transparent)}
+.cm-preview>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm-preview .cm-brand{color:var(--cm-ink)}
+.cm-swatches{gap:10px}
+.cm-swatch{width:40px;height:40px;border-width:3px;outline:1px solid var(--border)}
+.cm-swatch:focus-visible,.cm-btn:focus-visible,.cm-tab:focus-visible,#cmf-color:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.cm-swatch.is-on{border-color:var(--text-primary);box-shadow:inset 0 0 0 2px var(--surface,#fff)}
+#cmf-color{width:40px;height:40px;padding:0;border:1px solid var(--border);border-radius:50%;background:none;cursor:pointer}
+.cm-errors{margin:0;padding:10px 14px 10px 28px;border-radius:12px;background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--text-primary);font-size:.88rem}
+/* detalhes: cabeçalho ligado ao cartão selecionado */
+.cm-detail{border-top-width:6px;overflow:hidden}
+.cm-detail-head{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:6px 10px}
+.cm-detail-head h3{min-width:0;overflow-wrap:anywhere}
+.cm-detail-head small{grid-column:2;margin:0}
+.cm-detail-actions{grid-column:1/-1;grid-row:auto;display:flex;gap:8px;margin-top:6px}
+.cm-detail-actions .cm-btn{flex:1;min-height:44px}
+@media (min-width:760px){.cm-detail-head{grid-template-columns:auto minmax(0,1fr) auto}.cm-detail-actions{grid-column:3;grid-row:1/span 2;margin:0}.cm-detail-actions .cm-btn{flex:none}}
+.cm-tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible}
+.cm-tab{flex:0 1 auto;min-height:40px}
+.cm-tab-body:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:12px}
+@media (prefers-reduced-motion:reduce){.cm-card,.cm-bar>div{transition:none}.cm-card:hover{transform:none}}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -4468,7 +4531,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.3.0";
+exports.APP_VERSION = "3.4.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -4945,6 +5008,7 @@ exports.monthLabel = monthLabel;
 exports.shortDate = shortDate;
 exports.statusInfo = statusInfo;
 exports.inkFor = inkFor;
+exports.cardTones = cardTones;
 const MONTHS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 function esc(value) {
     return String(value ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -4975,15 +5039,27 @@ function statusInfo(invoice) {
         return { label: "Paga em parte", css: "cm-st-closed" };
     return exports.STATUS[invoice.status] || exports.STATUS.aberta;
 }
-/** Cor do texto (claro/escuro) com contraste adequado sobre a cor do cartão. */
-function inkFor(hex) {
+function toRgb(hex) {
     const n = parseInt(String(hex).replace("#", ""), 16);
-    const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => {
-        const c = v / 255;
-        return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-    });
-    return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.5 ? "#0f172a" : "#ffffff";
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
 }
+function toHex(rgb) { return "#" + rgb.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, "0")).join(""); }
+function mixHex(a, b, t) { const x = toRgb(a), y = toRgb(b); return toHex(x.map((v, i) => v * (1 - t) + y[i] * t)); }
+function lum(hex) {
+    const [r, g, b] = toRgb(hex).map(v => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+function contrast(a, b) { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+/** Cor do texto e fim do degradê. Escolhe o texto (branco ou escuro) com o MAIOR contraste sobre a cor do cartão
+ *  (o degradê se afasta do texto, então o contraste só aumenta). Garante >= 4,5:1 para qualquer cor. */
+function cardTones(hex) {
+    const color = /^#[0-9a-fA-F]{6}$/.test(String(hex)) ? String(hex) : "#2563eb";
+    const dark = "#000000", light = "#ffffff";
+    const ink = contrast(light, color) >= contrast(dark, color) ? light : dark;
+    const end = ink === light ? mixHex(color, "#071426", 0.4) : mixHex(color, "#ffffff", 0.22);
+    return { ink, end, ratio: contrast(ink, color) };
+}
+function inkFor(hex) { return cardTones(hex).ink; }
 
 },
 "modules/cards/service.js":function(exports,require,module){"use strict";
@@ -5269,12 +5345,7 @@ function initCardsModule({ onChange: callback } = {}) {
         <div id="cm-detail"></div>
     `;
     root.addEventListener("click", handleClick);
-    root.addEventListener("keydown", event => {
-        const card = event.target.closest && event.target.closest('.cm-card[data-action="select-card"]');
-        if (!card || (event.key !== "Enter" && event.key !== " ")) return;
-        event.preventDefault();
-        selectCard(card.dataset.id);
-    });
+    root.addEventListener("keydown", handleKeydown);
     root.addEventListener("submit", handleSubmit);
     root.addEventListener("input", handleInput);
     root.addEventListener("change", handleInput);
@@ -5292,36 +5363,34 @@ function renderCardsModule() {
     renderDashboardCards();
 }
 /* ============================ grade de cartões ============================ */
+function toneStyle(color) {
+    const t = (0, format_js_1.cardTones)(color);
+    return `--cm-color:${(0, format_js_1.esc)(color)}; --cm-color-2:${t.end}; --cm-ink:${t.ink}`;
+}
 function cardVisual(o) {
     const { card, current, next } = o;
-    const ink = (0, format_js_1.inkFor)(card.color);
+    const selected = String(card.id) === String(state.selectedId);
     const pct = o.usagePercent;
     const level = pct >= 80 ? "is-danger" : pct >= 60 ? "is-warn" : "";
-    const dueText = next.hasDebt
-        ? `${(0, format_js_1.shortDate)(next.dueDate)}${next.overdue ? " · vencida" : ""}`
-        : `${(0, format_js_1.shortDate)(next.dueDate)}`;
+    const brand = cards_js_1.CARD_BRANDS[card.brand] || "Outro";
+    const dueText = (0, format_js_1.shortDate)(next.dueDate);
+    const label = `${card.name}, ${brand}. Limite disponível ${(0, money_js_1.formatBRL)(o.availableCents)} de ${(0, money_js_1.formatBRL)(o.limitCents)}, utilizado ${(0, money_js_1.formatBRL)(o.usedCents)}. Fatura atual ${(0, money_js_1.formatBRL)(current.totalCents)}. Próximo vencimento ${dueText}${next.overdue ? ", vencida" : ""}.${selected ? " Cartão selecionado." : ""}`;
     return `
-        <article class="cm-card ${String(card.id) === String(state.selectedId) ? "is-selected" : ""}"
-                 role="button" tabindex="0" aria-pressed="${String(card.id) === String(state.selectedId) ? "true" : "false"}"
-                 style="--cm-color:${(0, format_js_1.esc)(card.color)}; --cm-ink:${ink}" data-action="select-card" data-id="${(0, format_js_1.esc)(card.id)}">
+        <article class="cm-card ${selected ? "is-selected" : ""}" role="radio" aria-checked="${selected ? "true" : "false"}" tabindex="${selected ? "0" : "-1"}"
+                 aria-label="${(0, format_js_1.esc)(label)}" style="${toneStyle(card.color)}" data-action="select-card" data-id="${(0, format_js_1.esc)(card.id)}">
             <div class="cm-card-top">
                 <span class="cm-card-name">${(0, format_js_1.esc)(card.name)}</span>
-                <span class="cm-brand">${(0, format_js_1.esc)(cards_js_1.CARD_BRANDS[card.brand] || "Outro")}</span>
+                <span class="cm-brand">${(0, format_js_1.esc)(brand)}</span>
             </div>
-
             <div class="cm-avail">
                 <small>Limite disponível</small>
                 <strong>${(0, money_js_1.formatBRL)(o.availableCents)}</strong>
             </div>
-
-            <div class="cm-bar ${level}" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}">
-                <div style="width:${pct}%"></div>
-            </div>
+            <div class="cm-bar ${level}" aria-hidden="true"><div style="width:${pct}%"></div></div>
             <div class="cm-used-line">
-                <span>Utilizado ${(0, money_js_1.formatBRL)(o.usedCents)}</span>
-                <span>${pct.toFixed(0)}% de ${(0, money_js_1.formatBRL)(o.limitCents)}</span>
+                <span>Usado ${(0, money_js_1.formatBRL)(o.usedCents)}</span>
+                <span>de ${(0, money_js_1.formatBRL)(o.limitCents)}</span>
             </div>
-
             <div class="cm-card-foot">
                 <div><small>Fatura atual</small><b>${(0, money_js_1.formatBRL)(current.totalCents)}</b></div>
                 <div class="${next.overdue ? "cm-late" : ""}"><small>Próx. vencimento</small><b>${dueText}</b></div>
@@ -5333,9 +5402,12 @@ function renderGrid() {
     const grid = root.querySelector("#cm-grid");
     const list = service.selectors.overview((0, dates_js_1.todayISO)());
     if (!list.length) {
+        grid.removeAttribute("role");
         grid.innerHTML = `<div class="cm-empty">Nenhum cartão cadastrado. Toque em <b>+ Novo cartão</b> para começar.</div>`;
         return;
     }
+    grid.setAttribute("role", "radiogroup");
+    grid.setAttribute("aria-label", "Meus cartões. Use as setas para trocar de cartão.");
     grid.innerHTML = list.map(o => `<div class="cm-cell">${cardVisual(o)}</div>`).join("");
 }
 /* ============================ formulário ============================ */
@@ -5348,7 +5420,7 @@ function openForm(editingId = null) {
         <form id="cm-form" class="cm-form" novalidate>
             <h3>${card ? "Editar cartão" : "Novo cartão"}</h3>
 
-            <div class="cm-preview" id="cm-preview" style="--cm-color:${(0, format_js_1.esc)(values.color)}; --cm-ink:${(0, format_js_1.inkFor)(values.color)}">
+            <div class="cm-preview" id="cm-preview" role="img" aria-label="Prévia do cartão" style="${toneStyle(values.color)}">
                 <span id="cm-preview-name">${(0, format_js_1.esc)(values.name || "Nome do cartão")}</span>
                 <span class="cm-brand" id="cm-preview-brand">${(0, format_js_1.esc)(cards_js_1.CARD_BRANDS[values.brand] || "Outro")}</span>
             </div>
@@ -5380,14 +5452,14 @@ function openForm(editingId = null) {
                 <legend>Cor do cartão</legend>
                 <div class="cm-swatches">
                     ${cards_js_1.CARD_COLORS.map(c => `<button type="button" class="cm-swatch ${c.toLowerCase() === String(values.color).toLowerCase() ? "is-on" : ""}"
-                        style="background:${c}" data-action="pick-color" data-color="${c}" aria-label="Cor ${c}"></button>`).join("")}
+                        style="background:${c}" data-action="pick-color" data-color="${c}" aria-pressed="${c.toLowerCase() === String(values.color).toLowerCase() ? "true" : "false"}" aria-label="Cor ${c}"></button>`).join("")}
                     <input type="color" id="cmf-color" value="${(0, format_js_1.esc)(values.color)}" aria-label="Cor personalizada">
                 </div>
             </fieldset>
 
             ${card ? `<p class="cm-note">Alterar fechamento ou vencimento vale para as próximas compras. As compras já lançadas permanecem nas faturas em que foram registradas.</p>` : ""}
 
-            <ul class="cm-errors" id="cm-errors" hidden></ul>
+            <ul class="cm-errors" id="cm-errors" role="alert" hidden></ul>
 
             <div class="cm-form-actions">
                 <button type="submit" class="cm-btn cm-btn-primary">${card ? "Salvar alterações" : "Salvar cartão"}</button>
@@ -5418,11 +5490,13 @@ function updatePreview() {
     if (!preview)
         return;
     const v = readForm();
+    const tone = (0, format_js_1.cardTones)(v.color);
     preview.style.setProperty("--cm-color", v.color);
-    preview.style.setProperty("--cm-ink", (0, format_js_1.inkFor)(v.color));
+    preview.style.setProperty("--cm-color-2", tone.end);
+    preview.style.setProperty("--cm-ink", tone.ink);
     root.querySelector("#cm-preview-name").textContent = v.name.trim() || "Nome do cartão";
     root.querySelector("#cm-preview-brand").textContent = cards_js_1.CARD_BRANDS[v.brand] || "Outro";
-    root.querySelectorAll(".cm-swatch").forEach(s => s.classList.toggle("is-on", s.dataset.color.toLowerCase() === v.color.toLowerCase()));
+    root.querySelectorAll(".cm-swatch").forEach(s => { const on = s.dataset.color.toLowerCase() === v.color.toLowerCase(); s.classList.toggle("is-on", on); s.setAttribute("aria-pressed", on ? "true" : "false"); });
 }
 function handleSubmit(event) {
     if (event.target.id !== "cm-form")
@@ -5517,14 +5591,48 @@ async function reopenFlow(cardId, key) {
     (0, toast_js_1.showToast)(result.ok ? "Fatura reaberta." : result.reason, result.ok ? "success" : "error");
     onChange();
 }
-function selectCard(id, { scroll = false } = {}) {
+function handleKeydown(event) {
+    const card = event.target.closest && event.target.closest('.cm-card[data-action="select-card"]');
+    if (card) {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            return selectCard(card.dataset.id, { reveal: true });
+        }
+        const move = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+        const ids = [...root.querySelectorAll(".cm-card")].map(c => c.dataset.id);
+        if (move || event.key === "Home" || event.key === "End") {
+            event.preventDefault();
+            const at = ids.indexOf(card.dataset.id);
+            const next = event.key === "Home" ? 0 : event.key === "End" ? ids.length - 1 : (at + move + ids.length) % ids.length;
+            selectCard(ids[next]);
+        }
+        return;
+    }
+    const tab = event.target.closest && event.target.closest(".cm-tab");
+    if (tab && ["ArrowRight", "ArrowLeft", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        const keys = TABS.map(t => t[0]);
+        const at = keys.indexOf(state.tab);
+        const next = event.key === "Home" ? 0 : event.key === "End" ? keys.length - 1 : (at + (event.key === "ArrowRight" ? 1 : -1) + keys.length) % keys.length;
+        state.tab = keys[next];
+        renderDetail();
+        const el = root.querySelector(`#cm-tab-${state.tab}`);
+        if (el) el.focus();
+    }
+}
+function selectCard(id, { scroll = false, reveal = false } = {}) {
     state.selectedId = id;
     state.invoiceKey = null;
     state.tab = state.tab || "faturas";
     renderGrid();
     renderDetail();
-    if (scroll)
-        root.querySelector("#cm-detail").scrollIntoView({ behavior: "smooth", block: "start" });
+    const chosen = root.querySelector(".cm-card.is-selected");
+    if (chosen)
+        chosen.focus({ preventScroll: true });
+    const host = root.querySelector("#cm-detail");
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (scroll || (reveal && host.getBoundingClientRect().top > window.innerHeight * 0.8))
+        host.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
 }
 function handleClick(event) {
     const el = event.target.closest("[data-action]");
@@ -5536,7 +5644,7 @@ function handleClick(event) {
         case "cancel-form": return closeForm();
         case "edit-card": return openForm(id);
         case "delete-card": return deleteCardFlow(id);
-        case "select-card": return selectCard(id);
+        case "select-card": return selectCard(id, { reveal: true });
         case "open-detail": return selectCard(id, { scroll: true });
         case "pick-color":
             root.querySelector("#cmf-color").value = el.dataset.color;
@@ -5579,21 +5687,21 @@ function renderDetail() {
         proximas: renderUpcomingTab
     }[state.tab](card);
     host.innerHTML = `
-        <section class="cm-detail" style="--cm-color:${(0, format_js_1.esc)(card.color)}">
+        <section class="cm-detail" aria-labelledby="cm-detail-title" style="${toneStyle(card.color)}">
             <header class="cm-detail-head">
                 <span class="cm-dot"></span>
-                <h3>${(0, format_js_1.esc)(card.name)}</h3>
+                <h3 id="cm-detail-title">${(0, format_js_1.esc)(card.name)}</h3>
                 <small>Fecha dia ${card.closingDay} · vence dia ${card.dueDay}</small>
                 <div class="cm-detail-actions">
-                    <button type="button" class="cm-btn" data-action="edit-card" data-id="${(0, format_js_1.esc)(card.id)}">Editar cartão</button>
-                    <button type="button" class="cm-btn cm-btn-danger" data-action="delete-card" data-id="${(0, format_js_1.esc)(card.id)}">Excluir</button>
+                    <button type="button" class="cm-btn" data-action="edit-card" data-id="${(0, format_js_1.esc)(card.id)}" aria-label="Editar cartão ${(0, format_js_1.esc)(card.name)}">Editar cartão</button>
+                    <button type="button" class="cm-btn cm-btn-danger" data-action="delete-card" data-id="${(0, format_js_1.esc)(card.id)}" aria-label="Excluir cartão ${(0, format_js_1.esc)(card.name)}">Excluir</button>
                 </div>
             </header>
-            <nav class="cm-tabs" role="tablist">
-                ${TABS.map(([k, label]) => `<button type="button" role="tab" class="cm-tab ${state.tab === k ? "is-on" : ""}"
+            <nav class="cm-tabs" role="tablist" aria-label="Detalhes de ${(0, format_js_1.esc)(card.name)}">
+                ${TABS.map(([k, label]) => `<button type="button" role="tab" id="cm-tab-${k}" aria-selected="${state.tab === k ? "true" : "false"}" aria-controls="cm-panel" tabindex="${state.tab === k ? "0" : "-1"}" class="cm-tab ${state.tab === k ? "is-on" : ""}"
                     data-action="tab" data-tab="${k}">${label}</button>`).join("")}
             </nav>
-            <div class="cm-tab-body">${body}</div>
+            <div class="cm-tab-body" id="cm-panel" role="tabpanel" aria-labelledby="cm-tab-${state.tab}" tabindex="0">${body}</div>
         </section>
     `;
     if (state.tab === "compras")

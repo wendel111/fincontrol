@@ -70,3 +70,12 @@ ATUALIZAÇÃO 3.3.0 — CARTÕES, TEMA E IDENTIFICAÇÃO
 - A tela inicial pode exibir o nome definido em Ajustes > Personalizar início. O nome fica somente neste aparelho e não entra no backup financeiro.
 - VERSION do sw.js, fincontrol-build e APP_VERSION atualizados para 3.3.0.
 
+
+
+ATUALIZAÇÃO 3.4.0 — CARTÕES COMO CARTEIRA DIGITAL
+- Cartões redesenhados: nome e bandeira, limite disponível em destaque, barra de uso, valor usado, fatura atual e próximo vencimento, sem botões repetidos por cartão.
+- Selecionar um cartão (toque, clique ou teclado) abre/atualiza os detalhes; Editar e Excluir ficam na área de detalhes (a exclusão pede confirmação).
+- Cores salvas aparecem nos cartões, nos detalhes e na prévia do formulário. O texto sempre usa a cor (branco ou preto) de maior contraste, mínimo de 4,5:1 para qualquer cor escolhida. Antes, cores médias como âmbar recebiam texto branco com contraste ~2:1.
+- Acessibilidade: cartões são um grupo de opções (setas, Home e End trocam de cartão; Enter/Espaço selecionam), abas com setas, rótulos que resumem cada cartão, foco visível, cores do formulário com estado pressionado.
+- Sem mudança de cálculos nem de formato de dados; backups antigos continuam compatíveis.
+- VERSION do sw.js, fincontrol-build e APP_VERSION em 3.4.0.
