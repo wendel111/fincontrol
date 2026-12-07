@@ -62,3 +62,11 @@ ATUALIZAÇÃO 3.2.0 — INTERFACE MOBILE SIMPLIFICADA
 - Nenhuma chave de dados foi alterada: backups antigos continuam compatíveis e nada é migrado/apagado.
 - Filtro do mês das Análises é independente do filtro da aba Transações.
 - Suba a pasta inteira. VERSION do sw.js e fincontrol-build estão em 3.2.0.
+
+
+ATUALIZAÇÃO 3.3.0 — CARTÕES, TEMA E IDENTIFICAÇÃO
+- Cartões voltam a usar suas cores escolhidas, com seleção acessível por teclado e ações de edição/exclusão na área de detalhes.
+- Corrigido contraste do tema claro na navegação lateral e ajustados os estados coloridos.
+- A tela inicial pode exibir o nome definido em Ajustes > Personalizar início. O nome fica somente neste aparelho e não entra no backup financeiro.
+- VERSION do sw.js, fincontrol-build e APP_VERSION atualizados para 3.3.0.
+

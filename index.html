@@ -1306,7 +1306,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="theme-color" content="#060c17"><meta name="fincontrol-build" content="3.2.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
+    <meta name="theme-color" content="#060c17"><meta name="fincontrol-build" content="3.3.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -1461,7 +1461,7 @@ main{width:100%;max-width:1180px;margin:0 auto}
     top:0;right:auto;bottom:0;left:0;width:268px;
     padding:26px 16px 20px;
     border-top:0;border-right:1px solid var(--border);
-    background:linear-gradient(180deg,rgba(17,31,52,.92),rgba(10,18,32,.96));
+    background:linear-gradient(180deg,var(--surface-raised),var(--surface));
     backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   }
   .brand{
@@ -1489,7 +1489,7 @@ main{width:100%;max-width:1180px;margin:0 auto}
   .sidebar-foot{
     display:flex;align-items:flex-start;gap:10px;margin-top:auto;
     padding:14px;border:1px solid var(--border);border-radius:16px;
-    background:rgba(9,17,30,.55);
+    background:var(--surface-muted);
   }
   .privacy-dot{
     width:9px;height:9px;margin-top:5px;border-radius:50%;flex:none;
@@ -1905,8 +1905,18 @@ form{display:grid;gap:12px}
 .cm-head h2,.gm-head h2{font-size:20px;font-weight:750;letter-spacing:-.02em}
 .cm-sub,.gm-sub{font-size:12px;color:var(--text-secondary);line-height:1.5}
 .cm-grid,.gm-grid{gap:12px}
-.cm-card,.gm-card{border-radius:16px;box-shadow:none;background:var(--surface-muted)}
-.cm-card:hover{transform:none;border-color:var(--border-strong)}
+.gm-card{border-radius:16px;box-shadow:none;background:var(--surface-muted)}
+.cm-card{
+  position:relative;overflow:hidden;border-radius:20px;padding:20px;
+  color:var(--cm-ink,#fff);
+  background:linear-gradient(135deg,var(--cm-color,#2563eb),color-mix(in srgb,var(--cm-color,#2563eb) 58%,#071426));
+  border:1px solid color-mix(in srgb,var(--cm-ink,#fff) 22%,transparent);
+  box-shadow:0 16px 32px color-mix(in srgb,var(--cm-color,#2563eb) 24%,transparent);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+}
+.cm-card::after{content:"";position:absolute;width:150px;height:150px;right:-58px;bottom:-86px;border:1px solid color-mix(in srgb,var(--cm-ink,#fff) 24%,transparent);border-radius:50%;box-shadow:0 0 0 16px color-mix(in srgb,var(--cm-ink,#fff) 5%,transparent),0 0 0 32px color-mix(in srgb,var(--cm-ink,#fff) 4%,transparent);pointer-events:none}
+.cm-card:hover{transform:translateY(-2px);box-shadow:0 20px 38px color-mix(in srgb,var(--cm-color,#2563eb) 30%,transparent)}
+.cm-card.is-selected{border-color:color-mix(in srgb,var(--cm-ink,#fff) 72%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--cm-ink,#fff) 18%,transparent),0 20px 38px color-mix(in srgb,var(--cm-color,#2563eb) 30%,transparent)}
 .cm-btn,.gm-btn{min-height:40px;border-radius:11px;font-size:12.5px}
 .cm-btn-primary,.gm-btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
 .cm-form,.gm-form,.gm-panel{border-radius:16px;background:var(--surface-muted)}
@@ -1919,6 +1929,12 @@ form{display:grid;gap:12px}
 .cm-dash-main small,.cm-dash-limit small{font-size:10.5px;color:var(--text-secondary)}
 .cm-dash-limit{text-align:right;flex:none}
 .cm-dash-limit b{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+.cm-detail-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px}
+.cm-detail-head small{grid-column:2;margin:0;color:var(--text-secondary)}
+.cm-detail-actions{grid-column:3;grid-row:1 / span 2;display:flex;gap:8px;align-items:center}
+.cm-detail-actions .cm-btn{width:auto;min-height:40px}
+.cm-detail-actions .cm-btn-danger{color:var(--danger)}
+@media(max-width:520px){.cm-detail-head{grid-template-columns:auto minmax(0,1fr)}.cm-detail-actions{grid-column:1/-1;grid-row:auto}.cm-detail-actions .cm-btn{flex:1}}
 
 /* ------------------------------------------------ planning */
 .pl-hero{border-radius:16px;background:var(--surface-muted)}
@@ -1964,7 +1980,7 @@ form{display:grid;gap:12px}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
 @media print{.app-sidebar,#theme-toggle,.quick-actions{display:none!important}.app-main{margin:0;padding:0}}
-/* FinControl 3.2.0 — layout mobile-first (Início, Planejamento, Análises, Mais) */
+/* FinControl 3.3.0 — layout mobile-first (Início, Planejamento, Análises, Mais) */
 .nav-side-only{display:none!important}
 @media (min-width:1024px){.nav-side-only{display:flex!important}.nav-more-only,.back-more{display:none!important}}
 .back-more{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:40px;margin:0 0 12px;padding:0 14px 0 10px;border:0;border-radius:12px;background:var(--surface-muted);color:var(--text-primary);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
@@ -2123,6 +2139,18 @@ form{display:grid;gap:12px}
 #dashboard-section #home-root>*{grid-column:1/-1!important}
 #dashboard-section .home-balance{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;text-align:left}
 #dashboard-section .home-balance>*{grid-column:1;min-width:0}
+.profile-name-label{font-size:12px;font-weight:650;color:var(--text-primary)}
+.profile-name-row{align-items:stretch}
+.profile-name-input{flex:2 1 190px;min-width:0;min-height:46px;padding:0 13px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text-primary);font:500 14px Inter,system-ui,sans-serif}
+.profile-name-row button{flex:1 1 130px!important;background:var(--primary)!important;border-color:var(--primary)!important;color:#fff!important}
+@media(max-width:1023px){.app-sidebar{background:color-mix(in srgb,var(--surface) 94%,transparent)}.app-nav{gap:4px}.nav-btn{min-height:56px;min-width:0}.nav-btn span{max-width:100%;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:520px){.profile-name-row{display:grid;grid-template-columns:minmax(0,1fr) auto}.profile-name-row button{min-width:112px!important}.home-card{padding:14px}.home-trio{gap:6px}.home-trio div{padding:9px 7px}.home-trio strong{font-size:12px}}
+[data-theme="light"] .privacy-dot{background:#087a56;box-shadow:0 0 0 4px rgba(8,122,86,.14)}
+[data-theme="light"] .cm-st-open,[data-theme="light"] .cm-st-closed,[data-theme="light"] .cm-st-overdue,[data-theme="light"] .cm-st-paid,[data-theme="light"] .cm-st-future{border:1px solid currentColor}
+[data-theme="light"] .payment-pix{color:#087887;background:#e5f7fa;border-color:#9bdce4}
+[data-theme="light"] .payment-debito{color:#1749a6;background:#e9f0ff;border-color:#b7cbf7}
+[data-theme="light"] .payment-credito{color:#984600;background:#fff1df;border-color:#f3c38c}
+[data-theme="light"] .payment-dinheiro{color:#087a52;background:#e4f5ed;border-color:#a4dec2}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2179,7 +2207,7 @@ form{display:grid;gap:12px}
     <div class="app-main">
         <header class="app-header">
             <div class="header-copy">
-                <p class="eyebrow">FinControl <span aria-hidden="true">•</span> <span id="today-label">hoje</span></p>
+                <p class="eyebrow"><span id="eyebrow-name">FinControl</span> <span aria-hidden="true">•</span> <span id="today-label">hoje</span></p>
                 <h1 id="page-title">Visão geral</h1>
                 <p id="page-subtitle">Saldo, faturas e o que vem pela frente.</p>
             </div>
@@ -2646,6 +2674,16 @@ form{display:grid;gap:12px}
                 </div>
 
                 <div class="settings-group">
+                    <h3>Personalizar início</h3>
+                    <p>Escolha como quer ser chamado na tela inicial. Esse nome fica salvo somente neste aparelho.</p>
+                    <label class="profile-name-label" for="fc-profile-name">Seu nome</label>
+                    <div class="settings-row profile-name-row">
+                        <input id="fc-profile-name" class="profile-name-input" type="text" maxlength="32" autocomplete="name" placeholder="Ex.: Felipe">
+                        <button id="fc-profile-save" type="button">Salvar nome</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
                     <h3>Seus dados</h3>
                     <p>O FinControl não cria conta, não envia dados para servidores e não conecta a bancos. Tudo fica no armazenamento local do navegador.</p>
                     <div class="settings-row">
@@ -2656,7 +2694,7 @@ form{display:grid;gap:12px}
 
                 <div class="settings-group">
                     <h3>Sobre</h3>
-                    <p>Versão do aplicativo <strong>3.1.0</strong>. Feito para funcionar offline e instalado como PWA.</p>
+                    <p>Versão do aplicativo <strong>3.3.0</strong>. Feito para funcionar offline e instalado como PWA.</p>
                     <p class="settings-version"><span>Dados salvos localmente</span><span>Sem sincronização</span></p>
                 </div>
             </section>
@@ -2785,6 +2823,7 @@ const clearDataButton = document.getElementById("clear-data-button");
 const isInstallmentInput = document.getElementById("is-installment");
 const installmentCountInput = document.getElementById("installment-count");
 const themeButton = document.getElementById("theme-toggle");
+const PROFILE_NAME_KEY = "fincontrol_profile_name";
 const paymentMethodSelect = document.getElementById("payment-method");
 const creditCardSelect = document.getElementById("credit-card-select");
 paymentMethodSelect.addEventListener("change", () => {
@@ -2895,12 +2934,36 @@ clearDataButton.addEventListener("click", async () => {
     localStorage.removeItem("fincontrol_card_payments");
     localStorage.removeItem("fincontrol_savings_goals");
     localStorage.removeItem("fincontrol_goal_entries");
+    localStorage.removeItem("fincontrol_profile_name");
     location.reload();
 });
 themeButton.addEventListener("click", theme_js_1.toggleTheme);
 const settingsThemeButton = document.getElementById("theme-toggle-settings");
 if (settingsThemeButton) {
     settingsThemeButton.addEventListener("click", theme_js_1.toggleTheme);
+}
+const profileNameField = document.getElementById("fc-profile-name");
+const saveProfileNameButton = document.getElementById("fc-profile-save");
+if (profileNameField) profileNameField.value = profileName();
+if (saveProfileNameButton && profileNameField) {
+    saveProfileNameButton.addEventListener("click", () => {
+        const name = profileNameField.value.trim().replace(/\s+/g, " ").slice(0, 32);
+        try {
+            if (name) localStorage.setItem(PROFILE_NAME_KEY, name);
+            else localStorage.removeItem(PROFILE_NAME_KEY);
+        }
+        catch (_) {
+            (0, toast_js_1.showToast)("Não foi possível salvar o nome neste aparelho.", "error");
+            return;
+        }
+        profileNameField.value = name;
+        if (document.getElementById("dashboard-section").classList.contains("active-section")) {
+            document.getElementById("page-title").textContent = homeGreeting();
+            document.getElementById("eyebrow-name").textContent = "SEU ESPAÇO";
+            document.title = homeGreeting() + " — FinControl";
+        }
+        (0, toast_js_1.showToast)(name ? "Nome atualizado na tela inicial." : "Nome removido da tela inicial.", "success");
+    });
 }
 (0, ui_js_3.setEditTransaction)(startEditing);
 setupNavigation();
@@ -3171,6 +3234,14 @@ var SECTION_META = {
         subtitle: "Backup, aparência e dados salvos neste aparelho."
     }
 };
+function profileName() {
+    try { return String(localStorage.getItem(PROFILE_NAME_KEY) || "").trim().slice(0, 32); }
+    catch (_) { return ""; }
+}
+function homeGreeting() {
+    const name = profileName();
+    return name ? `Olá, ${name}!` : "Seu resumo";
+}
 function activateSection(sectionId, options = {}) {
     const section = document.getElementById(sectionId);
     if (!section) {
@@ -3200,13 +3271,15 @@ function activateSection(sectionId, options = {}) {
     const title = document.getElementById("page-title");
     const subtitle = document.getElementById("page-subtitle");
     if (meta && title) {
-        title.textContent = meta.title;
+        title.textContent = sectionId === "dashboard-section" ? homeGreeting() : meta.title;
     }
     if (meta && subtitle) {
         subtitle.textContent = meta.subtitle;
     }
+    const eyebrow = document.getElementById("eyebrow-name");
+    if (eyebrow) eyebrow.textContent = sectionId === "dashboard-section" ? "SEU ESPAÇO" : "FINCONTROL";
     document.title = meta
-        ? meta.title + " — FinControl"
+        ? (sectionId === "dashboard-section" ? homeGreeting() : meta.title) + " — FinControl"
         : "FinControl — controle financeiro pessoal";
     if (!options.keepScroll) {
         window.scrollTo({ top: 0, behavior: options.instant ? "auto" : "smooth" });
@@ -4395,7 +4468,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.2.0";
+exports.APP_VERSION = "3.3.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -5196,6 +5269,12 @@ function initCardsModule({ onChange: callback } = {}) {
         <div id="cm-detail"></div>
     `;
     root.addEventListener("click", handleClick);
+    root.addEventListener("keydown", event => {
+        const card = event.target.closest && event.target.closest('.cm-card[data-action="select-card"]');
+        if (!card || (event.key !== "Enter" && event.key !== " ")) return;
+        event.preventDefault();
+        selectCard(card.dataset.id);
+    });
     root.addEventListener("submit", handleSubmit);
     root.addEventListener("input", handleInput);
     root.addEventListener("change", handleInput);
@@ -5223,6 +5302,7 @@ function cardVisual(o) {
         : `${(0, format_js_1.shortDate)(next.dueDate)}`;
     return `
         <article class="cm-card ${String(card.id) === String(state.selectedId) ? "is-selected" : ""}"
+                 role="button" tabindex="0" aria-pressed="${String(card.id) === String(state.selectedId) ? "true" : "false"}"
                  style="--cm-color:${(0, format_js_1.esc)(card.color)}; --cm-ink:${ink}" data-action="select-card" data-id="${(0, format_js_1.esc)(card.id)}">
             <div class="cm-card-top">
                 <span class="cm-card-name">${(0, format_js_1.esc)(card.name)}</span>
@@ -5247,11 +5327,6 @@ function cardVisual(o) {
                 <div class="${next.overdue ? "cm-late" : ""}"><small>Próx. vencimento</small><b>${dueText}</b></div>
             </div>
         </article>
-        <div class="cm-card-actions">
-            <button type="button" class="cm-btn" data-action="open-detail" data-id="${(0, format_js_1.esc)(card.id)}">Fatura e compras</button>
-            <button type="button" class="cm-btn" data-action="edit-card" data-id="${(0, format_js_1.esc)(card.id)}">Editar</button>
-            <button type="button" class="cm-btn cm-btn-danger" data-action="delete-card" data-id="${(0, format_js_1.esc)(card.id)}">Excluir</button>
-        </div>
     `;
 }
 function renderGrid() {
@@ -5509,6 +5584,10 @@ function renderDetail() {
                 <span class="cm-dot"></span>
                 <h3>${(0, format_js_1.esc)(card.name)}</h3>
                 <small>Fecha dia ${card.closingDay} · vence dia ${card.dueDay}</small>
+                <div class="cm-detail-actions">
+                    <button type="button" class="cm-btn" data-action="edit-card" data-id="${(0, format_js_1.esc)(card.id)}">Editar cartão</button>
+                    <button type="button" class="cm-btn cm-btn-danger" data-action="delete-card" data-id="${(0, format_js_1.esc)(card.id)}">Excluir</button>
+                </div>
             </header>
             <nav class="cm-tabs" role="tablist">
                 ${TABS.map(([k, label]) => `<button type="button" role="tab" class="cm-tab ${state.tab === k ? "is-on" : ""}"
@@ -6859,6 +6938,8 @@ function renderAllCharts() {
     (0, charts_js_1.renderMonthlyEvolutionChart)();
 }
 function updateButtonText(theme) {
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#eef3fb" : "#060c17");
     const button = document.getElementById("theme-toggle");
     if (!button) {
         return;
@@ -7922,7 +8003,7 @@ function planningFor({ txs, cards, today, month, reservedCents = 0 }) {
 
 },
 "modules/planning/ui.js":function(exports,require,module){"use strict";
-// FinControl 3.2.0 — Planejamento Financeiro (tela própria, pensada para celular).
+// FinControl 3.3.0 — Planejamento Financeiro (tela própria, pensada para celular).
 // Só lê dados; pagamentos usam os serviços existentes (patchTransactions / payInvoice) e pedem atualização via onChange.
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.renderPlanning = renderPlanning;
@@ -8120,7 +8201,7 @@ function renderPlanning(onChange) {
 
 },
 "modules/home/ui.js":function(exports,require,module){"use strict";
-// FinControl 3.2.0 — tela Início enxuta: saldo, resumo do mês, próximos vencimentos e transações recentes.
+// FinControl 3.3.0 — tela Início enxuta: saldo, resumo do mês, próximos vencimentos e transações recentes.
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.renderHome = renderHome;
 const engine = require("../planning/engine.js");
@@ -8198,7 +8279,7 @@ function renderHome() {
 
 },
 "modules/analytics/ui.js":function(exports,require,module){"use strict";
-// FinControl 3.2.0 — aba Análises: seletor de período (mês) que alimenta relatório, insights e gráficos.
+// FinControl 3.3.0 — aba Análises: seletor de período (mês) que alimenta relatório, insights e gráficos.
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getMonth = getMonth;
 exports.renderBar = renderBar;
