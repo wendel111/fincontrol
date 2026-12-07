@@ -1306,7 +1306,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="theme-color" content="#060c17"><meta name="fincontrol-build" content="3.1.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
+    <meta name="theme-color" content="#060c17"><meta name="fincontrol-build" content="3.2.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -1964,6 +1964,165 @@ form{display:grid;gap:12px}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
 }
 @media print{.app-sidebar,#theme-toggle,.quick-actions{display:none!important}.app-main{margin:0;padding:0}}
+/* FinControl 3.2.0 — layout mobile-first (Início, Planejamento, Análises, Mais) */
+.nav-side-only{display:none!important}
+@media (min-width:1024px){.nav-side-only{display:flex!important}.nav-more-only,.back-more{display:none!important}}
+.back-more{display:inline-flex;align-items:center;gap:6px;width:auto;min-height:40px;margin:0 0 12px;padding:0 14px 0 10px;border:0;border-radius:12px;background:var(--surface-muted);color:var(--text-primary);font:600 14px Inter,system-ui,sans-serif;cursor:pointer}
+.fc-pos,.home-card .pos,.pl-trio .pos{color:var(--success)}
+.fc-neg,.home-card .neg,.pl-trio .neg{color:var(--danger)}
+/* ---------- Início ---------- */
+#dashboard-section .home-stack{display:grid;gap:14px}
+#dashboard-section .home-balance{padding:20px 18px;display:grid;gap:6px}
+#dashboard-section .home-balance .balance-value{margin:2px 0 4px;font-size:clamp(30px,9.5vw,40px);overflow-wrap:anywhere}
+#dashboard-section .home-balance .balance-note{margin:0 0 10px;font-size:12px;opacity:.8}
+.primary-cta{width:100%;min-height:50px;border:0;border-radius:14px;background:#fff;color:#0b2a55;font:700 15px Inter,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.primary-cta svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.home-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+.home-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.home-card h2{margin:0;font-size:15px;font-weight:650;letter-spacing:0}
+.home-link{width:auto;min-height:36px;padding:0 2px;border:0;background:none;color:var(--primary);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.home-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.home-trio div{background:var(--surface-muted);border-radius:12px;padding:10px;min-width:0}
+.home-trio span{display:block;font-size:11px;color:var(--text-secondary)}
+.home-trio strong{display:block;margin-top:3px;font-size:13.5px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.home-list{list-style:none;margin:0;padding:0}
+.home-list li+li{border-top:1px solid var(--border)}
+.home-row{width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.home-row-main{min-width:0;flex:1}
+.home-row-main strong{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.home-row-main small{display:block;margin-top:2px;font-size:12px;color:var(--text-secondary)}
+.home-row-side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none;max-width:46%}
+.home-row-side b{font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.home-empty{padding:14px 0;font-size:13px;color:var(--text-secondary)}
+.home-cta2{display:flex;margin-top:6px}
+.home-cta2 .home-link{min-height:44px}
+/* ---------- chips / planejamento ---------- */
+.planning-panel{display:grid;gap:12px;padding:0;background:none;border:0;box-shadow:none}
+.pl-bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pl-nav{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+.pl-step{flex:none;width:40px;height:40px;padding:0;display:grid;place-items:center;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text-primary);font:400 22px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.pl-month{flex:1;min-width:0;text-align:center;font-weight:650;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-today{flex:none;width:auto;height:40px;padding:0 12px;border:1px solid var(--border);border-radius:12px;background:var(--surface-muted);color:var(--primary);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.pl-alert{display:grid;gap:2px;padding:12px 14px;border-radius:14px;font-size:13px;line-height:1.4}
+.pl-alert strong{font-size:14px}
+.pl-alert span{color:var(--text-secondary);overflow-wrap:anywhere}
+.pl-alert.danger{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.45)}
+.pl-alert.warn{background:rgba(217,145,0,.14);border:1px solid rgba(217,145,0,.45)}
+.pl-hero{padding:18px 16px;border-radius:var(--radius);background:var(--hero);color:var(--hero-text);border:0}
+.pl-hero.neg{background:linear-gradient(140deg,#7f1d1d,#3b0d0d)}
+.pl-hero-label{display:block;font-size:13px;opacity:.88}
+.pl-hero-value{display:block;margin:6px 0;font-size:clamp(28px,9vw,36px);font-weight:750;letter-spacing:-.02em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pl-hero-note,.pl-pace{margin:0;font-size:12.5px;line-height:1.45;opacity:.88}
+.pl-pace{margin-top:6px}
+.pl-trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pl-trio div{padding:10px 8px;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:14px}
+.pl-trio span{display:block;font-size:11px;color:var(--text-secondary)}
+.pl-trio strong{display:block;margin-top:3px;font-size:13px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pl-commit{margin:0;font-size:12.5px;color:var(--text-secondary)}
+.pl-commit b{color:var(--text-primary)}
+.pl-acc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm,14px)}
+.pl-acc summary{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;min-height:58px;padding:12px 44px 12px 14px;cursor:pointer;list-style:none}
+.pl-acc summary::-webkit-details-marker{display:none}
+.pl-acc summary::after{content:"";position:absolute;right:18px;top:50%;width:8px;height:8px;border-right:2px solid var(--text-secondary);border-bottom:2px solid var(--text-secondary);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+.pl-acc[open] summary::after{transform:translateY(-25%) rotate(-135deg)}
+.pl-acc-title{font-size:15px;font-weight:650}
+.pl-acc-sum{font-size:12.5px;color:var(--text-secondary)}
+.pl-acc-body{padding:0 14px 12px}
+.pl-list{list-style:none;margin:0;padding:0}
+.pl-item{padding:12px 0;border-top:1px solid var(--border)}
+.pl-item:first-child{padding-top:2px;border-top:0}
+.pl-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.pl-name{flex:1;min-width:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.pl-amt{flex:none;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pl-item-top .pl-chip{flex:none}
+.pl-meta{margin:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--text-secondary)}
+.pl-item-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.pl-btn{width:auto;height:38px;padding:0 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface-muted);color:var(--text-primary);font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
+.pl-kv{margin:8px 0 0;display:grid;gap:4px}
+.pl-kv div{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.pl-kv dt{color:var(--text-secondary)}
+.pl-kv dd{margin:0;font-variant-numeric:tabular-nums}
+.pl-kv .strong{font-weight:700}
+.pl-chip{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pl-pendente{background:rgba(217,145,0,.16);color:var(--warning)}
+.pl-parcial{background:rgba(59,130,246,.16);color:var(--info)}
+.pl-paga{background:rgba(34,197,94,.16);color:var(--success)}
+.pl-vencida{background:rgba(239,68,68,.16);color:var(--danger)}
+.pl-limit{height:6px;margin:10px 0 4px;border-radius:99px;background:var(--border);overflow:hidden}
+.pl-limit i{display:block;height:100%;border-radius:99px;background:var(--primary)}
+.pl-limit i.over{background:var(--danger)}
+.pl-empty{margin:0;padding:6px 0;font-size:13px;color:var(--text-secondary)}
+.pl-item.is-paid{opacity:.7}
+@media (max-width:360px){.pl-item-top{flex-direction:column;gap:2px}}
+@media (min-width:760px){.planning-panel,#analytics-section .an-stack{max-width:760px}}
+/* ---------- Análises ---------- */
+.an-bar{margin-bottom:14px}
+.an-stack{display:grid;gap:14px}
+.an-stack>section{margin:0!important}
+.an-h{margin:2px 2px 0;font-size:15px;font-weight:650}
+.chart-hint{margin:2px 0 10px;font-size:12.5px;line-height:1.45;color:var(--text-secondary)}
+.metrics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metrics-grid .metric{min-height:0;padding:12px;gap:4px}
+.metrics-grid .metric h3{margin:0;font-size:12px}
+.metrics-grid .metric p{margin:0;font-size:16px;overflow-wrap:anywhere}
+.metrics-grid .metric-top{margin-bottom:2px}
+@media (min-width:760px){.metrics-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* ---------- Mais ---------- */
+.more-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.more-item{width:100%;min-height:72px;display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface);color:var(--text-primary);text-align:left;cursor:pointer}
+.more-item svg{flex:none;width:24px;height:24px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.more-item span{flex:1;min-width:0}
+.more-item strong{display:block;font-size:15px}
+.more-item small{display:block;margin-top:2px;font-size:12.5px;color:var(--text-secondary)}
+.more-item i{flex:none;font-style:normal;font-size:22px;color:var(--text-secondary)}
+/* ---------- correções responsivas gerais (≤1023px) ---------- */
+.cm-grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+.cm-cell,.cm-card,.cm-card-top,.cm-card-name,.cm-avail,.cm-card-foot>div{min-width:0}
+.cm-card-name{flex:1}
+.cm-brand{flex:none}
+@media (max-width:520px){.cm-grid{grid-template-columns:minmax(0,1fr)}}
+.gm-tabs{flex-wrap:wrap;overflow:visible}
+.gm-tab{flex:0 1 auto}
+@media (max-width:1023px){
+  .app-header{flex-direction:row;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .app-header{text-align:left}
+  .app-header h1{margin:2px 0 0;padding:0}
+  .header-copy{flex:1}
+  #theme-toggle{min-height:42px;width:42px;padding:0;justify-content:center}
+  #theme-toggle .theme-toggle-label{display:none}
+}
+.cm-tabs{flex-wrap:wrap;overflow:visible;padding-bottom:0}
+.cm-tab{flex:0 1 auto}
+/* ---------- Transações: formulário e lista compactos no celular ---------- */
+.form-field input,.form-field select{min-width:0;max-width:100%}
+.form-field input[type="date"],.form-field input[type="month"],#month-filter{width:100%;min-height:48px}
+.form-field:has(> #payment-method[style*="none"]),.form-field:has(> #credit-card-select[style*="none"]),.form-field:has(> #installment-count[style*="none"]),.installment-box:has(> label[style*="none"]){display:none}
+.form-grid:has(#payment-method[style*="none"]){display:none}
+.form-grid:has(#credit-card-select[style*="none"]){grid-template-columns:minmax(0,1fr)}
+.form-actions{flex-direction:row!important;flex-wrap:wrap}
+.form-actions button{flex:1 1 140px;height:auto;min-height:48px}
+.filters{flex-direction:row!important;flex-wrap:wrap;gap:8px}
+.filter-btn{flex:1 1 0;width:auto;min-height:40px;padding:0 12px}
+.transaction-method-hint{font-size:12px;line-height:1.45}
+@media (max-width:760px){
+  #transaction-list li{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;align-content:flex-start;gap:6px 8px;padding:12px 14px}
+  #transaction-list li>div:first-child,#transaction-list li>div:last-child{display:contents}
+  #transaction-list li>div:first-child>*{order:4}
+  #transaction-list li::before{content:"";order:3;flex-basis:100%;height:0}
+  #transaction-list li>div:first-child>strong{order:1;flex:1 1 40%;min-width:0;overflow-wrap:anywhere;font-size:14.5px}
+  #transaction-list li>div:last-child>span{order:2;flex:none;margin-left:auto;white-space:nowrap}
+  #transaction-list li::after{content:"";order:5;flex-basis:100%;height:0}
+  #transaction-list li>div:last-child>button{order:6;min-height:38px}
+}
+}
+.form-field input[type="date"]{height:48px;padding-top:0;padding-bottom:0;-webkit-appearance:none;appearance:none}
+/* Metas: totais em 2 colunas no celular */
+@media (max-width:760px){.gm-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gm-kpi{padding:12px;min-width:0}.gm-kpi b{overflow-wrap:anywhere}}
+/* Início: coluna única e legível também no desktop */
+#dashboard-section #home-root{grid-template-columns:minmax(0,1fr)!important;max-width:760px}
+#dashboard-section #home-root>*{grid-column:1/-1!important}
+#dashboard-section .home-balance{display:grid;grid-template-columns:minmax(0,1fr);justify-items:stretch;text-align:left}
+#dashboard-section .home-balance>*{grid-column:1;min-width:0}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -1983,26 +2142,29 @@ form{display:grid;gap:12px}
         </a>
 
         <nav class="app-nav" aria-label="Navegação principal">
-            <button class="nav-btn active" type="button" data-section="dashboard-section" aria-current="page">
+<button class="nav-btn active" type="button" data-section="dashboard-section" aria-current="page">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
                 <span>Início</span>
             </button>
-            <button class="nav-btn" type="button" data-section="transactions-section">
+<button class="nav-btn" type="button" data-section="transactions-section">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
                 <span>Transações</span>
             </button>
-            <button class="nav-btn" type="button" data-section="cards-section">
+<button class="nav-btn" type="button" data-section="cards-section">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
                 <span>Cartões</span>
             </button>
-            <button class="nav-btn" type="button" data-section="goals-section">
+<button class="nav-btn nav-side-only" type="button" data-section="planning-section"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span>Planejamento</span></button>
+<button class="nav-btn" type="button" data-section="analytics-section"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V8"/><path d="M18 17v-9"/></svg><span>Análises</span></button>
+<button class="nav-btn nav-side-only" type="button" data-section="goals-section">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
                 <span>Metas</span>
             </button>
-            <button class="nav-btn" type="button" data-section="settings-section">
+<button class="nav-btn nav-side-only" type="button" data-section="settings-section">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg>
                 <span>Ajustes</span>
             </button>
+<button class="nav-btn nav-more-only" type="button" data-section="more-section"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>Mais</span></button>
         </nav>
 
         <div class="sidebar-foot">
@@ -2030,41 +2192,138 @@ form{display:grid;gap:12px}
         <main>
 
         <section id="dashboard-section" class="app-section active-section">
+  <div id="home-root" class="home-stack">
+    <article class="card balance-card home-balance">
+      <span class="balance-label">Saldo disponível</span>
+      <p id="balance" class="balance-value">R$ 0,00</p>
+      <p class="balance-note">Receitas recebidas − despesas pagas − reservas em metas.</p>
+      <button type="button" class="primary-cta" data-quick="transaction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Nova transação</button>
+    </article>
+    <section class="home-card" aria-labelledby="home-month-title">
+      <div class="home-head"><h2 id="home-month-title">Resumo do mês</h2></div>
+      <div class="home-trio">
+        <div><span>Receitas</span><strong id="home-income" class="pos">R$ 0,00</strong></div>
+        <div><span>Despesas</span><strong id="home-expense">R$ 0,00</strong></div>
+        <div><span>Resultado</span><strong id="home-result">R$ 0,00</strong></div>
+      </div>
+    </section>
+    <section class="home-card" aria-labelledby="home-due-title">
+      <div class="home-head"><h2 id="home-due-title">Próximos vencimentos</h2><button type="button" class="home-link" data-go="planning-section">Ver planejamento</button></div>
+      <ul id="home-due-list" class="home-list"></ul>
+    </section>
+    <section class="home-card" aria-labelledby="home-recent-title">
+      <div class="home-head"><h2 id="home-recent-title">Transações recentes</h2><button type="button" class="home-link" data-go="transactions-section">Ver todas</button></div>
+      <ul id="home-recent-list" class="home-list"></ul>
+    </section>
+  </div>
+</section>
 
-            <section class="dashboard" aria-label="Resumo financeiro">
-                <article class="card balance-card">
-                    <div class="balance-head">
-                        <span class="balance-label">Saldo disponível</span>
-                        <span class="balance-pill">Disponível</span>
+<section id="analytics-section" class="app-section">
+  <div id="an-bar" class="pl-bar an-bar"></div>
+  <div class="an-stack">
+    <section class="monthly-report" aria-labelledby="monthly-report-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="monthly-report-title">Resumo do mês</h2>
+                        <p class="section-description">Entradas, saídas e economia do período selecionado.</p>
                     </div>
-                    <p id="balance" class="balance-value">R$ 0,00</p>
-                    <p class="balance-note">Receitas recebidas − despesas pagas − reservas em metas.</p>
+                </div>
+                <div class="report-grid">
+                    <p><span>Receitas</span><strong id="monthly-income">R$ 0,00</strong></p>
+                    <p><span>Despesas</span><strong id="monthly-expense">R$ 0,00</strong></p>
+                    <p><span>Pix</span><strong id="monthly-pix">R$ 0,00</strong></p>
+                    <p><span>Débito</span><strong id="monthly-debit">R$ 0,00</strong></p>
+                    <p><span>Crédito</span><strong id="monthly-credit">R$ 0,00</strong></p>
+                    <p><span>Dinheiro</span><strong id="monthly-cash">R$ 0,00</strong></p>
+                    <p><span>Economia</span><strong id="monthly-balance">R$ 0,00</strong></p>
+                    <p><span>Taxa de economia</span><strong id="saving-rate">0%</strong></p>
+                </div>
+            </section>
+    <section class="chart-section" aria-labelledby="financial-chart-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="financial-chart-title">Resumo financeiro</h2>
+                        
+                    </div>
+                </div>
+                <p class="chart-hint">Compara o total de receitas e despesas de <b data-an-label></b>.</p>
+<canvas id="financial-chart" role="img" aria-label="Gráfico de receitas e despesas"></canvas>
+                <p class="chart-caption" id="financial-chart-caption"></p>
+            </section>
+    <section class="chart-section" aria-labelledby="category-chart-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="category-chart-title">Gastos por categoria</h2>
+                        
+                    </div>
+                </div>
+                <p class="chart-hint">Para onde foi o dinheiro de <b data-an-label></b>, por categoria de despesa.</p>
+<canvas id="category-chart" role="img" aria-label="Gráfico de gastos por categoria"></canvas>
+                <p class="chart-caption" id="category-chart-caption"></p>
+            </section>
+    <section class="chart-section" aria-labelledby="monthly-evolution-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="monthly-evolution-title">Evolução mensal</h2>
+                        
+                    </div>
+                </div>
+                <p class="chart-hint">Receitas e despesas mês a mês, nos 12 meses até <b data-an-label></b>.</p>
+<canvas id="monthly-evolution-chart" role="img" aria-label="Gráfico de evolução mensal"></canvas>
+                <p class="chart-caption" id="monthly-evolution-caption"></p>
+            </section>
+    <section class="payment-summary-section" aria-labelledby="payment-summary-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="payment-summary-title">Gastos por forma de pagamento</h2>
+                        <p class="section-description">Para onde o dinheiro foi no mês selecionado.</p>
+                    </div>
+                </div>
 
-                    <div class="hero-bars" aria-hidden="true">
-                        <i></i><i></i><i></i><i></i>
+                <div class="payment-summary-grid">
+                    <div class="payment-summary-card pay-pix">
+                        <span>Pix</span>
+                        <strong id="dashboard-pix-total">R$ 0,00</strong>
                     </div>
 
-                    <div class="quick-actions" aria-label="Ações rápidas">
-                        <button class="quick-action" type="button" data-quick="transaction">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-                            Nova transação
-                        </button>
-                        <button class="quick-action" type="button" data-quick="card">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
-                            Novo cartão
-                        </button>
-                        <button class="quick-action" type="button" data-quick="goal">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-                            Nova meta
-                        </button>
-                        <button class="quick-action" type="button" data-quick="planning">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
-                            Planejamento
-                        </button>
+                    <div class="payment-summary-card pay-debit">
+                        <span>Débito</span>
+                        <strong id="dashboard-debit-total">R$ 0,00</strong>
                     </div>
-                </article>
 
-                <article class="card metric metric-income">
+                    <div class="payment-summary-card pay-credit">
+                        <span>Crédito</span>
+                        <strong id="dashboard-credit-total">R$ 0,00</strong>
+                    </div>
+
+                    <div class="payment-summary-card pay-cash">
+                        <span>Dinheiro</span>
+                        <strong id="dashboard-cash-total">R$ 0,00</strong>
+                    </div>
+                </div>
+            </section>
+    <section class="payment-summary-section" aria-labelledby="dashboard-cards-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="dashboard-cards-title">Cartões de crédito</h2>
+                        <p class="section-description">Faturas, limite disponível e próximos vencimentos.</p>
+                    </div>
+                    <button class="text-link" type="button" data-quick="cards">Ver cartões</button>
+                </div>
+                <ul id="dashboard-cards-summary" class="cm-dash-list"></ul>
+            </section>
+    <section class="insights-section" aria-labelledby="insights-title">
+                <div class="section-head">
+                    <div>
+                        <h2 id="insights-title">Insights financeiros</h2>
+                        <p class="section-description">Observações automáticas sobre o seu mês.</p>
+                    </div>
+                </div>
+                <ul id="financial-insights"></ul>
+            </section>
+    <h2 class="an-h">Indicadores gerais</h2>
+    <section class="metrics-grid" aria-label="Indicadores gerais">
+<article class="card metric metric-income">
                     <div class="metric-top">
                         <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></span>
                         <span class="metric-trend">Entradas</span>
@@ -2126,115 +2385,25 @@ form{display:grid;gap:12px}
                     <h3>Uso do crédito</h3>
                     <p id="credit-usage-card">R$ 0,00</p>
                 </article>
-            </section>
+            
+    </section>
+  </div>
+</section>
 
-            <section class="monthly-report" aria-labelledby="monthly-report-title">
-                <div class="section-head">
-                    <div>
-                        <h2 id="monthly-report-title">Resumo do mês</h2>
-                        <p class="section-description">Entradas, saídas e economia do período selecionado.</p>
-                    </div>
-                </div>
-                <div class="report-grid">
-                    <p><span>Receitas</span><strong id="monthly-income">R$ 0,00</strong></p>
-                    <p><span>Despesas</span><strong id="monthly-expense">R$ 0,00</strong></p>
-                    <p><span>Pix</span><strong id="monthly-pix">R$ 0,00</strong></p>
-                    <p><span>Débito</span><strong id="monthly-debit">R$ 0,00</strong></p>
-                    <p><span>Crédito</span><strong id="monthly-credit">R$ 0,00</strong></p>
-                    <p><span>Dinheiro</span><strong id="monthly-cash">R$ 0,00</strong></p>
-                    <p><span>Economia</span><strong id="monthly-balance">R$ 0,00</strong></p>
-                    <p><span>Taxa de economia</span><strong id="saving-rate">0%</strong></p>
-                </div>
-            </section>
+<section id="planning-section" class="app-section">
+  <button type="button" class="back-more" data-section="more-section">‹ Mais</button>
+  <div id="planning-panel" class="planning-panel"></div>
+</section>
 
-            <section class="payment-summary-section" aria-labelledby="payment-summary-title">
-                <div class="section-head">
-                    <div>
-                        <h2 id="payment-summary-title">Gastos por forma de pagamento</h2>
-                        <p class="section-description">Para onde o dinheiro foi no mês selecionado.</p>
-                    </div>
-                </div>
+<section id="more-section" class="app-section">
+  <ul class="more-list">
+    <li><button type="button" class="more-item" data-section="planning-section"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg><span><strong>Planejamento</strong><small>Quanto vai sobrar, contas e faturas do mês</small></span><i aria-hidden="true">›</i></button></li>
+    <li><button type="button" class="more-item" data-section="goals-section"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg><span><strong>Metas</strong><small>Objetivos e limites por categoria</small></span><i aria-hidden="true">›</i></button></li>
+    <li><button type="button" class="more-item" data-section="settings-section"><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></svg><span><strong>Ajustes</strong><small>Backup, tema e seus dados</small></span><i aria-hidden="true">›</i></button></li>
+  </ul>
+</section>
 
-                <div class="payment-summary-grid">
-                    <div class="payment-summary-card pay-pix">
-                        <span>Pix</span>
-                        <strong id="dashboard-pix-total">R$ 0,00</strong>
-                    </div>
-
-                    <div class="payment-summary-card pay-debit">
-                        <span>Débito</span>
-                        <strong id="dashboard-debit-total">R$ 0,00</strong>
-                    </div>
-
-                    <div class="payment-summary-card pay-credit">
-                        <span>Crédito</span>
-                        <strong id="dashboard-credit-total">R$ 0,00</strong>
-                    </div>
-
-                    <div class="payment-summary-card pay-cash">
-                        <span>Dinheiro</span>
-                        <strong id="dashboard-cash-total">R$ 0,00</strong>
-                    </div>
-                </div>
-            </section>
-
-            <section class="payment-summary-section" aria-labelledby="dashboard-cards-title">
-                <div class="section-head">
-                    <div>
-                        <h2 id="dashboard-cards-title">Cartões de crédito</h2>
-                        <p class="section-description">Faturas, limite disponível e próximos vencimentos.</p>
-                    </div>
-                    <button class="text-link" type="button" data-quick="cards">Ver cartões</button>
-                </div>
-                <ul id="dashboard-cards-summary" class="cm-dash-list"></ul>
-            </section>
-
-            <section class="insights-section" aria-labelledby="insights-title">
-                <div class="section-head">
-                    <div>
-                        <h2 id="insights-title">Insights financeiros</h2>
-                        <p class="section-description">Observações automáticas sobre o seu mês.</p>
-                    </div>
-                </div>
-                <ul id="financial-insights"></ul>
-            </section>
-
-            <section class="chart-section" aria-labelledby="financial-chart-title">
-                <div class="section-head">
-                    <div>
-                        <h2 id="financial-chart-title">Resumo financeiro</h2>
-                        <p class="section-description">Receitas e despesas de todo o histórico.</p>
-                    </div>
-                </div>
-                <canvas id="financial-chart" role="img" aria-label="Gráfico de receitas e despesas"></canvas>
-                <p class="chart-caption" id="financial-chart-caption"></p>
-            </section>
-
-            <section class="chart-section" aria-labelledby="category-chart-title">
-                <div class="section-head">
-                    <div>
-                        <h2 id="category-chart-title">Gastos por categoria</h2>
-                        <p class="section-description">Distribuição das despesas por categoria.</p>
-                    </div>
-                </div>
-                <canvas id="category-chart" role="img" aria-label="Gráfico de gastos por categoria"></canvas>
-                <p class="chart-caption" id="category-chart-caption"></p>
-            </section>
-
-            <section class="chart-section" aria-labelledby="monthly-evolution-title">
-                <div class="section-head">
-                    <div>
-                        <h2 id="monthly-evolution-title">Evolução mensal</h2>
-                        <p class="section-description">Comparação entre receitas e despesas ao longo dos meses.</p>
-                    </div>
-                </div>
-                <canvas id="monthly-evolution-chart" role="img" aria-label="Gráfico de evolução mensal"></canvas>
-                <p class="chart-caption" id="monthly-evolution-caption"></p>
-            </section>
-
-        </section>
-
-        <section id="transactions-section" class="app-section">
+<section id="transactions-section" class="app-section">
 
             <section class="form-section" aria-labelledby="new-transaction-title">
                 <h2 id="new-transaction-title">Nova transação</h2>
@@ -2388,6 +2557,8 @@ form{display:grid;gap:12px}
         </section>
 
         <section id="goals-section" class="app-section">
+<button type="button" class="back-more" data-section="more-section">‹ Mais</button>
+
 
             <section class="goals-section">
 
@@ -2439,6 +2610,8 @@ form{display:grid;gap:12px}
         </section>
 
         <section id="settings-section" class="app-section">
+<button type="button" class="back-more" data-section="more-section">‹ Mais</button>
+
 
             <section class="backup-section" aria-labelledby="settings-title">
                 <div class="section-head">
@@ -2974,6 +3147,9 @@ function handleGoalSubmit(event) {
     goalForm.reset();
 }
 var SECTION_META = {
+    "analytics-section": { title: "Análises", subtitle: "Gráficos, categorias e insights do período." },
+    "planning-section": { title: "Planejamento", subtitle: "Quanto vai sobrar, contas e faturas do mês." },
+    "more-section": { title: "Mais", subtitle: "Planejamento, metas e ajustes." },
     "dashboard-section": {
         title: "Visão geral",
         subtitle: "Saldo, faturas e o que vem pela frente."
@@ -3014,6 +3190,12 @@ function activateSection(sectionId, options = {}) {
             button.removeAttribute("aria-current");
         }
     });
+    const moreBtn = document.querySelector('.app-nav .nav-more-only');
+    if (moreBtn) {
+        const inMore = ["more-section", "planning-section", "goals-section", "settings-section"].includes(sectionId);
+        moreBtn.classList.toggle("active", inMore);
+        if (inMore) moreBtn.setAttribute("aria-current", "page"); else moreBtn.removeAttribute("aria-current");
+    }
     const meta = (SECTION_META || {})[sectionId];
     const title = document.getElementById("page-title");
     const subtitle = document.getElementById("page-subtitle");
@@ -3065,13 +3247,7 @@ function focusQuick(action) {
         return;
     }
     if (action === "planning") {
-        activateSection("dashboard-section", { keepScroll: true });
-        setTimeout(() => {
-            const panel = document.getElementById("planning-panel");
-            if (panel) {
-                panel.scrollIntoView({ behavior: "smooth", block: "start" });
-            }
-        }, 80);
+        activateSection("planning-section");
     }
 }
 function setupNavigation() {
@@ -3703,8 +3879,11 @@ function axisBRL(value) {
     }
     return "R$ " + value.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
 }
-function renderChart() {
-    const transactions = (0, transactions_js_1.getTransactions)();
+let chartMonth = ""; // período das Análises (lembrado para redesenhos sem argumento, ex.: troca de tema)
+function inMonth(list, month) { return month ? list.filter(t => t.date && t.date.startsWith(month)) : list; }
+function renderChart(month) {
+    if (month !== undefined) chartMonth = month;
+    const transactions = inMonth((0, transactions_js_1.getTransactions)(), chartMonth);
     const income = transactions
         .filter(transaction => transaction.type === "receita")
         .reduce((acc, transaction) => acc + transaction.amount, 0);
@@ -3714,7 +3893,7 @@ function renderChart() {
     const difference = income - expense;
     const caption = transactions.length === 0
         ? "Nenhum lançamento ainda. Adicione uma receita ou despesa para ver o resumo."
-        : `Receitas ${brl(income)} • Despesas ${brl(expense)} • ${difference >= 0 ? "Sobra" : "Falta"} ${brl(Math.abs(difference))} no histórico.`;
+        : `Receitas ${brl(income)} • Despesas ${brl(expense)} • ${difference >= 0 ? "Sobra" : "Falta"} ${brl(Math.abs(difference))} no período.`;
     setCaption("financial-chart-caption", caption);
     const canvas = document.getElementById("financial-chart");
     if (!canvas || typeof Chart === "undefined") {
@@ -3764,8 +3943,9 @@ function renderChart() {
         }
     });
 }
-function renderCategoryChart() {
-    const transactions = (0, transactions_js_1.getTransactions)();
+function renderCategoryChart(month) {
+    if (month !== undefined) chartMonth = month;
+    const transactions = inMonth((0, transactions_js_1.getTransactions)(), chartMonth);
     const expenses = transactions.filter(transaction => transaction.type === "despesa");
     const categoryTotals = {};
     expenses.forEach(transaction => {
@@ -3835,8 +4015,9 @@ function renderCategoryChart() {
         }
     });
 }
-function renderMonthlyEvolutionChart() {
-    const transactions = (0, transactions_js_1.getTransactions)();
+function renderMonthlyEvolutionChart(endMonth) {
+    if (endMonth !== undefined) chartMonth = endMonth;
+    const transactions = (0, transactions_js_1.getTransactions)().filter(t => !chartMonth || !t.date || t.date.slice(0, 7) <= chartMonth);
     const monthlyData = {};
     transactions.forEach(transaction => {
         if (!transaction.date) {
@@ -3859,7 +4040,7 @@ function renderMonthlyEvolutionChart() {
         }
     });
     const labels = Object.keys(monthlyData)
-        .sort();
+        .sort().slice(-12);
     const incomeData = labels.map(month => monthlyData[month].income);
     const expenseData = labels.map(month => monthlyData[month].expense);
     const monthLabel = key => {
@@ -4214,7 +4395,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.1.0";
+exports.APP_VERSION = "3.2.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -6822,6 +7003,9 @@ const dates_js_1 = require("./core/dates.js");
 const planningEngine = require("./modules/planning/engine.js");
 const planningUi = require("./modules/planning/ui.js");
 function renderPlanning() { planningUi.renderPlanning(renderApp); }
+const homeUi = require("./modules/home/ui.js");
+const analyticsUi = require("./modules/analytics/ui.js");
+const getAnalyticsMonth = () => analyticsUi.getMonth();
 let editTransactionCallback = null;
 let currentFilter = "all";
 window.__fcPaymentMethod = window.__fcPaymentMethod || "all";
@@ -6863,19 +7047,21 @@ function renderStep(name, step) {
     }
 }
 function renderApp() {
+    renderStep("início", () => homeUi.renderHome());
+    renderStep("período das análises", () => analyticsUi.renderBar(renderApp));
     renderStep("transações", renderTransactions);
     renderStep("painel", updateDashboard);
     renderStep("relatório mensal", updateMonthlyReport);
     renderStep("gráficos", () => {
-        (0, charts_js_1.renderChart)();
-        (0, charts_js_1.renderCategoryChart)();
+        (0, charts_js_1.renderChart)(getAnalyticsMonth());
+        (0, charts_js_1.renderCategoryChart)(getAnalyticsMonth());
     });
     renderStep("limites por categoria", renderCategoryGoals);
     renderStep("metas", () => (0, ui_js_2.renderGoalsModule)());
     renderStep("cartões", () => (0, ui_js_1.renderCardsModule)());
     renderStep("resumo inteligente", renderSmartDashboard);
     renderStep("insights", renderFinancialInsights);
-    renderStep("evolução mensal", () => (0, charts_js_1.renderMonthlyEvolutionChart)());
+    renderStep("evolução mensal", () => (0, charts_js_1.renderMonthlyEvolutionChart)(getAnalyticsMonth()));
     renderStep("formas de pagamento", renderPaymentSummary);
 }
 function renderTransactions() {
@@ -7162,10 +7348,8 @@ function updateMonthlyReport() {
         return;
     }
     let transactions = (0, transactions_js_1.getTransactions)();
-    if (currentMonth) {
-        transactions = transactions.filter(transaction => transaction.date &&
-            transaction.date.startsWith(currentMonth));
-    }
+    transactions = transactions.filter(transaction => transaction.date &&
+        transaction.date.startsWith(getAnalyticsMonth()));
     const income = transactions
         .filter(transaction => transaction.type === "receita")
         .reduce((acc, transaction) => acc + transaction.amount, 0);
@@ -7226,7 +7410,7 @@ function formatPaymentMethod(method) {
 }
 function renderSmartDashboard() {
     const transactions = (0, transactions_js_1.getTransactions)();
-    const currentMonthValue = currentMonth || getCurrentMonth();
+    const currentMonthValue = getAnalyticsMonth();
     const monthTransactions = transactions.filter(transaction => transaction.date &&
         transaction.date.startsWith(currentMonthValue));
     const income = monthTransactions
@@ -7290,7 +7474,7 @@ function renderFinancialInsights() {
     }
     list.innerHTML = "";
     const transactions = (0, transactions_js_1.getTransactions)();
-    const currentMonthValue = currentMonth || getCurrentMonth();
+    const currentMonthValue = getAnalyticsMonth();
     const monthTransactions = transactions.filter(transaction => transaction.date &&
         transaction.date.startsWith(currentMonthValue));
     const income = monthTransactions
@@ -7408,7 +7592,7 @@ function renderFinancialInsights() {
 }
 function renderPaymentSummary() {
     const transactions = (0, transactions_js_1.getTransactions)();
-    const currentMonthValue = currentMonth || getCurrentMonth();
+    const currentMonthValue = getAnalyticsMonth();
     const expenses = transactions.filter(transaction => transaction.type === "despesa" &&
         transaction.date &&
         transaction.date.startsWith(currentMonthValue));
@@ -7585,10 +7769,25 @@ exports.isReceived = isReceived;
 exports.planningFor = planningFor;
 exports.monthStart = monthStart;
 exports.monthEnd = monthEnd;
+exports.dueText = dueText;
+exports.daysUntil = daysUntil;
 const cardEngine = require("../cards/engine.js");
 const money_js_1 = require("../../core/money.js");
 const dates_js_1 = require("../../core/dates.js");
 const cents = tx => (0, money_js_1.toCents)(tx.amount);
+function daysUntil(from, to) {
+    const [a, b, c] = from.split("-").map(Number), [d, e, f] = to.split("-").map(Number);
+    return Math.round((Date.UTC(d, e - 1, f) - Date.UTC(a, b - 1, c)) / 864e5);
+}
+/** Texto explícito de vencimento (não depende só de cor). */
+function dueText(due, today) {
+    const n = daysUntil(today, due);
+    if (n === 0) return "Vence hoje";
+    if (n === 1) return "Vence amanhã";
+    if (n > 1) return `Vence em ${n} dias`;
+    if (n === -1) return "Venceu ontem";
+    return `Vencida há ${-n} dias`;
+}
 function monthStart(key) { return `${key}-01`; }
 function monthEnd(key) { return `${key}-${String((0, dates_js_1.daysInMonth)(key)).padStart(2, "0")}`; }
 /** Receita já recebida: marcada como recebida OU sem data OU data que já chegou (regra original do painel). */
@@ -7691,7 +7890,26 @@ function planningFor({ txs, cards, today, month, reservedCents = 0 }) {
         return { cardId: card.id, name: card.name, color: card.color || null, limitCents: lim.limitCents, usedCents: lim.usedCents, availableCents: lim.availableCents, usagePercent: lim.usagePercent, overLimit: lim.overLimit,
             invoice: monthInvoices.find(i => String(i.cardId) === String(card.id)) || null };
     });
+    const openBills = bills.filter(b => !b.paid);
+    const openInvoices = invoices.filter(i => i.openCents > 0);
+    const priorBills = openBills.filter(b => b.dueDate < start);
+    const priorInvoices = openInvoices.filter(i => i.dueDate < start);
+    const monthIncomes = incomes.filter(tx => inMonth(tx.date)).map(tx => ({ id: tx.id, description: tx.description || "Receita", category: tx.category || "", date: tx.date, amountCents: cents(tx), received: isReceived(tx, today) })).sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
+    const cardById = new Map(cards.map(c => [String(c.id), c]));
+    const futureInstallments = [];
+    for (const tx of txs) {
+        if (tx.type !== "despesa" || tx.paymentMethod !== "credito" || tx.paid === true || tx.historicalOnly === true || !tx.installment)
+            continue;
+        const card = cardById.get(String(tx.creditCardId));
+        if (!card)
+            continue;
+        const key = cardEngine.resolveInvoiceMonth(tx, card, txs);
+        if (key && key > month)
+            futureInstallments.push({ id: tx.id, description: tx.description || "Compra parcelada", cardName: card.name, invoiceKey: key, number: `${tx.installmentNumber}/${tx.installmentTotal}`, amountCents: cents(tx) });
+    }
+    futureInstallments.sort((a, b) => (a.invoiceKey < b.invoiceKey ? -1 : a.invoiceKey > b.invoiceKey ? 1 : 0));
     return {
+        openBills, openInvoices, priorBills, priorInvoices, monthIncomes, futureInstallments,
         month, today, balanceCents: cash.balanceCents, cash,
         monthBills, monthInvoices, cardsSummary,
         monthBillsOpenCents: monthBillsOpen, monthInvoicesOpenCents: monthInvoicesOpen, monthObligationsOpenCents: monthObligationsOpen,
@@ -7704,11 +7922,12 @@ function planningFor({ txs, cards, today, month, reservedCents = 0 }) {
 
 },
 "modules/planning/ui.js":function(exports,require,module){"use strict";
-// FinControl 3.0.2 — Planejamento Financeiro (painel do dashboard). Só lê dados; pagamentos usam os serviços já existentes
-// (transactions.patchTransactions e cards.service.payInvoice) e depois pedem a atualização da tela via onChange.
+// FinControl 3.2.0 — Planejamento Financeiro (tela própria, pensada para celular).
+// Só lê dados; pagamentos usam os serviços existentes (patchTransactions / payInvoice) e pedem atualização via onChange.
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.renderPlanning = renderPlanning;
 exports.setPlanningMonth = setPlanningMonth;
+exports.longMonth = longMonth;
 const engine = require("./engine.js");
 const transactions_js_1 = require("../../transactions.js");
 const cards_js_1 = require("../../cards.js");
@@ -7719,13 +7938,16 @@ const dates_js_1 = require("../../core/dates.js");
 const modal_js_1 = require("../../utils/modal.js");
 const toast_js_1 = require("../../utils/toast.js");
 const state = { month: null }; // null = mês atual (acompanha a virada de mês)
+const openAcc = new Set();
 let wired = false;
 let refresh = () => { };
 function setPlanningMonth(key) { state.month = key; }
 const brl = money_js_1.formatBRL;
 const esc = format_js_1.esc;
+const MONTHS = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"];
+function longMonth(key) { const [y, m] = String(key).split("-"); return `${MONTHS[Number(m) - 1] || ""} de ${y}`; }
 const LABEL = { pendente: "Pendente", parcial: "Parcialmente paga", paga: "Paga", vencida: "Vencida" };
-const chip = status => `<span class="pl-chip pl-${status}">${LABEL[status] || status}</span>`;
+const chip = (status, text) => `<span class="pl-chip pl-${status}">${text || LABEL[status] || status}</span>`;
 function readReserved() {
     try {
         const entries = JSON.parse(localStorage.getItem("fincontrol_goal_entries") || "[]");
@@ -7740,62 +7962,90 @@ function compute() {
     const month = state.month || (0, dates_js_1.monthKey)(today);
     return engine.planningFor({ txs: (0, transactions_js_1.getTransactions)(), cards: (0, cards_js_1.getCards)(), today, month, reservedCents: readReserved() });
 }
-function stat(label, value, tone = "", hint = "") {
-    return `<div class="pl-stat"><span>${label}</span><strong class="${tone}">${value}</strong>${hint ? `<small>${hint}</small>` : ""}</div>`;
+function item(top, amount, meta, foot) {
+    return `<li class="pl-item"><div class="pl-item-top"><strong class="pl-name">${top}</strong><b class="pl-amt">${amount}</b></div>${meta ? `<p class="pl-meta">${meta}</p>` : ""}${foot ? `<div class="pl-item-foot">${foot}</div>` : ""}</li>`;
 }
-function billRow(b) {
-    const meta = [b.installment ? `parcela ${b.installment}` : "", b.cardName ? `${esc(b.cardName)} (excluído)` : "", b.category ? esc(b.category) : ""].filter(Boolean).join(" · ");
-    return `<li class="pl-row ${b.paid ? "is-paid" : ""}">
-      <div class="pl-row-main"><strong>${esc(b.description)}</strong><small>Vence ${(0, format_js_1.shortDate)(b.dueDate, true)}${meta ? " · " + meta : ""}</small></div>
-      <div class="pl-row-side"><b>${brl(b.amountCents)}</b>${chip(b.status)}${b.paid ? "" : `<button type="button" class="pl-btn" data-act="paybill" data-id="${esc(b.id)}">Marcar paga</button>`}</div></li>`;
+function billRow(b, today) {
+    const bits = [b.paid ? `Vencimento ${(0, format_js_1.shortDate)(b.dueDate, true)}` : `${engine.dueText(b.dueDate, today)} · ${(0, format_js_1.shortDate)(b.dueDate, true)}`];
+    if (b.category)
+        bits.push(esc(b.category));
+    if (b.installment)
+        bits.push(`parcela ${b.installment}`);
+    if (b.cardName)
+        bits.push(`${esc(b.cardName)} (cartão excluído)`);
+    const btn = b.paid ? "" : `<button type="button" class="pl-btn" data-act="paybill" data-id="${esc(b.id)}">Marcar paga</button>`;
+    return item(esc(b.description), brl(b.amountCents), bits.join(" · "), chip(b.status) + btn);
 }
-function invoiceRow(c) {
-    const inv = c.invoice;
-    const limit = `<div class="pl-limit" title="Limite utilizado"><i style="width:${Math.min(100, c.usagePercent)}%" class="${c.overLimit ? "over" : ""}"></i></div>
-      <small>Limite ${brl(c.limitCents)} · usado ${brl(c.usedCents)} · disponível ${brl(c.availableCents)}</small>`;
-    if (!inv)
-        return `<li class="pl-row pl-card"><div class="pl-row-main"><strong>${esc(c.name)}</strong><small>Sem fatura vencendo neste mês</small>${limit}</div></li>`;
-    return `<li class="pl-row pl-card">
-      <div class="pl-row-main"><strong>${esc(c.name)}</strong><small>Fatura ${esc((0, format_js_1.monthLabel)(inv.key))} · vence ${(0, format_js_1.shortDate)(inv.dueDate, true)}</small>
-        <small>Total ${brl(inv.totalCents)} · pago ${brl(inv.paidCents)} · <b>restante ${brl(inv.openCents)}</b></small>${limit}</div>
-      <div class="pl-row-side">${chip(inv.status)}${inv.openCents > 0 ? `<button type="button" class="pl-btn" data-act="payinvoice" data-card="${esc(inv.cardId)}" data-key="${esc(inv.key)}">Pagar fatura</button>` : ""}</div></li>`;
+function invoiceRow(inv, today) {
+    const dl = `<dl class="pl-kv"><div><dt>Total da fatura</dt><dd>${brl(inv.totalCents)}</dd></div><div><dt>Já pago</dt><dd>${brl(inv.paidCents)}</dd></div><div><dt>Restante</dt><dd class="strong">${brl(inv.openCents)}</dd></div></dl>`;
+    const btn = inv.openCents > 0 ? `<button type="button" class="pl-btn" data-act="payinvoice" data-card="${esc(inv.cardId)}" data-key="${esc(inv.key)}">Pagar fatura</button>` : "";
+    const meta = `Fatura ${esc((0, format_js_1.monthLabel)(inv.key))} · ${inv.openCents > 0 ? engine.dueText(inv.dueDate, today) + " · " : "vencimento "}${(0, format_js_1.shortDate)(inv.dueDate, true)}`;
+    return `<li class="pl-item"><div class="pl-item-top"><strong class="pl-name">${esc(inv.cardName)}</strong>${chip(inv.status)}</div><p class="pl-meta">${meta}</p>${dl}${btn ? `<div class="pl-item-foot">${btn}</div>` : ""}</li>`;
+}
+function limitBlock(c) {
+    return `<div class="pl-limit" role="img" aria-label="Limite utilizado ${c.usagePercent}%"><i style="width:${Math.min(100, c.usagePercent)}%" class="${c.overLimit ? "over" : ""}"></i></div>
+      <p class="pl-meta">Limite ${brl(c.limitCents)} · usado ${brl(c.usedCents)} · disponível ${brl(c.availableCents)}</p>`;
+}
+function cardRow(c, today) {
+    if (!c.invoice)
+        return `<li class="pl-item"><div class="pl-item-top"><strong class="pl-name">${esc(c.name)}</strong></div><p class="pl-meta">Sem fatura vencendo neste mês.</p>${limitBlock(c)}</li>`;
+    return invoiceRow(c.invoice, today).replace("</li>", `${limitBlock(c)}</li>`);
+}
+function acc(id, title, summary, body) {
+    return `<details class="pl-acc" data-acc="${id}"${openAcc.has(id) ? " open" : ""}><summary><span class="pl-acc-title">${title}</span><span class="pl-acc-sum">${summary}</span></summary><div class="pl-acc-body">${body}</div></details>`;
+}
+const list = rows => `<ul class="pl-list">${rows.join("")}</ul>`;
+function namesOf(items) {
+    const n = items.map(i => esc(i.description || i.cardName));
+    return n.length <= 3 ? n.join(", ") : `${n.slice(0, 3).join(", ")} e mais ${n.length - 3}`;
+}
+function alertsHtml(p) {
+    const all = [...p.openBills, ...p.openInvoices.map(i => ({ ...i, amountCents: i.openCents }))];
+    const over = all.filter(x => x.dueDate < p.today);
+    const soon = all.filter(x => x.dueDate >= p.today && engine.daysUntil(p.today, x.dueDate) <= 7);
+    const sum = l => l.reduce((s, x) => s + x.amountCents, 0);
+    const out = [];
+    if (over.length)
+        out.push(`<div class="pl-alert danger" role="alert"><strong>${over.length === 1 ? "1 conta vencida" : over.length + " contas vencidas"} · ${brl(sum(over))}</strong><span>${namesOf(over)}</span></div>`);
+    if (soon.length)
+        out.push(`<div class="pl-alert warn"><strong>${soon.length === 1 ? "1 vencimento" : soon.length + " vencimentos"} nos próximos 7 dias · ${brl(sum(soon))}</strong><span>${namesOf(soon)}</span></div>`);
+    return out.join("");
 }
 function html(p) {
-    const label = (0, format_js_1.monthLabel)(p.month);
     const isCurrent = p.month === (0, dates_js_1.monthKey)(p.today);
     const tone = p.projectedCents < 0 ? "neg" : "pos";
-    const carry = p.priorObligationsOpenCents || p.priorIncomePendingCents
-        ? `<li><span>Pendências de meses anteriores (líquido)</span><b>${brl(p.priorIncomePendingCents - p.priorObligationsOpenCents)}</b></li>` : "";
+    const endLabel = (0, format_js_1.shortDate)(engine.monthEnd(p.month), true);
+    const carry = p.priorObligationsOpenCents || p.priorIncomePendingCents ? " Inclui pendências de meses anteriores." : "";
     let pace = "";
     if (isCurrent) {
         const dim = (0, dates_js_1.daysInMonth)(p.month), day = Number(p.today.slice(8, 10));
         const days = Math.max(1, dim - day + 1), weeks = Math.max(1, Math.ceil(days / 7));
         const free = Math.max(0, p.projectedCents);
-        pace = `<p class="pl-pace">Livre para gastar até o fim do mês: <b>${brl(Math.floor(free / days))}/dia</b> · <b>${brl(Math.floor(free / weeks))}/semana</b></p>`;
+        pace = `<p class="pl-pace">Livre para gastar: <b>${brl(Math.floor(free / days))}</b> por dia ou <b>${brl(Math.floor(free / weeks))}</b> por semana.</p>`;
     }
-    return `<div class="pl-head"><h2>Planejamento Financeiro</h2>
-      <div class="pl-nav"><button type="button" class="pl-btn" data-act="prev" aria-label="Mês anterior">‹</button>
-        <span class="pl-month" aria-live="polite">${esc(label)}</span>
-        <button type="button" class="pl-btn" data-act="next" aria-label="Próximo mês">›</button>
-        ${isCurrent ? "" : `<button type="button" class="pl-btn" data-act="today">Hoje</button>`}</div></div>
-      <div class="pl-hero ${tone}"><span>Quanto vai sobrar no final do mês?</span><strong>${brl(p.projectedCents)}</strong>
-        <ul class="pl-formula"><li><span>Saldo atual</span><b>${brl(p.balanceCents)}</b></li>
-          <li><span>+ Receitas previstas ainda não recebidas</span><b>${brl(p.incomeUpToEndCents)}</b></li>
-          <li><span>− Obrigações pendentes até ${(0, format_js_1.shortDate)(engine.monthEnd(p.month), true)}</span><b>${brl(p.obligationsUpToEndCents)}</b></li>${carry}</ul>${pace}</div>
-      <div class="pl-grid">
-        ${stat("Saldo atual disponível", brl(p.balanceCents), p.balanceCents < 0 ? "neg" : "")}
-        ${stat("Contas pendentes", brl(p.monthBillsOpenCents), "", "vencem no mês")}
-        ${stat("Faturas do mês", brl(p.monthInvoicesOpenCents), "", "valor restante a pagar")}
-        ${stat("Obrigações pendentes", brl(p.monthObligationsOpenCents), p.monthObligationsOpenCents ? "neg" : "")}
-        ${stat("Receitas a receber", brl(p.monthIncomePendingCents), "", "previstas no mês")}
-        ${stat("Receitas recebidas", brl(p.monthIncomeReceivedCents), "pos", "no mês")}
-        ${stat("Comprometido no cartão", brl(p.committedCardCents), "", "tudo ainda não pago, com parcelas futuras")}
-        ${p.overdueCents ? stat("Em atraso", brl(p.overdueCents), "neg", "contas e faturas vencidas") : ""}
-      </div>
-      <h3 class="pl-sub">Contas a pagar</h3>
-      <ul class="pl-list">${p.monthBills.length ? p.monthBills.map(billRow).join("") : `<li class="pl-empty">Nenhuma conta com vencimento neste mês.</li>`}</ul>
-      <h3 class="pl-sub">Cartões de crédito</h3>
-      <ul class="pl-list">${p.cardsSummary.length ? p.cardsSummary.map(invoiceRow).join("") : `<li class="pl-empty">Nenhum cartão cadastrado.</li>`}</ul>`;
+    const prior = [...p.priorBills.map(b => billRow(b, p.today)), ...p.priorInvoices.map(i => invoiceRow(i, p.today))];
+    const incomes = p.monthIncomes.map(t => item(esc(t.description), brl(t.amountCents), `${t.received ? "Data" : "Previsto para"} ${(0, format_js_1.shortDate)(t.date, true)}${t.category ? " · " + esc(t.category) : ""}`, chip(t.received ? "paga" : "pendente", t.received ? "Recebida" : "A receber")));
+    const future = p.futureInstallments.map(f => item(esc(f.description), brl(f.amountCents), `${esc(f.cardName)} · parcela ${f.number} · fatura de ${esc((0, format_js_1.monthLabel)(f.invoiceKey))}`, ""));
+    const empty = t => `<p class="pl-empty">${t}</p>`;
+    return `<div class="pl-bar"><div class="pl-nav">
+        <button type="button" class="pl-step" data-act="prev" aria-label="Mês anterior">‹</button>
+        <span class="pl-month" aria-live="polite">${esc(longMonth(p.month))}</span>
+        <button type="button" class="pl-step" data-act="next" aria-label="Próximo mês">›</button></div>
+        ${isCurrent ? "" : `<button type="button" class="pl-today" data-act="today">Mês atual</button>`}</div>
+      ${alertsHtml(p)}
+      <div class="pl-hero ${tone}"><span class="pl-hero-label">Quanto vai sobrar no final do mês?</span>
+        <strong class="pl-hero-value">${brl(p.projectedCents)}</strong>
+        <p class="pl-hero-note">Saldo + receitas a receber − contas e faturas pendentes até ${endLabel}.${carry}</p>${pace}</div>
+      <div class="pl-trio">
+        <div><span>Saldo atual</span><strong class="${p.balanceCents < 0 ? "neg" : ""}">${brl(p.balanceCents)}</strong></div>
+        <div><span>A receber</span><strong class="pos">${brl(p.incomeUpToEndCents)}</strong></div>
+        <div><span>A pagar</span><strong class="${p.obligationsUpToEndCents ? "neg" : ""}">${brl(p.obligationsUpToEndCents)}</strong></div></div>
+      <p class="pl-commit">Comprometido no cartão (com parcelas futuras): <b>${brl(p.committedCardCents)}</b></p>
+      ${acc("bills", "Contas a pagar", `${p.monthBills.length} no mês · restante ${brl(p.monthBillsOpenCents)}`, p.monthBills.length ? list(p.monthBills.map(b => billRow(b, p.today))) : empty("Nenhuma conta com vencimento neste mês."))}
+      ${acc("cards", "Cartões de crédito", `Faturas do mês · restante ${brl(p.monthInvoicesOpenCents)}`, p.cardsSummary.length ? list(p.cardsSummary.map(c => cardRow(c, p.today))) : empty("Nenhum cartão cadastrado."))}
+      ${acc("income", "Receitas do mês", `A receber ${brl(p.monthIncomePendingCents)} · recebidas ${brl(p.monthIncomeReceivedCents)}`, incomes.length ? list(incomes) : empty("Nenhuma receita neste mês."))}
+      ${prior.length ? acc("prior", "Pendências de meses anteriores", `${prior.length} ${prior.length === 1 ? "item" : "itens"} · ${brl(p.priorObligationsOpenCents)}`, list(prior)) : ""}
+      ${future.length ? acc("future", "Parcelas futuras no cartão", `${future.length} ${future.length === 1 ? "parcela" : "parcelas"} depois deste mês`, list(future)) : ""}`;
 }
 async function payBill(id) {
     const tx = (0, transactions_js_1.getTransactions)().find(t => String(t.id) === String(id));
@@ -7831,22 +8081,20 @@ async function payInvoice(cardId, key) {
 }
 function renderPlanning(onChange) {
     refresh = onChange || refresh;
-    let panel = document.getElementById("planning-panel");
-    if (!panel) {
-        const old = document.getElementById("weekly-budget-panel");
-        if (old)
-            old.remove();
-        panel = document.createElement("section");
-        panel.id = "planning-panel";
-        panel.className = "planning-panel";
-        const dashboard = document.querySelector(".dashboard");
-        if (dashboard)
-            dashboard.insertAdjacentElement("afterend", panel);
-        else
-            return;
-    }
+    const panel = document.getElementById("planning-panel");
+    if (!panel)
+        return;
     if (!wired) {
         wired = true;
+        panel.addEventListener("toggle", event => {
+            const d = event.target;
+            if (d && d.matches && d.matches("details[data-acc]")) {
+                if (d.open)
+                    openAcc.add(d.dataset.acc);
+                else
+                    openAcc.delete(d.dataset.acc);
+            }
+        }, true);
         panel.addEventListener("click", event => {
             const btn = event.target.closest && event.target.closest("[data-act]");
             if (!btn)
@@ -7868,6 +8116,121 @@ function renderPlanning(onChange) {
         });
     }
     panel.innerHTML = html(compute());
+}
+
+},
+"modules/home/ui.js":function(exports,require,module){"use strict";
+// FinControl 3.2.0 — tela Início enxuta: saldo, resumo do mês, próximos vencimentos e transações recentes.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.renderHome = renderHome;
+const engine = require("../planning/engine.js");
+const planningUi = require("../planning/ui.js");
+const transactions_js_1 = require("../../transactions.js");
+const cards_js_1 = require("../../cards.js");
+const format_js_1 = require("../cards/format.js");
+const money_js_1 = require("../../core/money.js");
+const dates_js_1 = require("../../core/dates.js");
+const esc = format_js_1.esc, brl = money_js_1.formatBRL;
+let wired = false;
+const METHOD = { pix: "Pix", debito: "Débito", credito: "Crédito", dinheiro: "Dinheiro" };
+function go(section) {
+    const btn = document.querySelector(`.app-nav .nav-btn[data-section="${section}"]`);
+    if (btn)
+        btn.click();
+}
+function dueRow(x, today) {
+    const status = x.dueDate < today ? "vencida" : "pendente";
+    const name = x.kind === "invoice" ? `Fatura ${esc(x.cardName)}` : esc(x.description);
+    return `<li><button type="button" class="home-row" data-go="planning-section">
+      <span class="home-row-main"><strong>${name}</strong><small>${engine.dueText(x.dueDate, today)} · ${(0, format_js_1.shortDate)(x.dueDate, true)}</small></span>
+      <span class="home-row-side"><b>${brl(x.cents)}</b><span class="pl-chip pl-${status}">${status === "vencida" ? "Vencida" : "A vencer"}</span></span></button></li>`;
+}
+function recentRow(t) {
+    const income = t.type === "receita";
+    const meta = [(0, format_js_1.shortDate)(t.date, true), t.category ? esc(t.category) : "", income ? "" : (METHOD[t.paymentMethod] || "")].filter(Boolean).join(" · ");
+    return `<li><button type="button" class="home-row" data-go="transactions-section">
+      <span class="home-row-main"><strong>${esc(t.description || "Sem descrição")}</strong><small>${meta}</small></span>
+      <span class="home-row-side"><b class="${income ? "pos" : "neg"}">${income ? "+" : "−"} ${brl((0, money_js_1.toCents)(t.amount))}</b></span></button></li>`;
+}
+function renderHome() {
+    const root = document.getElementById("home-root");
+    if (!root)
+        return;
+    if (!wired) {
+        wired = true;
+        root.addEventListener("click", event => {
+            const el = event.target.closest && event.target.closest("[data-go]");
+            if (el)
+                go(el.getAttribute("data-go"));
+        });
+    }
+    const today = (0, dates_js_1.todayISO)(), month = (0, dates_js_1.monthKey)(today);
+    const txs = (0, transactions_js_1.getTransactions)();
+    // resumo do mês (mesma regra do relatório mensal: pela data do lançamento)
+    let income = 0, expense = 0;
+    for (const t of txs) {
+        if (!t.date || !t.date.startsWith(month))
+            continue;
+        if (t.type === "receita")
+            income += (0, money_js_1.toCents)(t.amount);
+        else if (t.type === "despesa")
+            expense += (0, money_js_1.toCents)(t.amount);
+    }
+    const set = (id, v) => { const e = document.getElementById(id); if (e)
+        e.innerHTML = v; };
+    set("home-month-title", `Resumo de ${esc(planningUi.longMonth(month))}`);
+    set("home-income", brl(income));
+    set("home-expense", brl(expense));
+    const result = income - expense;
+    set("home-result", `${result < 0 ? "−" : ""}${brl(Math.abs(result))}`);
+    const rs = document.getElementById("home-result");
+    if (rs)
+        rs.className = result < 0 ? "neg" : "pos";
+    // próximos vencimentos (até 3; vencidas primeiro, depois por data)
+    const p = engine.planningFor({ txs, cards: (0, cards_js_1.getCards)(), today, month, reservedCents: 0 });
+    const due = [...p.openBills.map(b => ({ ...b, kind: "bill", cents: b.amountCents })), ...p.openInvoices.map(i => ({ ...i, kind: "invoice", cents: i.openCents }))]
+        .sort((a, b) => (a.dueDate < b.dueDate ? -1 : a.dueDate > b.dueDate ? 1 : 0)).slice(0, 3);
+    set("home-due-list", due.length ? due.map(x => dueRow(x, today)).join("") : `<li class="home-empty">Nenhuma conta ou fatura pendente.</li>`);
+    const recent = txs.filter(t => t.date && t.date <= today && t.historicalOnly !== true)
+        .map((t, i) => ({ t, i })).sort((a, b) => (a.t.date < b.t.date ? 1 : a.t.date > b.t.date ? -1 : b.i - a.i)).slice(0, 5).map(x => x.t);
+    set("home-recent-list", recent.length ? recent.map(recentRow).join("") : `<li class="home-empty">Nenhuma transação ainda. Toque em “Nova transação”.</li>`);
+}
+
+},
+"modules/analytics/ui.js":function(exports,require,module){"use strict";
+// FinControl 3.2.0 — aba Análises: seletor de período (mês) que alimenta relatório, insights e gráficos.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.getMonth = getMonth;
+exports.renderBar = renderBar;
+const dates_js_1 = require("../../core/dates.js");
+const planningUi = require("../planning/ui.js");
+let month = null; // null = mês atual
+let wired = false;
+function getMonth() { return month || (0, dates_js_1.currentMonthKey)(); }
+function renderBar(onChange) {
+    const bar = document.getElementById("an-bar");
+    if (!bar)
+        return;
+    if (!wired) {
+        wired = true;
+        bar.addEventListener("click", event => {
+            const b = event.target.closest && event.target.closest("[data-an]");
+            if (!b)
+                return;
+            const a = b.getAttribute("data-an");
+            if (a === "prev" || a === "next")
+                month = (0, dates_js_1.addMonthsToKey)(getMonth(), a === "prev" ? -1 : 1);
+            else
+                month = null;
+            onChange();
+        });
+    }
+    const cur = getMonth() === (0, dates_js_1.currentMonthKey)();
+    bar.innerHTML = `<div class="pl-nav"><button type="button" class="pl-step" data-an="prev" aria-label="Mês anterior">‹</button>
+      <span class="pl-month" aria-live="polite">${planningUi.longMonth(getMonth())}</span>
+      <button type="button" class="pl-step" data-an="next" aria-label="Próximo mês">›</button></div>
+      ${cur ? "" : `<button type="button" class="pl-today" data-an="today">Mês atual</button>`}`;
+    document.querySelectorAll("[data-an-label]").forEach(e => { e.textContent = planningUi.longMonth(getMonth()); });
 }
 
 },

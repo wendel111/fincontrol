@@ -32,3 +32,20 @@ index.html (módulos app, backup, cards, goals, storage, transactions, ui, cards
 - Se o armazenamento encher no meio de "pagar fatura", pode ficar parcialmente gravado (raro).
 - A cópia `fincontrol_backup_pre_import` não tem botão de restauração na tela.
 - Chart.js continua vindo de CDN (gráficos exigem internet).
+
+---
+# 3.2.0 — Interface mobile (resumo técnico)
+## Mudanças
+- index.html: novas seções `analytics-section`, `planning-section`, `more-section`; Início reescrito (módulo `modules/home/ui.js`); `modules/analytics/ui.js` (período); `modules/planning/ui.js` refeito para celular; `modules/planning/engine.js` ganhou listas (`openBills`, `openInvoices`, `priorBills/Invoices`, `monthIncomes`, `futureInstallments`) e `dueText/daysUntil` — regras de cálculo inalteradas.
+- ui.js: relatório mensal, resumo inteligente, insights e formas de pagamento passam a usar o mês das Análises (padrão: mês atual). Antes o "Resumo do mês" mostrava todo o histórico quando nenhum mês estava filtrado.
+- charts.js: gráficos de receitas x despesas e categorias filtram pelo mês das Análises; evolução mostra até 12 meses até o mês escolhido; o período é lembrado ao trocar de tema.
+- CSS: navegação 5 itens (+ side-only no desktop), correções de overflow (Cartões, Metas), formulário e lista de transações responsivos.
+- sw.js VERSION 3.2.0; meta fincontrol-build 3.2.0; APP_VERSION 3.2.0. Manifesto, ícones e _headers inalterados.
+## Verificado (Playwright/Chromium, dados de teste isolados, CDN bloqueada)
+- 360, 390, 430 e 1280 px: sem rolagem horizontal em Início, Análises, Planejamento, Transações, Cartões, Metas, Ajustes e Mais; navegação inferior não cobre o fim do conteúdo; sem erros de JS.
+- Fluxos: Nova transação pelo Início (persiste, saldo não muda se pendente); Ver todas / Ver planejamento; acordeões mantêm estado; pagar conta e pagar fatura (saldo −R$ 400); botões de mês lado a lado (40 px); troca de mês; exportar backup, apagar transações e importar (14 transações e 2 cartões restaurados); persistência após recarregar.
+- Regras financeiras (cenários 1–7 da especificação anterior + histórico/cartão excluído/atrasada): todas passam.
+- Gráficos: dados conferidos com um stub de Chart.js (filtro por mês correto; gráficos só existem na aba Análises).
+## NÃO verificado
+- Aparência real dos gráficos (Chart.js vem de CDN e não carregou no ambiente de teste), Android real/Chrome instalado, ciclo de atualização do Service Worker, tema claro além do Planejamento, teclado virtual sobre formulários, acessibilidade com leitor de tela.
+- Limites: ao trocar o mês nas Análises, a aba Transações não é afetada (filtros independentes).

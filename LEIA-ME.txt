@@ -51,3 +51,14 @@ ATUALIZAÇÃO 3.0.2 — PLANEJAMENTO FINANCEIRO MENSAL
 - Não há mudança de formato de dados: nenhum dado migrado, backup/restauração inalterados.
 - Substitui o painel antigo "Planejamento até o próximo mês".
 - Suba a pasta inteira; VERSION do sw.js e fincontrol-build já estão em 3.0.2.
+
+
+ATUALIZAÇÃO 3.2.0 — INTERFACE MOBILE SIMPLIFICADA
+- Início enxuto: saldo disponível, botão "Nova transação", resumo de receitas/despesas do mês, até 3 próximos vencimentos (vencidos primeiro) e 5 transações recentes.
+- Nova aba "Análises": período por mês (‹ ›), resumo do período, 3 gráficos (receitas x despesas, categorias, evolução de 12 meses), formas de pagamento, cartões, insights e indicadores gerais. Os gráficos saíram do Início.
+- Navegação no celular com 5 destinos: Início, Transações, Cartões, Análises e Mais. Em "Mais": Planejamento, Metas e Ajustes. No computador o menu lateral mostra todas as seções.
+- Planejamento em tela própria: seletor de mês compacto na mesma linha, alertas de vencidas/próximos 7 dias, "Quanto vai sobrar", Saldo/A receber/A pagar e acordeões (Contas, Cartões, Receitas, Pendências anteriores, Parcelas futuras).
+- Ajustes responsivos: formulário de transação sem campos vazios, lista de transações compacta, abas de Cartões e Metas sem rolagem lateral, nomes longos quebram sem cobrir valores.
+- Nenhuma chave de dados foi alterada: backups antigos continuam compatíveis e nada é migrado/apagado.
+- Filtro do mês das Análises é independente do filtro da aba Transações.
+- Suba a pasta inteira. VERSION do sw.js e fincontrol-build estão em 3.2.0.
