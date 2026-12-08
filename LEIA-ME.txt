@@ -79,3 +79,13 @@ ATUALIZAÇÃO 3.4.0 — CARTÕES COMO CARTEIRA DIGITAL
 - Acessibilidade: cartões são um grupo de opções (setas, Home e End trocam de cartão; Enter/Espaço selecionam), abas com setas, rótulos que resumem cada cartão, foco visível, cores do formulário com estado pressionado.
 - Sem mudança de cálculos nem de formato de dados; backups antigos continuam compatíveis.
 - VERSION do sw.js, fincontrol-build e APP_VERSION em 3.4.0.
+
+
+ATUALIZAÇÃO 3.5.0 — TEMA CLARO, SAUDAÇÃO E NAVEGAÇÃO
+- Tema claro corrigido em toda a interface: navegação, cartões, formulários, status, indicadores e mensagens. Cores de texto/indicadores agora atingem contraste mínimo de 4,5:1 nos fundos claros.
+- A tela Início mostra "Olá, [nome]!" já no primeiro carregamento (sem precisar trocar de aba). Sem nome salvo, mostra apenas "Olá!".
+- O nome continua sendo definido em Ajustes > Personalizar início, fica somente neste aparelho, atualiza a saudação na hora e é removido por "Apagar todos os dados".
+- Navegação inferior com no máximo 5 destinos: Início, Transações, Cartões, Análises e Mais (Planejamento, Metas e Ajustes). No desktop a barra lateral mantém os 7 destinos.
+- O aviso de nova versão passou a usar as cores do tema atual e a respeitar a barra inferior/área segura.
+- Nenhuma regra financeira, chave de dados ou formato de backup foi alterado.
+- VERSION do sw.js, fincontrol-build e APP_VERSION em 3.5.0.

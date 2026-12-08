@@ -4,13 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="color-scheme" content="dark light">
+    <meta name="theme-color" content="#060c17">
     <script>
-    /* Tema aplicado antes da primeira pintura: evita piscar a tela clara. */
+    /* Tema aplicado antes da primeira pintura: evita piscar a tela clara e já ajusta a barra do navegador. */
     try {
       var __fcSavedTheme = localStorage.getItem("fincontrol_theme");
-      document.documentElement.setAttribute("data-theme", __fcSavedTheme === "light" ? "light" : "dark");
+      var __fcTheme = __fcSavedTheme === "light" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", __fcTheme);
+      document.documentElement.style.colorScheme = __fcTheme;
+      var __fcThemeMeta = document.querySelector('meta[name="theme-color"]');
+      if (__fcThemeMeta) __fcThemeMeta.setAttribute("content", __fcTheme === "light" ? "#eef3fb" : "#060c17");
     } catch (error) {
       document.documentElement.setAttribute("data-theme", "dark");
+      document.documentElement.style.colorScheme = "dark";
     }
     </script>
     <title>FinControl — controle financeiro pessoal</title>
@@ -1258,7 +1264,7 @@ small {
 .gm-title small { color:var(--text-secondary); font-size:.78rem; }
 .gm-badge { font-size:.68rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; padding:4px 9px; border-radius:999px; white-space:nowrap; background:var(--surface-muted); color:var(--text-secondary); }
 .gm-badge.gm-ok { background:color-mix(in srgb, var(--success) 16%, transparent); color:var(--success); }
-.gm-badge.gm-warn { background:color-mix(in srgb, var(--warning) 20%, transparent); color:#b45309; }
+.gm-badge.gm-warn { background:color-mix(in srgb, var(--warning) 20%, transparent); color:var(--warning); }
 .gm-badge.gm-danger { background:color-mix(in srgb, var(--danger) 16%, transparent); color:var(--danger); }
 .gm-desc { margin:0; font-size:.86rem; color:var(--text-secondary); }
 .gm-amounts { display:flex; align-items:baseline; gap:8px; flex-wrap:wrap; }
@@ -1273,10 +1279,10 @@ small {
 .gm-stats { display:grid; grid-template-columns:1fr 1fr; gap:10px 14px; }
 .gm-stats small { display:block; color:var(--text-secondary); font-size:.72rem; }
 .gm-stats b { font-size:.95rem; }
-.gm-tone-warn b { color:#b45309; }
+.gm-tone-warn b { color:var(--warning); }
 .gm-tone-danger b { color:var(--danger); }
 .gm-forecast, .gm-compat, .gm-reserved { margin:0; font-size:.82rem; color:var(--text-secondary); }
-.gm-forecast.gm-late, .gm-compat.gm-warn { color:#b45309; font-weight:600; }
+.gm-forecast.gm-late, .gm-compat.gm-warn { color:var(--warning); font-weight:600; }
 .gm-compat.gm-ok { color:var(--success); font-weight:600; }
 .gm-actions { padding-top:4px; }
 .gm-card .gm-actions .gm-btn { padding:8px 11px; min-height:38px; font-size:.82rem; }
@@ -1306,7 +1312,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="theme-color" content="#060c17"><meta name="fincontrol-build" content="3.4.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
+    <meta name="fincontrol-build" content="3.5.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -1362,9 +1368,14 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
   --primary:#1d5fd6;
   --primary-hover:#1749a6;
   --primary-2:#1d5fd6;
+  --blue:#1d5fd6;
+  --blue-soft:#1d5fd6;
+  --green:#067a52;
+  --yellow:#7a5000;
+  --orange:#96430a;
   --success:#067a52;
   --danger:#c43030;
-  --warning:#a16200;
+  --warning:#7a5000;
   --info:#1d5fd6;
   --hero:linear-gradient(140deg,#1f4f8f 0%,#173d70 55%,#10294d 100%);
   --hero-text:#ffffff;
@@ -1947,7 +1958,7 @@ form{display:grid;gap:12px}
 .pl-vencida{background:rgba(248,113,113,.14);color:var(--danger)}
 
 /* ------------------------------------------------ toast & modal */
-#toast-container{position:fixed;right:16px;bottom:calc(var(--nav-h) + 18px);left:16px;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
+#toast-container{position:fixed;right:16px;bottom:calc(var(--nav-h) + 18px + env(safe-area-inset-bottom));left:16px;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none}
 .toast{
   display:flex;align-items:flex-start;gap:9px;width:auto;max-width:390px;margin:0;
   padding:11px 14px;border-radius:13px;border:1px solid var(--border);
@@ -2151,6 +2162,27 @@ form{display:grid;gap:12px}
 [data-theme="light"] .payment-debito{color:#1749a6;background:#e9f0ff;border-color:#b7cbf7}
 [data-theme="light"] .payment-credito{color:#984600;background:#fff1df;border-color:#f3c38c}
 [data-theme="light"] .payment-dinheiro{color:#087a52;background:#e4f5ed;border-color:#a4dec2}
+[data-theme="light"] .installment-tag{color:#5b21b6;background:#f3e8ff;border-color:#d8b4fe}
+[data-theme="light"] #credit-usage-card{color:#0e7490}
+[data-theme="light"] #top-category-card{color:#6d28d9}
+[data-theme="light"] .metric-category{--metric:#6d28d9}
+[data-theme="light"] .metric-usage{--metric:#0e7490}
+[data-theme="light"] .gm-amounts em{color:color-mix(in srgb,var(--gm-accent) 52%,#000)}
+[data-theme="light"] .brand-logo{box-shadow:0 8px 20px rgba(16,36,66,.18)}
+/* ---------- aviso de nova versão (tema claro/escuro + área segura) ---------- */
+#fc-update-banner{
+  position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom));
+  z-index:99998;display:flex;gap:12px;align-items:center;justify-content:space-between;
+  padding:12px 14px;border-radius:14px;background:var(--surface-raised);color:var(--text-primary);
+  border:1px solid var(--border-strong);box-shadow:var(--shadow);
+  font:600 13.5px/1.35 Inter,system-ui,sans-serif;
+}
+#fc-update-banner .fc-update-actions{display:flex;gap:8px;flex:none}
+#fc-update-banner button{padding:8px 12px;border:1px solid var(--border);border-radius:9px;font:700 12.5px Inter,system-ui,sans-serif;cursor:pointer}
+#fc-update-banner .fc-update-later{background:transparent;color:var(--text-secondary)}
+#fc-update-banner .fc-update-reload{background:var(--primary);border-color:var(--primary);color:var(--surface)}
+@media (min-width:1024px){#fc-update-banner{bottom:20px;left:auto;max-width:440px}}
+@media (max-width:520px){#fc-update-banner{flex-direction:column;align-items:stretch}#fc-update-banner .fc-update-actions{justify-content:flex-end}}
 /* ============================================================
    FinControl 3.4 — Cartões: carteira digital (somente apresentação)
    ============================================================ */
@@ -2504,7 +2536,7 @@ form{display:grid;gap:12px}
                         <div class="form-field">
                             <label for="type">Tipo</label>
                             <select id="type" required>
-                                <option value="">Selecione o tipo</option>
+                                <option value="">Tipo</option>
                                 <option value="receita">Receita</option>
                                 <option value="despesa">Despesa</option>
                             </select>
@@ -2513,7 +2545,7 @@ form{display:grid;gap:12px}
                         <div class="form-field">
                             <label for="category">Categoria</label>
                             <select id="category" required>
-                                <option value="">Selecione uma categoria</option>
+                                <option value="">Categoria</option>
                             </select>
                         </div>
                     </div>
@@ -2551,7 +2583,7 @@ form{display:grid;gap:12px}
                         <div class="form-field">
                             <label for="credit-card-select">Cartão de crédito</label>
                             <select id="credit-card-select" style="display: none;">
-                                <option value="">Selecione o cartão</option>
+                                <option value="">Cartão</option>
                             </select>
                         </div>
                     </div>
@@ -2669,7 +2701,7 @@ form{display:grid;gap:12px}
                     <div class="form-field">
                         <label for="goal-category">Categoria</label>
                         <select id="goal-category" required>
-                            <option value="">Selecione a categoria</option>
+                            <option value="">Categoria</option>
                             <option value="Alimentação">Alimentação</option>
                             <option value="Transporte">Transporte</option>
                             <option value="Saúde">Saúde</option>
@@ -3000,6 +3032,33 @@ clearDataButton.addEventListener("click", async () => {
     localStorage.removeItem("fincontrol_profile_name");
     location.reload();
 });
+// Definido antes do setupNavigation(): com `var`, a atribuição só existia depois
+// do primeiro activateSection, e o título inicial ficava "Visão geral".
+var SECTION_META = {
+    "analytics-section": { title: "Análises", subtitle: "Gráficos, categorias e insights do período." },
+    "planning-section": { title: "Planejamento", subtitle: "Quanto vai sobrar, contas e faturas do mês." },
+    "more-section": { title: "Mais", subtitle: "Planejamento, metas e ajustes." },
+    "dashboard-section": {
+        title: "Visão geral",
+        subtitle: "Saldo, faturas e o que vem pela frente."
+    },
+    "transactions-section": {
+        title: "Transações",
+        subtitle: "Registre entradas e saídas, filtre e acompanhe o status."
+    },
+    "cards-section": {
+        title: "Cartões e faturas",
+        subtitle: "Limites, compras parceladas e pagamentos de fatura."
+    },
+    "goals-section": {
+        title: "Metas e limites",
+        subtitle: "Objetivos com prazo e limites mensais por categoria."
+    },
+    "settings-section": {
+        title: "Ajustes",
+        subtitle: "Backup, aparência e dados salvos neste aparelho."
+    }
+};
 themeButton.addEventListener("click", theme_js_1.toggleTheme);
 const settingsThemeButton = document.getElementById("theme-toggle-settings");
 if (settingsThemeButton) {
@@ -3272,38 +3331,13 @@ function handleGoalSubmit(event) {
     renderApp();
     goalForm.reset();
 }
-var SECTION_META = {
-    "analytics-section": { title: "Análises", subtitle: "Gráficos, categorias e insights do período." },
-    "planning-section": { title: "Planejamento", subtitle: "Quanto vai sobrar, contas e faturas do mês." },
-    "more-section": { title: "Mais", subtitle: "Planejamento, metas e ajustes." },
-    "dashboard-section": {
-        title: "Visão geral",
-        subtitle: "Saldo, faturas e o que vem pela frente."
-    },
-    "transactions-section": {
-        title: "Transações",
-        subtitle: "Registre entradas e saídas, filtre e acompanhe o status."
-    },
-    "cards-section": {
-        title: "Cartões e faturas",
-        subtitle: "Limites, compras parceladas e pagamentos de fatura."
-    },
-    "goals-section": {
-        title: "Metas e limites",
-        subtitle: "Objetivos com prazo e limites mensais por categoria."
-    },
-    "settings-section": {
-        title: "Ajustes",
-        subtitle: "Backup, aparência e dados salvos neste aparelho."
-    }
-};
 function profileName() {
     try { return String(localStorage.getItem(PROFILE_NAME_KEY) || "").trim().slice(0, 32); }
     catch (_) { return ""; }
 }
 function homeGreeting() {
     const name = profileName();
-    return name ? `Olá, ${name}!` : "Seu resumo";
+    return name ? `Olá, ${name}!` : "Olá!";
 }
 function activateSection(sectionId, options = {}) {
     const section = document.getElementById(sectionId);
@@ -4531,7 +4565,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.4.0";
+exports.APP_VERSION = "3.5.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -7048,6 +7082,9 @@ function renderAllCharts() {
 function updateButtonText(theme) {
     const themeMeta = document.querySelector('meta[name="theme-color"]');
     if (themeMeta) themeMeta.setAttribute("content", theme === "light" ? "#eef3fb" : "#060c17");
+    // No iOS instalado, "default" deixa os ícones da barra de status escuros (legíveis no tema claro).
+    const statusBar = document.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]');
+    if (statusBar) statusBar.setAttribute("content", theme === "light" ? "default" : "black-translucent");
     const button = document.getElementById("theme-toggle");
     if (!button) {
         return;
@@ -8439,8 +8476,7 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
       var bar = document.createElement("div");
       bar.id = "fc-update-banner";
       bar.setAttribute("role", "status");
-      bar.style.cssText = "position:fixed;left:12px;right:12px;bottom:12px;z-index:99998;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:12px;background:#1C293B;color:#fff;border:1px solid #20C997;font:600 14px/1.35 Inter,system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4)";
-      bar.innerHTML = '<span>Nova versão do FinControl disponível.</span><span style="display:flex;gap:8px"><button type="button" data-act="later" style="padding:8px 12px;border:0;border-radius:8px;background:transparent;color:#fff;font-weight:600">Depois</button><button type="button" data-act="reload" style="padding:8px 12px;border:0;border-radius:8px;background:#20C997;color:#06251c;font-weight:700">Atualizar</button></span>';
+      bar.innerHTML = '<span>Nova versão do FinControl disponível.</span><span class="fc-update-actions"><button type="button" class="fc-update-later" data-act="later">Depois</button><button type="button" class="fc-update-reload" data-act="reload">Atualizar</button></span>';
       bar.addEventListener("click", function (event) {
         var act = event.target && event.target.getAttribute && event.target.getAttribute("data-act");
         if (act === "reload") location.reload();

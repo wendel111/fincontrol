@@ -66,3 +66,24 @@ index.html (módulos app, backup, cards, goals, storage, transactions, ui, cards
 ## NÃO verificado
 - Leitor de tela real (NVDA/TalkBack/VoiceOver); apenas atributos e navegação por teclado foram testados.
 - Android real e ciclo de atualização do Service Worker; backup/importação com a nova versão (nenhuma chave de dados mudou).
+
+---
+# 3.5.0 — Tema claro, saudação e navegação
+## Alterações (localizadas sobre o 3.4.0)
+- index.html: `SECTION_META` passou a ser atribuído antes de `setupNavigation()`. Antes, o primeiro `activateSection` rodava sem os metadados e o título inicial ficava "Visão geral"; a saudação só aparecia após trocar de aba.
+- Saudação neutra: sem nome salvo, o título é "Olá!" (antes "Seu resumo"); com nome, "Olá, [nome]!". O nome continua em `fincontrol_profile_name`, somente neste aparelho.
+- Tokens do tema claro ajustados (`--green`, `--yellow`, `--orange`, `--success`, `--warning`, `--info`), com correções específicas para tags de fatura, parcelamento, cartões de indicadores e percentuais de metas.
+- `meta[name="theme-color"]` inicial agora é definido pelo tema salvo no script do `<head>`; o toggle continua atualizando a barra do navegador.
+- Aviso de nova versão: removido o estilo embutido escuro (`#1C293B`); agora usa `--surface-raised`, `--text-primary`, `--primary`, fica acima da navegação inferior e respeita `env(safe-area-inset-bottom)`.
+- Toasts também respeitam a área segura; rótulos de selects longos encurtados para não truncar em telas de 360 px.
+- Nenhuma mudança em engine, cálculos, chaves de dados ou formato de backup.
+- Versão 3.5.0 em sw.js, meta `fincontrol-build` e `APP_VERSION`.
+## Verificado (Chromium, iframes em 360/390/430 px e 1280 px)
+- Contraste calculado em todas as seções (Início, Transações, Cartões, Análises, Planejamento, Metas, Ajustes e Mais) no tema claro: nenhum texto abaixo de 4,5:1 (3:1 para texto grande).
+- Saudação: "Olá!" sem nome e "Olá, Felipe Silva!" com nome, já no primeiro carregamento; salvar em Ajustes atualiza sem recarregar; tema e nome persistem após reload.
+- Apagar todos os dados remove o nome e as chaves financeiras, mantém o tema e volta a "Olá!".
+- Navegação inferior com 5 destinos e "Mais" com os 3 restantes; barra lateral desktop com 7 destinos e "Mais" oculto.
+- Sem rolagem horizontal e sem conteúdo coberto pela barra inferior ao final de cada seção; aviso de nova versão visível acima da barra nos dois temas.
+## NÃO verificado
+- Aparelho Android/iOS real e ciclo real de atualização do Service Worker.
+- Leitor de tela real; apenas contraste, foco e navegação por teclado foram conferidos.
