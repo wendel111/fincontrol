@@ -1,0 +1,23 @@
+OCR local do FinControl
+=======================
+
+Estes arquivos são carregados SOMENTE quando a pessoa escolhe "Ler comprovante".
+A imagem, o texto reconhecido e os dados financeiros nunca saem deste aparelho.
+
+Conteúdo (Tesseract.js 5.1.1 + tessdata_fast português):
+- tesseract.min.js .............. biblioteca do navegador
+- worker.min.js ................ Web Worker do OCR
+- tesseract-core.wasm.js ........ núcleo WebAssembly (sem SIMD, mais compatível)
+- por.traineddata.gz ............ idioma português (~1 MB, versão fast)
+
+Tamanho total aproximado: 6 MB.
+
+Funcionamento offline:
+- O app continua funcionando offline sem o OCR.
+- Na primeira leitura, o navegador baixa estes arquivos e o service worker os
+  guarda em cache. Depois disso, o OCR também funciona offline.
+- O Tesseract.js usa um cache próprio (IndexedDB) para o idioma.
+
+Licenças:
+- Tesseract.js: Apache 2.0 (LICENSE-tesseract.js.md)
+- tessdata_fast: Apache 2.0 (LICENSE-tessdata.txt)

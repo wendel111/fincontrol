@@ -1312,7 +1312,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="fincontrol-build" content="3.5.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
+    <meta name="fincontrol-build" content="3.6.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -2246,6 +2246,151 @@ form{display:grid;gap:12px}
 .cm-tab{flex:0 1 auto;min-height:40px}
 .cm-tab-body:focus-visible{outline:3px solid var(--primary);outline-offset:2px;border-radius:12px}
 @media (prefers-reduced-motion:reduce){.cm-card,.cm-bar>div{transition:none}.cm-card:hover{transform:none}}
+/* ============================================================
+   FinControl 3.6 — recorrências, lote, CSV, primeiro acesso e OCR
+   Somente apresentação; os dados continuam em transações normais.
+   ============================================================ */
+.fc-hidden{display:none!important}
+.fc-tx-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px;margin:0 0 12px}
+.fc-tx-tools .fc-action-btn{width:auto;min-width:0}
+@media (max-width:340px){.fc-tx-tools{grid-template-columns:1fr}}
+.fc-action-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:44px;padding:9px 13px;border:1px solid var(--border);border-radius:12px;
+  background:var(--surface-raised);color:var(--text-primary);font:600 13px Inter,system-ui,sans-serif;
+  cursor:pointer;text-align:center;
+}
+.fc-action-btn:hover{border-color:var(--border-strong);background:var(--surface-muted)}
+.fc-action-btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.fc-action-btn.primary:hover{background:var(--primary-hover)}
+.fc-action-btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 45%,transparent)}
+.fc-action-btn.small{min-height:38px;padding:7px 10px;font-size:12px}
+.fc-action-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.fc-tools-note{margin:-4px 0 14px;font-size:12px;color:var(--text-secondary)}
+.fc-link-btn{width:auto;min-height:40px;padding:0;border:0;background:none;color:var(--primary);font:600 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.recurring-tag{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:color-mix(in srgb,var(--primary) 13%,transparent);color:var(--primary);vertical-align:middle}
+.fc-rec-acc{margin-bottom:12px}
+.fc-rec-summary-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fc-rule-list{display:grid;gap:10px}
+.fc-rule{
+  display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:13px;
+  background:var(--surface-raised);
+}
+.fc-rule-top{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.fc-rule-copy{min-width:0;flex:1}
+.fc-rule-copy strong{display:block;font-size:14px;overflow-wrap:anywhere}
+.fc-rule-copy small{display:block;margin-top:3px;color:var(--text-secondary);font-size:12px;overflow-wrap:anywhere}
+.fc-rule-amount{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fc-rule-actions{display:flex;flex-wrap:wrap;gap:6px}
+.fc-rule-actions .fc-action-btn{width:auto;flex:1 1 100px}
+.fc-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.fc-badge.ok{background:color-mix(in srgb,var(--success) 16%,transparent);color:var(--success)}
+.fc-badge.warn{background:color-mix(in srgb,var(--warning) 18%,transparent);color:var(--warning)}
+.fc-badge.muted{background:var(--surface-muted);color:var(--text-secondary)}
+.fc-badge.info{background:color-mix(in srgb,var(--primary) 13%,transparent);color:var(--primary)}
+.fc-rec-empty{padding:12px 0;color:var(--text-secondary);font-size:13px}
+.fc-sheet-root{position:fixed;inset:0;z-index:12000;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.fc-sheet-backdrop{position:absolute;inset:0;background:rgba(3,9,18,.66);backdrop-filter:blur(4px)}
+.fc-sheet{
+  position:relative;z-index:1;width:100%;max-width:620px;max-height:min(92vh,860px);
+  display:flex;flex-direction:column;background:var(--surface-raised);color:var(--text-primary);
+  border:1px solid var(--border);border-radius:22px 22px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.42);
+  animation:fcSheetIn .22s ease;padding-bottom:env(safe-area-inset-bottom);
+}
+.fc-sheet-head{display:flex;gap:12px;align-items:flex-start;padding:18px 18px 10px;border-bottom:1px solid var(--border)}
+.fc-sheet-head-copy{flex:1;min-width:0}
+.fc-sheet-head h2{margin:0;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
+.fc-sheet-head p{margin:4px 0 0;color:var(--text-secondary);font-size:12.5px;line-height:1.45}
+.fc-sheet-close{flex:none;width:38px;height:38px;border:1px solid var(--border);border-radius:50%;background:var(--surface-muted);color:var(--text-primary);font:700 20px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.fc-sheet-body{padding:16px 18px 8px;overflow:auto;overscroll-behavior:contain;display:grid;gap:13px;min-height:0}
+.fc-sheet-foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;padding:12px 18px 16px;border-top:1px solid var(--border);background:var(--surface-raised)}
+.fc-sheet-foot .fc-action-btn{flex:1 1 auto;width:auto}
+@media (min-width:640px){
+  .fc-sheet-root{align-items:center;padding:24px}
+  .fc-sheet{border-radius:20px;max-height:88vh}
+  .fc-sheet-foot .fc-action-btn{flex:0 0 auto}
+}
+.fc-field{display:grid;gap:6px;min-width:0}
+.fc-field>label,.fc-field-label{font-size:12px;font-weight:700;color:var(--text-secondary)}
+.fc-field input,.fc-field select,.fc-field textarea{
+  width:100%;min-height:44px;padding:10px 11px;border:1px solid var(--border);border-radius:11px;
+  background:var(--surface);color:var(--text-primary);font:500 14px Inter,system-ui,sans-serif;
+}
+.fc-field textarea{min-height:88px;resize:vertical;line-height:1.45}
+.fc-field input:focus-visible,.fc-field select:focus-visible,.fc-field textarea:focus-visible,
+.fc-action-btn:focus-visible,.fc-sheet-close:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.fc-field small{font-size:11.5px;color:var(--text-secondary);line-height:1.4}
+.fc-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fc-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:520px){.fc-grid-3{grid-template-columns:1fr 1fr}.fc-grid-3>.span-all{grid-column:1/-1}}
+.fc-check{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-primary);line-height:1.4}
+.fc-check input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--primary)}
+.fc-note{font-size:11.5px;line-height:1.45;color:var(--text-secondary);margin:0}
+.fc-note.warn{color:var(--warning)}
+.fc-note.error{color:var(--danger)}
+.fc-divider{height:1px;background:var(--border);margin:2px 0}
+.fc-section-title{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--text-secondary);margin:2px 0 0}
+.fc-batch-rows{display:grid;gap:12px}
+.fc-batch-row{display:grid;gap:8px;padding:12px;border:1px solid var(--border);border-radius:13px;background:var(--surface)}
+.fc-batch-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fc-batch-row-head b{font-size:12px;color:var(--text-secondary)}
+.fc-batch-row .fc-remove{width:auto;min-height:34px;padding:4px 8px;border:0;background:none;color:var(--danger);font-weight:700;cursor:pointer}
+.fc-batch-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px}
+.fc-batch-grid .full{grid-column:1/-1}
+@media (min-width:560px){.fc-batch-row .fc-batch-grid{grid-template-columns:minmax(0,1.4fr) 100px minmax(0,1fr) 140px}.fc-batch-grid .full{grid-column:auto}}
+.fc-suggest{display:grid;gap:7px;padding:10px;border:1px dashed var(--border-strong);border-radius:12px;background:var(--surface-muted)}
+.fc-suggest-list{display:grid;gap:6px;max-height:180px;overflow:auto}
+.fc-suggest-item{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;line-height:1.35}
+.fc-suggest-item input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:var(--primary)}
+.fc-suggest-item span{min-width:0;overflow-wrap:anywhere}
+.fc-table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+.fc-table{width:100%;border-collapse:collapse;font-size:12px;min-width:480px}
+.fc-table th,.fc-table td{padding:8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.fc-table th{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--text-secondary);background:var(--surface-muted);position:sticky;top:0}
+.fc-table tr:last-child td{border-bottom:0}
+.fc-table .num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.fc-welcome{
+  position:fixed;left:12px;right:12px;bottom:calc(var(--nav-h) + 14px + env(safe-area-inset-bottom));
+  z-index:11500;max-width:460px;margin:0 auto;background:var(--surface-raised);color:var(--text-primary);
+  border:1px solid var(--border-strong);border-radius:18px;box-shadow:var(--shadow-hover);
+  padding:16px;font:500 13px/1.45 Inter,system-ui,sans-serif;
+}
+@media (min-width:1024px){.fc-welcome{bottom:20px;left:auto;right:20px;margin:0}}
+.fc-welcome-head{display:flex;align-items:flex-start;gap:10px}
+.fc-welcome-head h2{margin:0;font-size:16px;line-height:1.3;flex:1}
+.fc-welcome-close{width:34px;height:34px;flex:none;border:0;border-radius:50%;background:var(--surface-muted);color:var(--text-primary);font:700 18px/1 Inter,system-ui,sans-serif;cursor:pointer}
+.fc-welcome p{margin:7px 0 0;color:var(--text-secondary);font-size:12.5px}
+.fc-welcome-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.fc-welcome-actions .fc-action-btn{flex:1 1 44%;min-height:40px;font-size:12.5px}
+.fc-welcome-skip{display:block;width:auto;min-height:38px;margin-top:8px;padding:0;border:0;background:none;color:var(--text-secondary);font:600 12px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.fc-welcome .name-row{display:flex;gap:8px;margin-top:10px}
+.fc-welcome .name-row input{flex:1;min-width:0;min-height:42px;padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-primary);font:500 14px Inter,system-ui,sans-serif}
+.fc-name-hint{
+  display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:9px 12px;margin:0 0 2px;
+  border:1px dashed var(--border-strong);border-radius:12px;background:color-mix(in srgb,var(--primary) 6%,var(--surface));
+  color:var(--text-primary);font:600 12.5px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;
+}
+.fc-name-hint .fc-hint-dismiss{margin-left:auto;width:32px;height:32px;border:0;border-radius:50%;background:transparent;color:var(--text-secondary);font:700 17px/1 Inter,system-ui,sans-serif;cursor:pointer;flex:none}
+.fc-receipt-preview{width:100%;max-height:260px;object-fit:contain;border:1px solid var(--border);border-radius:12px;background:var(--surface-muted)}
+.fc-ocr-status{min-height:20px;font-size:12.5px;color:var(--text-secondary);line-height:1.45}
+.fc-ocr-status strong{color:var(--text-primary)}
+.fc-ocr-progress{height:8px;border-radius:99px;background:var(--surface-muted);overflow:hidden;border:1px solid var(--border)}
+.fc-ocr-progress i{display:block;height:100%;width:0;background:var(--primary);transition:width .25s}
+.fc-ocr-text{font:12px/1.45 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-muted)}
+.fc-privacy{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.4;color:var(--text-secondary);padding:9px 10px;border-radius:10px;background:color-mix(in srgb,var(--success) 8%,transparent);border:1px solid color-mix(in srgb,var(--success) 22%,transparent)}
+.fc-csv-map{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.fc-csv-map{grid-template-columns:1fr}}
+.fc-csv-map .fc-field>label{font-size:11px}
+.fc-status-pill{display:inline-block;padding:2px 6px;border-radius:99px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+.fc-status-pill.err{background:color-mix(in srgb,var(--danger) 14%,transparent);color:var(--danger)}
+.fc-status-pill.warn{background:color-mix(in srgb,var(--warning) 18%,transparent);color:var(--warning)}
+.fc-status-pill.ok{background:color-mix(in srgb,var(--success) 15%,transparent);color:var(--success)}
+body.fc-sheet-open{overflow:hidden}
+.modal-root{z-index:13000}
+#toast-container{z-index:14000}
+@keyframes fcSheetIn{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.fc-sheet{animation:none}}
+[data-theme="light"] .fc-sheet-backdrop{background:rgba(15,23,42,.42)}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2315,6 +2460,7 @@ form{display:grid;gap:12px}
         <main>
 
         <section id="dashboard-section" class="app-section active-section">
+  <div id="fc-home-hint"></div>
   <div id="home-root" class="home-stack">
     <article class="card balance-card home-balance">
       <span class="balance-label">Saldo disponível</span>
@@ -2528,6 +2674,18 @@ form{display:grid;gap:12px}
 
 <section id="transactions-section" class="app-section">
 
+            <div class="fc-tx-tools" aria-label="Atalhos de lançamento">
+                <button type="button" class="fc-action-btn" data-fc-tool="receipt">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
+                    Ler comprovante
+                </button>
+                <button type="button" class="fc-action-btn" data-fc-tool="batch">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><path d="M18 16v6"/><path d="M15 19h6"/></svg>
+                    Várias despesas
+                </button>
+            </div>
+            <p class="fc-tools-note">O comprovante é lido neste aparelho. Nada é enviado para servidores.</p>
+
             <section class="form-section" aria-labelledby="new-transaction-title">
                 <h2 id="new-transaction-title">Nova transação</h2>
 
@@ -2622,6 +2780,8 @@ form{display:grid;gap:12px}
                     </div>
                 </form>
             </section>
+
+            <section id="fc-recurring-root" class="fc-rec-acc" aria-label="Salário e despesas recorrentes"></section>
 
             <section class="transactions" aria-labelledby="transactions-title">
                 <div class="list-meta">
@@ -2746,7 +2906,7 @@ form{display:grid;gap:12px}
 
                 <div class="settings-group">
                     <h3>Backup e restauração</h3>
-                    <p>Exporte um arquivo JSON para guardar suas transações, cartões, faturas e metas. O arquivo inclui tudo o que está neste navegador.</p>
+                    <p>Exporte um arquivo JSON para guardar suas transações, cartões, faturas, metas e recorrências. Fotos de comprovantes e o nome de exibição não entram no arquivo.</p>
                     <div class="settings-row">
                         <button id="export-button" type="button">Exportar dados</button>
                         <button id="import-button" type="button">Importar dados</button>
@@ -2784,12 +2944,12 @@ form{display:grid;gap:12px}
                     <div class="settings-row">
                         <button id="clear-data-button" class="danger-button" type="button">Apagar todos os dados</button>
                     </div>
-                    <p class="settings-note">Essa ação remove transações, cartões, faturas, metas e limites deste aparelho. Exporte um backup antes.</p>
+                    <p class="settings-note">Essa ação remove transações, cartões, faturas, metas, limites, recorrências e o nome salvo neste aparelho. Exporte um backup antes.</p>
                 </div>
 
                 <div class="settings-group">
                     <h3>Sobre</h3>
-                    <p>Versão do aplicativo <strong>3.3.0</strong>. Feito para funcionar offline e instalado como PWA.</p>
+                    <p>Versão do aplicativo <strong>3.6.0</strong>. Feito para funcionar offline e instalado como PWA.</p>
                     <p class="settings-version"><span>Dados salvos localmente</span><span>Sem sincronização</span></p>
                 </div>
             </section>
@@ -2882,6 +3042,9 @@ const goals_js_1 = require("./goals.js");
 const theme_js_1 = require("./theme.js");
 const backup_js_1 = require("./backup.js");
 const store_js_1 = require("./core/store.js");
+const recurringUi = require("./modules/recurring/ui.js");
+const onboardingUi = require("./modules/onboarding/ui.js");
+const receiptUi = require("./modules/receipt/ui.js");
 let editingId = null;
 const categories = {
     receita: [
@@ -3000,6 +3163,7 @@ importFile.addEventListener("change", async (event) => {
             return;
         }
         // Só chega aqui depois de gravar e CONFERIR os dados.
+        try { onboardingUi.markSeen(); } catch (_) { }
         alert(result.message + "\nO aplicativo será recarregado.");
         location.reload();
     }
@@ -3014,7 +3178,7 @@ importFile.addEventListener("change", async (event) => {
 clearDataButton.addEventListener("click", async () => {
     const confirmClear = await (0, modal_js_1.showConfirmModal)({
         title: "Limpar dados",
-        message: "Deseja apagar todas as transações, cartões e metas?",
+        message: "Deseja apagar todas as transações, cartões, metas, recorrências e o nome salvo?",
         confirmText: "Apagar",
         cancelText: "Cancelar",
         type: "danger"
@@ -3029,7 +3193,12 @@ clearDataButton.addEventListener("click", async () => {
     localStorage.removeItem("fincontrol_card_payments");
     localStorage.removeItem("fincontrol_savings_goals");
     localStorage.removeItem("fincontrol_goal_entries");
+    localStorage.removeItem("fincontrol_salary_plan");
+    localStorage.removeItem("fincontrol_salary_rules");
+    localStorage.removeItem("fincontrol_recurring_expenses");
+    localStorage.removeItem("fincontrol_onboarding");
     localStorage.removeItem("fincontrol_profile_name");
+    localStorage.removeItem("fincontrol_backup_pre_import");
     location.reload();
 });
 // Definido antes do setupNavigation(): com `var`, a atribuição só existia depois
@@ -3069,22 +3238,10 @@ const saveProfileNameButton = document.getElementById("fc-profile-save");
 if (profileNameField) profileNameField.value = profileName();
 if (saveProfileNameButton && profileNameField) {
     saveProfileNameButton.addEventListener("click", () => {
-        const name = profileNameField.value.trim().replace(/\s+/g, " ").slice(0, 32);
-        try {
-            if (name) localStorage.setItem(PROFILE_NAME_KEY, name);
-            else localStorage.removeItem(PROFILE_NAME_KEY);
+        const name = profileNameField.value;
+        if (applyProfileName(name)) {
+            (0, toast_js_1.showToast)(String(name || "").trim() ? "Nome atualizado na tela inicial." : "Nome removido da tela inicial.", "success");
         }
-        catch (_) {
-            (0, toast_js_1.showToast)("Não foi possível salvar o nome neste aparelho.", "error");
-            return;
-        }
-        profileNameField.value = name;
-        if (document.getElementById("dashboard-section").classList.contains("active-section")) {
-            document.getElementById("page-title").textContent = homeGreeting();
-            document.getElementById("eyebrow-name").textContent = "SEU ESPAÇO";
-            document.title = homeGreeting() + " — FinControl";
-        }
-        (0, toast_js_1.showToast)(name ? "Nome atualizado na tela inicial." : "Nome removido da tela inicial.", "success");
     });
 }
 (0, ui_js_3.setEditTransaction)(startEditing);
@@ -3094,6 +3251,15 @@ updateCategories();
 updateTransactionFormVisibility();
 safeInit("cartões", () => (0, ui_js_1.initCardsModule)({ onChange: renderApp }));
 safeInit("metas", () => (0, ui_js_2.initGoalsModule)({ onChange: renderApp }));
+safeInit("recorrências", () => recurringUi.initRecurring({ onChange: renderApp, categories }));
+safeInit("comprovantes", () => receiptUi.initReceipt({ onApply: applyTransactionDraft }));
+safeInit("primeiro acesso", () => onboardingUi.initOnboarding({
+    onChange: renderApp,
+    getProfileName: profileName,
+    setProfileName: applyProfileName,
+    openSalaryForm: recurringUi.openSalaryForm,
+    openExpenseForm: recurringUi.openExpenseForm
+}));
 renderApp();
 (0, theme_js_1.initializeTheme)();
 // Outra aba/janela do app gravou? Recarrega o estado em memória para não sobrescrever os dados novos.
@@ -3334,6 +3500,56 @@ function handleGoalSubmit(event) {
 function profileName() {
     try { return String(localStorage.getItem(PROFILE_NAME_KEY) || "").trim().slice(0, 32); }
     catch (_) { return ""; }
+}
+function applyProfileName(raw) {
+    const name = String(raw || "").trim().replace(/\s+/g, " ").slice(0, 32);
+    try {
+        if (name) localStorage.setItem(PROFILE_NAME_KEY, name);
+        else localStorage.removeItem(PROFILE_NAME_KEY);
+    }
+    catch (_) {
+        (0, toast_js_1.showToast)("Não foi possível salvar o nome neste aparelho.", "error");
+        return false;
+    }
+    if (profileNameField) profileNameField.value = name;
+    const dashboard = document.getElementById("dashboard-section");
+    if (dashboard && dashboard.classList.contains("active-section")) {
+        const title = document.getElementById("page-title");
+        const eyebrow = document.getElementById("eyebrow-name");
+        if (title) title.textContent = homeGreeting();
+        if (eyebrow) eyebrow.textContent = "SEU ESPAÇO";
+        document.title = homeGreeting() + " — FinControl";
+    }
+    return true;
+}
+function applyTransactionDraft(draft) {
+    if (!draft || typeof draft !== "object") return;
+    if (editingId) cancelEditing();
+    activateSection("transactions-section");
+    const type = draft.type === "receita" ? "receita" : "despesa";
+    typeSelect.value = type;
+    updateCategories();
+    const allowed = categories[type] || [];
+    categorySelect.value = allowed.includes(draft.category) ? draft.category : "Outros";
+    document.getElementById("description").value = String(draft.description || "").slice(0, 120);
+    document.getElementById("amount").value = draft.amount != null ? Number(draft.amount).toFixed(2).replace(".", ",") : "";
+    document.getElementById("date").value = draft.date || todayLocalISO();
+    if (draft.paymentMethod && ["pix", "debito", "credito", "dinheiro"].includes(draft.paymentMethod)) {
+        paymentMethodSelect.value = draft.paymentMethod;
+        handlePaymentMethodChange();
+    }
+    const paidInput = document.getElementById("transaction-paid");
+    if (paidInput) paidInput.checked = false;
+    updateTransactionFormVisibility();
+    setTimeout(() => {
+        const amountField = document.getElementById("amount");
+        if (amountField) {
+            amountField.focus();
+            amountField.select?.();
+        }
+        const formSection = document.getElementById("transaction-form");
+        if (formSection && formSection.scrollIntoView) formSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 120);
 }
 function homeGreeting() {
     const name = profileName();
@@ -3618,6 +3834,10 @@ exports.BACKUP_FIELDS = [
     { field: "savingsGoals", key: schema_js_1.KEYS.goalsV5, kind: "array", label: ["meta", "metas"], check: (g, i) => g.id != null && typeof g.name === "string" ? null : `Meta ${i + 1}: dados inválidos (id e nome são obrigatórios).` },
     { field: "goalEntries", key: schema_js_1.KEYS.goalEntries, kind: "array", label: ["aporte/resgate de meta", "aportes/resgates de metas"], check: (e, i) => e.goalId != null ? null : `Aporte ${i + 1}: meta não informada.` },
     { field: "salaryPlan", key: schema_js_1.KEYS.salaryPlan, kind: "object", optional: true, label: ["planejamento salarial", "planejamento salarial"] },
+    { field: "salaryRules", key: schema_js_1.KEYS.salaryRules, kind: "array", optional: true, label: ["recorrência de salário", "recorrências de salário"],
+        check: (r, i) => r && typeof r === "object" && r.startDate != null && num(Number(r.amount)) ? null : `Recorrência de salário ${i + 1}: dados inválidos.` },
+    { field: "recurringExpenses", key: schema_js_1.KEYS.recurringExpenses, kind: "array", optional: true, label: ["despesa fixa", "despesas fixas"],
+        check: (r, i) => r && typeof r === "object" && r.startDate != null && num(Number(r.amount)) ? null : `Despesa fixa ${i + 1}: dados inválidos.` },
     { field: "accounts", key: schema_js_1.KEYS.accounts, kind: "any", optional: true, label: ["conta", "contas"] },
     { field: "assets", key: schema_js_1.KEYS.assets, kind: "any", optional: true, label: ["patrimônio", "patrimônio"] }
 ];
@@ -4560,12 +4780,15 @@ exports.KEYS = {
     goalEntries: "fincontrol_goal_entries", // histórico de aportes/resgates das metas (nunca apagado)
     // novas na 3.0 (criadas nos módulos correspondentes)
     salaryPlan: "fincontrol_salary_plan",
+    salaryRules: "fincontrol_salary_rules",
+    recurringExpenses: "fincontrol_recurring_expenses",
+    onboarding: "fincontrol_onboarding",
     accounts: "fincontrol_accounts",
     assets: "fincontrol_assets",
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.5.0";
+exports.APP_VERSION = "3.6.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -7228,6 +7451,7 @@ const money_js_1 = require("./core/money.js");
 const dates_js_1 = require("./core/dates.js");
 const planningEngine = require("./modules/planning/engine.js");
 const planningUi = require("./modules/planning/ui.js");
+const recurringService = require("./modules/recurring/service.js");
 function renderPlanning() { planningUi.renderPlanning(renderApp); }
 const homeUi = require("./modules/home/ui.js");
 const analyticsUi = require("./modules/analytics/ui.js");
@@ -7409,6 +7633,14 @@ async function handleTransactionDelete(transaction) {
         type: "danger"
     });
     if (confirmDelete) {
+        try {
+            // Se era uma ocorrência gerada por recorrência, guarda o mês como pulado
+            // para o próximo carregamento não recriá-la sem a pessoa pedir.
+            recurringService.markOccurrenceDeleted(transaction);
+        }
+        catch (error) {
+            console.error("[FinControl] falha ao registrar exclusão de recorrência:", error);
+        }
         (0, transactions_js_1.removeTransaction)(transaction.id);
         renderApp();
         (0, toast_js_1.showToast)("Transação excluída com sucesso.", "success");
@@ -7982,6 +8214,1868 @@ function getIcon(type) {
 }
 
 },
+"modules/ui/sheet.js":function(exports,require,module){"use strict";
+// FinControl 3.6 — painel deslizante reutilizável (mobile-first, sem prender a pessoa).
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.openSheet = openSheet;
+const format = require("../cards/format.js");
+function openSheet({ title, subtitle = "", body = "", foot = "", onClose = null }) {
+    const esc = format.esc;
+    const root = document.createElement("div");
+    root.className = "fc-sheet-root";
+    root.innerHTML = `
+        <div class="fc-sheet-backdrop"></div>
+        <section class="fc-sheet" role="dialog" aria-modal="true" aria-labelledby="fc-sheet-title">
+            <div class="fc-sheet-head">
+                <div class="fc-sheet-head-copy">
+                    <h2 id="fc-sheet-title">${esc(title)}</h2>
+                    ${subtitle ? `<p>${subtitle}</p>` : ""}
+                </div>
+                <button type="button" class="fc-sheet-close" aria-label="Fechar">×</button>
+            </div>
+            <div class="fc-sheet-body"></div>
+            <div class="fc-sheet-foot"></div>
+        </section>`;
+    const bodyEl = root.querySelector(".fc-sheet-body");
+    const footEl = root.querySelector(".fc-sheet-foot");
+    bodyEl.innerHTML = body;
+    footEl.innerHTML = foot;
+    let closed = false;
+    function close() {
+        if (closed)
+            return;
+        closed = true;
+        document.removeEventListener("keydown", onKey);
+        root.remove();
+        if (!document.querySelector(".fc-sheet-root"))
+            document.body.classList.remove("fc-sheet-open");
+        if (typeof onClose === "function")
+            onClose();
+    }
+    function onKey(event) {
+        if (event.key === "Escape")
+            close();
+    }
+    root.querySelector(".fc-sheet-close").addEventListener("click", close);
+    root.querySelector(".fc-sheet-backdrop").addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(root);
+    document.body.classList.add("fc-sheet-open");
+    setTimeout(() => {
+        const first = root.querySelector(".fc-sheet-body input, .fc-sheet-body select, .fc-sheet-body textarea");
+        if (first && !first.disabled)
+            first.focus();
+    }, 80);
+    return { root, body: bodyEl, foot: footEl, close };
+}
+},
+
+"modules/recurring/service.js":function(exports,require,module){"use strict";
+// FinControl 3.6 — recorrências (salário e despesas fixas) + primeiro acesso.
+// Regra de ouro: recorrências NÃO são um segundo tipo de transação. Elas apenas criam
+// transações normais, marcadas com recurrenceId/recurrenceMonth, de forma idempotente.
+// Assim cálculos, faturas, backups e o extrato continuam usando o mesmo formato de sempre.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SALARY_CATEGORY = void 0;
+exports.getSalaryRules = getSalaryRules;
+exports.getActiveSalaryRule = getActiveSalaryRule;
+exports.saveSalaryRule = saveSalaryRule;
+exports.removeSalaryRule = removeSalaryRule;
+exports.setSalaryPaused = setSalaryPaused;
+exports.endSalaryRule = endSalaryRule;
+exports.normalizeSalaryRule = normalizeSalaryRule;
+exports.validateSalaryRule = validateSalaryRule;
+exports.pastSalaryMonths = pastSalaryMonths;
+exports.getExpenseRules = getExpenseRules;
+exports.saveExpenseRule = saveExpenseRule;
+exports.removeExpenseRule = removeExpenseRule;
+exports.setExpensePaused = setExpensePaused;
+exports.endExpenseRule = endExpenseRule;
+exports.normalizeExpenseRule = normalizeExpenseRule;
+exports.validateExpenseRule = validateExpenseRule;
+exports.pastExpenseMonths = pastExpenseMonths;
+exports.currentMissing = currentMissing;
+exports.generateMonths = generateMonths;
+exports.ensureCurrentOccurrences = ensureCurrentOccurrences;
+exports.withProjectedSalary = withProjectedSalary;
+exports.markOccurrenceDeleted = markOccurrenceDeleted;
+exports.getOnboarding = getOnboarding;
+exports.saveOnboarding = saveOnboarding;
+exports.hasFinanceData = hasFinanceData;
+exports.isFreshInstall = isFreshInstall;
+const schema = require("../../core/schema.js");
+const store = require("../../core/store.js");
+const dates = require("../../core/dates.js");
+const ids = require("../../core/ids.js");
+const money = require("../../core/money.js");
+const txApi = require("../../transactions.js");
+const cardsApi = require("../../cards.js");
+const cardEngine = require("../cards/engine.js");
+exports.SALARY_CATEGORY = "Salário";
+const SALARY_KEY = schema.KEYS.salaryRules || "fincontrol_salary_rules";
+const EXPENSE_KEY = schema.KEYS.recurringExpenses || "fincontrol_recurring_expenses";
+const ONBOARDING_KEY = schema.KEYS.onboarding || "fincontrol_onboarding";
+let salaryRules = store.readJSON(SALARY_KEY, () => [], Array.isArray);
+let expenseRules = store.readJSON(EXPENSE_KEY, () => [], Array.isArray);
+const pad = n => String(n).padStart(2, "0");
+function clampInt(value, min, max) {
+    const n = Math.round(Number(value));
+    return Math.min(max, Math.max(min, Number.isFinite(n) ? n : min));
+}
+function monthOf(iso) { return String(iso || "").slice(0, 7); }
+function endMonthOf(rule) {
+    return rule && dates.isValidISO(rule.endDate || "") ? monthOf(rule.endDate) : null;
+}
+function startMonthOf(rule) { return monthOf(rule.startDate); }
+function isRuleInMonth(rule, month) {
+    if (!rule || !dates.isValidISO(rule.startDate || "") || !/^\d{4}-\d{2}$/.test(month))
+        return false;
+    const start = startMonthOf(rule);
+    const end = endMonthOf(rule);
+    return month >= start && (!end || month <= end);
+}
+function hasOccurrence(txs, kind, ruleId, month) {
+    return txs.some(t => t && t.recurrenceKind === kind && t.recurrenceMonth === month && String(t.recurrenceId) === String(ruleId));
+}
+function occurrenceDateFor(rule, month, kind) {
+    const day = clampInt(kind === "salary" ? rule.receiptDay : rule.dueDay, 1, 31);
+    let iso = month + "-" + pad(Math.min(day, dates.daysInMonth(month)));
+    if (month === startMonthOf(rule) && iso < rule.startDate)
+        iso = rule.startDate;
+    if (rule.endDate && iso > rule.endDate)
+        return null;
+    return iso;
+}
+function commitSalary(next) {
+    const previous = salaryRules;
+    salaryRules = next;
+    try { store.writeJSON(SALARY_KEY, next); }
+    catch (error) { salaryRules = previous; throw error; }
+}
+function commitExpense(next) {
+    const previous = expenseRules;
+    expenseRules = next;
+    try { store.writeJSON(EXPENSE_KEY, next); }
+    catch (error) { expenseRules = previous; throw error; }
+}
+function normalizeAmount(value) {
+    const cents = money.toCents(value);
+    return cents > 0 ? money.fromCents(cents) : 0;
+}
+function getSalaryRules() { return [...salaryRules]; }
+function getActiveSalaryRule(today = dates.todayISO()) {
+    const month = monthOf(today);
+    return salaryRules.find(rule => !rule.paused && isRuleInMonth(rule, month)) || null;
+}
+function normalizeSalaryRule(input, existing = null) {
+    const startDate = dates.isValidISO(input.startDate || "") ? input.startDate : dates.todayISO();
+    const startMonth = monthOf(startDate);
+    const currentMonth = dates.currentMonthKey();
+    const endDate = dates.isValidISO(input.endDate || "") ? input.endDate : null;
+    let generateFrom = /^\d{4}-\d{2}$/.test(input.generateFrom || "") ? input.generateFrom
+        : (existing && /^\d{4}-\d{2}$/.test(existing.generateFrom || "") ? existing.generateFrom : "");
+    if (!generateFrom)
+        generateFrom = startMonth < currentMonth ? currentMonth : startMonth;
+    if (generateFrom < startMonth)
+        generateFrom = startMonth;
+    const endMonth = endDate ? monthOf(endDate) : null;
+    if (endMonth && generateFrom > endMonth)
+        generateFrom = endMonth;
+    return {
+        id: existing && existing.id != null ? existing.id : ids.uid("sal"),
+        description: String(input.description || existing && existing.description || "Salário").trim().slice(0, 80),
+        amount: normalizeAmount(input.amount),
+        startDate,
+        receiptDay: clampInt(input.receiptDay, 1, 31),
+        endDate,
+        paused: Boolean(input.paused),
+        generateFrom,
+        skippedMonths: Array.isArray(existing && existing.skippedMonths) ? [...existing.skippedMonths] : [],
+        createdAt: existing && existing.createdAt || dates.todayISO(),
+        updatedAt: dates.todayISO()
+    };
+}
+function validateSalaryRule(rule, existingId = null) {
+    const errors = [];
+    if (!rule.description)
+        errors.push("Informe a descrição do salário.");
+    if (!(rule.amount > 0))
+        errors.push("Informe um valor maior que zero.");
+    if (!dates.isValidISO(rule.startDate || ""))
+        errors.push("Informe uma data de início válida.");
+    if (rule.endDate && !dates.isValidISO(rule.endDate))
+        errors.push("A data final é inválida.");
+    if (rule.endDate && rule.endDate < rule.startDate)
+        errors.push("A data final não pode ser anterior ao início.");
+    if (dates.isValidISO(rule.startDate || "")) {
+        const start = startMonthOf(rule);
+        const end = endMonthOf(rule);
+        const conflict = salaryRules.find(other => {
+            if (!other || (existingId != null && String(other.id) === String(existingId)))
+                return false;
+            if (!dates.isValidISO(other.startDate || ""))
+                return false;
+            const oStart = startMonthOf(other);
+            const oEnd = endMonthOf(other);
+            return (!end || oStart <= end) && (!oEnd || start <= oEnd);
+        });
+        if (conflict)
+            errors.push("Já existe uma recorrência de salário nesse período. Encerre a anterior antes de criar outra.");
+    }
+    return errors;
+}
+function saveSalaryRule(rule) {
+    const exists = salaryRules.some(item => ids.sameId(item.id, rule.id));
+    commitSalary(exists ? salaryRules.map(item => ids.sameId(item.id, rule.id) ? rule : item) : [...salaryRules, rule]);
+    return rule;
+}
+function removeSalaryRule(id) { commitSalary(salaryRules.filter(rule => !ids.sameId(rule.id, id))); }
+function setSalaryPaused(id, paused) {
+    commitSalary(salaryRules.map(rule => ids.sameId(rule.id, id) ? { ...rule, paused: Boolean(paused), updatedAt: dates.todayISO() } : rule));
+}
+function endSalaryRule(id, endDate) {
+    commitSalary(salaryRules.map(rule => ids.sameId(rule.id, id) ? { ...rule, endDate: dates.isValidISO(endDate || "") ? endDate : rule.endDate, updatedAt: dates.todayISO() } : rule));
+}
+function getExpenseRules() { return [...expenseRules]; }
+function normalizeExpenseRule(input, existing = null) {
+    const startDate = dates.isValidISO(input.startDate || "") ? input.startDate : dates.todayISO();
+    const startMonth = monthOf(startDate);
+    const currentMonth = dates.currentMonthKey();
+    const endDate = dates.isValidISO(input.endDate || "") ? input.endDate : null;
+    let generateFrom = /^\d{4}-\d{2}$/.test(input.generateFrom || "") ? input.generateFrom
+        : (existing && /^\d{4}-\d{2}$/.test(existing.generateFrom || "") ? existing.generateFrom : "");
+    if (!generateFrom)
+        generateFrom = startMonth < currentMonth ? currentMonth : startMonth;
+    if (generateFrom < startMonth)
+        generateFrom = startMonth;
+    const endMonth = endDate ? monthOf(endDate) : null;
+    if (endMonth && generateFrom > endMonth)
+        generateFrom = endMonth;
+    const method = ["pix", "debito", "dinheiro", "credito"].includes(input.paymentMethod) ? input.paymentMethod : "pix";
+    const card = method === "credito" && input.creditCardId != null ? cardsApi.getCard(input.creditCardId) : null;
+    return {
+        id: existing && existing.id != null ? existing.id : ids.uid("rec"),
+        description: String(input.description || existing && existing.description || "Despesa fixa").trim().slice(0, 80),
+        amount: normalizeAmount(input.amount),
+        category: String(input.category || existing && existing.category || "Outros").trim().slice(0, 40) || "Outros",
+        paymentMethod: method,
+        creditCardId: method === "credito" && (card || input.creditCardId != null) ? (card ? card.id : input.creditCardId) : null,
+        cardName: method === "credito" ? (card ? card.name : (input.cardName || existing && existing.cardName || null)) : null,
+        dueDay: clampInt(input.dueDay, 1, 31),
+        startDate,
+        endDate,
+        paused: Boolean(input.paused),
+        generateFrom,
+        skippedMonths: Array.isArray(existing && existing.skippedMonths) ? [...existing.skippedMonths] : [],
+        createdAt: existing && existing.createdAt || dates.todayISO(),
+        updatedAt: dates.todayISO()
+    };
+}
+function validateExpenseRule(rule) {
+    const errors = [];
+    if (!rule.description)
+        errors.push("Informe a descrição da despesa.");
+    if (!(rule.amount > 0))
+        errors.push("Informe um valor maior que zero.");
+    if (!dates.isValidISO(rule.startDate || ""))
+        errors.push("Informe uma data de início válida.");
+    if (rule.endDate && !dates.isValidISO(rule.endDate))
+        errors.push("A data final é inválida.");
+    if (rule.endDate && rule.endDate < rule.startDate)
+        errors.push("A data final não pode ser anterior ao início.");
+    if (rule.paymentMethod === "credito" && rule.creditCardId == null)
+        errors.push("Selecione o cartão de crédito.");
+    return errors;
+}
+function saveExpenseRule(rule) {
+    const exists = expenseRules.some(item => ids.sameId(item.id, rule.id));
+    commitExpense(exists ? expenseRules.map(item => ids.sameId(item.id, rule.id) ? rule : item) : [...expenseRules, rule]);
+    return rule;
+}
+function removeExpenseRule(id) { commitExpense(expenseRules.filter(rule => !ids.sameId(rule.id, id))); }
+function setExpensePaused(id, paused) {
+    commitExpense(expenseRules.map(rule => ids.sameId(rule.id, id) ? { ...rule, paused: Boolean(paused), updatedAt: dates.todayISO() } : rule));
+}
+function endExpenseRule(id, endDate) {
+    commitExpense(expenseRules.map(rule => ids.sameId(rule.id, id) ? { ...rule, endDate: dates.isValidISO(endDate || "") ? endDate : rule.endDate, updatedAt: dates.todayISO() } : rule));
+}
+function buildSalaryTx(rule, month) {
+    const date = occurrenceDateFor(rule, month, "salary");
+    if (!date)
+        return null;
+    return {
+        id: ids.uid("tx"), type: "receita", category: exports.SALARY_CATEGORY, description: rule.description,
+        amount: rule.amount, date, installment: false, installmentNumber: null, installmentTotal: null,
+        installmentGroupId: null, paymentMethod: null, creditCardId: null, paid: false,
+        recurrenceId: rule.id, recurrenceKind: "salary", recurrenceMonth: month, recurrenceGenerated: true
+    };
+}
+function buildExpenseTxs(rule, month) {
+    const date = occurrenceDateFor(rule, month, "expense");
+    if (!date)
+        return [];
+    const tag = { paid: false, paidDate: null, historicalOnly: false, recurrenceId: rule.id, recurrenceKind: "expense", recurrenceMonth: month, recurrenceGenerated: true };
+    if (rule.paymentMethod === "credito") {
+        const card = rule.creditCardId != null ? cardsApi.getCard(rule.creditCardId) : null;
+        if (card) {
+            const list = cardEngine.buildPurchase({ card, description: rule.description, category: rule.category, total: rule.amount, date, installments: 1 });
+            return list.map(tx => ({ ...tx, ...tag }));
+        }
+        return [{
+            id: ids.uid("tx"), type: "despesa", category: rule.category, description: rule.description,
+            amount: rule.amount, date, installment: false, installmentNumber: null, installmentTotal: null,
+            installmentGroupId: null, paymentMethod: "credito", creditCardId: rule.creditCardId != null ? rule.creditCardId : null,
+            cardName: rule.cardName || "Cartão excluído", invoiceMonth: null, purchaseDate: date, ...tag
+        }];
+    }
+    return [{
+        id: ids.uid("tx"), type: "despesa", category: rule.category, description: rule.description,
+        amount: rule.amount, date, installment: false, installmentNumber: null, installmentTotal: null,
+        installmentGroupId: null, paymentMethod: rule.paymentMethod, creditCardId: null, cardName: null, ...tag
+    }];
+}
+function pastMonths(rule, kind, txs) {
+    const current = dates.currentMonthKey();
+    const start = startMonthOf(rule);
+    if (!dates.isValidISO(rule.startDate || "") || start >= current)
+        return [];
+    const last = dates.addMonthsToKey(current, -1);
+    const end = endMonthOf(rule);
+    const skipped = new Set(rule.skippedMonths || []);
+    const out = [];
+    let month = start;
+    for (let guard = 0; month <= last && guard < 240; guard++) {
+        if (end && month > end)
+            break;
+        if (!skipped.has(month) && !hasOccurrence(txs, kind, rule.id, month)) {
+            const date = occurrenceDateFor(rule, month, kind);
+            if (date)
+                out.push({ month, date });
+        }
+        month = dates.addMonthsToKey(month, 1);
+    }
+    return out;
+}
+function pastSalaryMonths(rule, txs = txApi.getTransactions()) { return pastMonths(rule, "salary", txs); }
+function pastExpenseMonths(rule, txs = txApi.getTransactions()) { return pastMonths(rule, "expense", txs); }
+function currentMissing(rule, kind, txs = txApi.getTransactions()) {
+    if (rule.paused)
+        return [];
+    const month = dates.currentMonthKey();
+    if (!isRuleInMonth(rule, month))
+        return [];
+    const from = rule.generateFrom || startMonthOf(rule);
+    if (month < from || (rule.skippedMonths || []).includes(month) || hasOccurrence(txs, kind, rule.id, month))
+        return [];
+    const date = occurrenceDateFor(rule, month, kind);
+    return date ? [{ month, date }] : [];
+}
+function generateMonths(rule, kind, months) {
+    if (!Array.isArray(months) || !months.length)
+        return 0;
+    const txs = txApi.getTransactions();
+    const list = [];
+    for (const item of months) {
+        const month = typeof item === "string" ? item : item && item.month;
+        if (!/^\d{4}-\d{2}$/.test(month || "") || !isRuleInMonth(rule, month) || hasOccurrence(txs, kind, rule.id, month))
+            continue;
+        if (list.some(t => t.recurrenceKind === kind && String(t.recurrenceId) === String(rule.id) && t.recurrenceMonth === month))
+            continue;
+        if (kind === "salary") {
+            // No máximo um salário por mês, mesmo que um backup traga regras sobrepostas.
+            const occupied = txs.some(t => t.recurrenceKind === "salary" && t.recurrenceMonth === month) ||
+                list.some(t => t.recurrenceKind === "salary" && t.recurrenceMonth === month);
+            if (occupied)
+                continue;
+            const tx = buildSalaryTx(rule, month);
+            if (tx)
+                list.push(tx);
+        }
+        else {
+            list.push(...buildExpenseTxs(rule, month));
+        }
+    }
+    if (list.length)
+        txApi.addTransactions(list);
+    return list.length;
+}
+function ensureCurrentOccurrences(today = dates.todayISO()) {
+    const month = monthOf(today);
+    const txs = txApi.getTransactions();
+    const list = [];
+    const salaryMonths = new Set();
+    for (const rule of salaryRules) {
+        if (rule.paused || !isRuleInMonth(rule, month))
+            continue;
+        const from = rule.generateFrom || startMonthOf(rule);
+        if (month < from || (rule.skippedMonths || []).includes(month) || salaryMonths.has(month))
+            continue;
+        const occupied = txs.some(t => t.recurrenceKind === "salary" && t.recurrenceMonth === month);
+        if (occupied || hasOccurrence(txs, "salary", rule.id, month))
+            continue;
+        const tx = buildSalaryTx(rule, month);
+        if (tx) {
+            list.push(tx);
+            salaryMonths.add(month);
+        }
+    }
+    for (const rule of expenseRules) {
+        if (rule.paused || !isRuleInMonth(rule, month))
+            continue;
+        const from = rule.generateFrom || startMonthOf(rule);
+        if (month < from || (rule.skippedMonths || []).includes(month) || hasOccurrence(txs, "expense", rule.id, month))
+            continue;
+        list.push(...buildExpenseTxs(rule, month));
+    }
+    if (list.length)
+        txApi.addTransactions(list);
+    return list.length;
+}
+/** Receitas de salário futuras (ou do mês atual ainda não lançadas) só para PROJEÇÃO.
+ *  Nunca entram no saldo: o motor as trata como pendentes por causa de projected=true. */
+function withProjectedSalary(txs, month, today = dates.todayISO()) {
+    const current = monthOf(today);
+    if (!/^\d{4}-\d{2}$/.test(month || "") || month < current)
+        return txs;
+    const list = [...txs];
+    const used = new Set();
+    for (const rule of salaryRules) {
+        if (rule.paused || !isRuleInMonth(rule, month))
+            continue;
+        const from = rule.generateFrom || startMonthOf(rule);
+        if (month < from || (rule.skippedMonths || []).includes(month) || used.has(month))
+            continue;
+        const occupied = list.some(t => t.recurrenceKind === "salary" && t.recurrenceMonth === month);
+        if (occupied || hasOccurrence(list, "salary", rule.id, month))
+            continue;
+        const date = occurrenceDateFor(rule, month, "salary");
+        if (!date)
+            continue;
+        list.push({
+            id: "proj_" + rule.id + "_" + month, type: "receita", category: exports.SALARY_CATEGORY,
+            description: rule.description, amount: rule.amount, date, installment: false,
+            installmentNumber: null, installmentTotal: null, installmentGroupId: null,
+            paymentMethod: null, creditCardId: null, paid: false, projected: true,
+            recurrenceId: rule.id, recurrenceKind: "salary", recurrenceMonth: month
+        });
+        used.add(month);
+    }
+    return list;
+}
+function markOccurrenceDeleted(tx) {
+    if (!tx || !tx.recurrenceId || !tx.recurrenceMonth)
+        return false;
+    const month = tx.recurrenceMonth;
+    if (tx.recurrenceKind === "salary") {
+        commitSalary(salaryRules.map(rule => ids.sameId(rule.id, tx.recurrenceId)
+            ? { ...rule, skippedMonths: Array.from(new Set([...(rule.skippedMonths || []), month])), updatedAt: dates.todayISO() }
+            : rule));
+        return true;
+    }
+    if (tx.recurrenceKind === "expense") {
+        commitExpense(expenseRules.map(rule => ids.sameId(rule.id, tx.recurrenceId)
+            ? { ...rule, skippedMonths: Array.from(new Set([...(rule.skippedMonths || []), month])), updatedAt: dates.todayISO() }
+            : rule));
+        return true;
+    }
+    return false;
+}
+function getOnboarding() {
+    return store.readJSON(ONBOARDING_KEY, () => ({}), value => value !== null && typeof value === "object" && !Array.isArray(value));
+}
+function saveOnboarding(patch) {
+    const next = { ...getOnboarding(), ...(patch || {}) };
+    store.writeJSON(ONBOARDING_KEY, next);
+    return next;
+}
+function hasFinanceData() {
+    const keys = [
+        schema.KEYS.transactions, schema.KEYS.cards, schema.KEYS.categoryGoals,
+        schema.KEYS.savingsGoals, schema.KEYS.goalsV5, schema.KEYS.goalEntries,
+        schema.KEYS.cardPayments, schema.KEYS.salaryPlan, schema.KEYS.accounts,
+        schema.KEYS.assets, SALARY_KEY, EXPENSE_KEY
+    ];
+    for (const key of keys) {
+        let raw;
+        try { raw = localStorage.getItem(key); }
+        catch (_) { return true; }
+        if (raw === null)
+            continue;
+        const trimmed = String(raw).trim();
+        if (!trimmed || trimmed === "[]" || trimmed === "{}" || trimmed === "null")
+            continue;
+        try {
+            const value = JSON.parse(trimmed);
+            if (Array.isArray(value) ? value.length > 0 : (value && typeof value === "object" ? Object.keys(value).length > 0 : true))
+                return true;
+        }
+        catch (_) { return true; }
+    }
+    return false;
+}
+function isFreshInstall() {
+    let name = "";
+    try { name = String(localStorage.getItem("fincontrol_profile_name") || "").trim(); }
+    catch (_) { return false; }
+    return !name && !hasFinanceData() && !getOnboarding().welcomeSeen;
+}
+},
+
+"modules/recurring/ui.js":function(exports,require,module){"use strict";
+// FinControl 3.6 — interface de recorrências e lançamento em lote.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initRecurring = initRecurring;
+exports.renderRecurring = renderRecurring;
+exports.openSalaryForm = openSalaryForm;
+exports.openExpenseForm = openExpenseForm;
+exports.openBatch = openBatch;
+const service = require("./service.js");
+const sheetUi = require("../ui/sheet.js");
+const txApi = require("../../transactions.js");
+const cardsApi = require("../../cards.js");
+const cardEngine = require("../cards/engine.js");
+const money = require("../../core/money.js");
+const dates = require("../../core/dates.js");
+const ids = require("../../core/ids.js");
+const format = require("../cards/format.js");
+const toast = require("../../utils/toast.js");
+const modal = require("../../utils/modal.js");
+const esc = format.esc;
+const brl = money.formatBRL;
+const METHOD = { pix: "Pix", debito: "Débito", dinheiro: "Dinheiro", credito: "Crédito" };
+const MONTHS_SHORT = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+let options = { onChange: () => { }, categories: { despesa: ["Alimentação", "Transporte", "Saúde", "Lazer", "Compras", "Educação", "Contas", "Outros"] } };
+let wired = false;
+let root = null;
+function initRecurring(opts = {}) {
+    options = { ...options, ...opts };
+    root = document.getElementById("fc-recurring-root");
+    if (!root)
+        return;
+    if (!wired) {
+        wired = true;
+        root.addEventListener("click", onRootClick);
+        const batchTool = document.querySelector('[data-fc-tool="batch"]');
+        if (batchTool)
+            batchTool.addEventListener("click", () => openBatch());
+    }
+    try {
+        const created = service.ensureCurrentOccurrences(dates.todayISO());
+        if (created)
+            options.onChange();
+    }
+    catch (error) {
+        console.error("[FinControl] falha ao lançar recorrências do mês:", error);
+        toast.showToast("Não foi possível lançar as recorrências deste mês. Seus dados continuam salvos.", "error");
+    }
+    renderRecurring();
+}
+function refresh() {
+    renderRecurring();
+    try { options.onChange(); }
+    catch (error) { console.error("[FinControl] falha ao atualizar após recorrência:", error); }
+}
+function pad(n) { return String(n).padStart(2, "0"); }
+function endOfMonth(month) { return month + "-" + pad(dates.daysInMonth(month)); }
+function monthText(month) {
+    const [y, m] = String(month).split("-");
+    return `${MONTHS_SHORT[Number(m) - 1] || m}/${y}`;
+}
+function amountCents(value) { return money.toCents(value); }
+function statusOf(rule) {
+    const current = dates.currentMonthKey();
+    const end = rule.endDate ? rule.endDate.slice(0, 7) : null;
+    if (end && end < current)
+        return { key: "ended", label: "Encerrado", cls: "muted" };
+    if (rule.paused)
+        return { key: "paused", label: "Pausado", cls: "warn" };
+    return { key: "active", label: "Ativo", cls: "ok" };
+}
+function salaryRuleHtml(rule, txs) {
+    const status = statusOf(rule);
+    const missing = status.key === "ended" ? [] : service.pastSalaryMonths(rule, txs);
+    return `<div class="fc-rule" data-rule="${esc(rule.id)}">
+        <div class="fc-rule-top">
+            <div class="fc-rule-copy">
+                <strong>${esc(rule.description)} <span class="fc-badge ${status.cls}">${status.label}</span></strong>
+                <small>Todo dia ${rule.receiptDay} · desde ${dates.formatBR(rule.startDate)}${rule.endDate ? " · até " + dates.formatBR(rule.endDate) : ""}</small>
+            </div>
+            <span class="fc-rule-amount">${brl(amountCents(rule.amount))}</span>
+        </div>
+        <div class="fc-rule-actions">
+            ${status.key !== "ended" ? `<button type="button" class="fc-action-btn small" data-fc-act="salary-edit" data-id="${esc(rule.id)}">Editar</button>` : ""}
+            ${status.key !== "ended" ? `<button type="button" class="fc-action-btn small" data-fc-act="salary-toggle" data-id="${esc(rule.id)}">${rule.paused ? "Retomar" : "Pausar"}</button>` : ""}
+            ${status.key !== "ended" ? `<button type="button" class="fc-action-btn small" data-fc-act="salary-end" data-id="${esc(rule.id)}">Encerrar</button>` : ""}
+            ${missing.length ? `<button type="button" class="fc-action-btn small" data-fc-act="salary-backfill" data-id="${esc(rule.id)}">Lançar ${missing.length} ${missing.length === 1 ? "mês anterior" : "meses anteriores"}</button>` : ""}
+            <button type="button" class="fc-action-btn small danger" data-fc-act="salary-remove" data-id="${esc(rule.id)}">Remover regra</button>
+        </div>
+    </div>`;
+}
+function expenseRuleHtml(rule, txs) {
+    const status = statusOf(rule);
+    const missing = status.key === "ended" ? [] : service.pastExpenseMonths(rule, txs);
+    const method = METHOD[rule.paymentMethod] || "Pix";
+    return `<div class="fc-rule" data-rule="${esc(rule.id)}">
+        <div class="fc-rule-top">
+            <div class="fc-rule-copy">
+                <strong>${esc(rule.description)} <span class="fc-badge ${status.cls}">${status.label}</span></strong>
+                <small>Todo dia ${rule.dueDay} · ${esc(rule.category)} · ${method}${rule.cardName ? " · " + esc(rule.cardName) : ""} · desde ${dates.formatBR(rule.startDate)}${rule.endDate ? " · até " + dates.formatBR(rule.endDate) : ""}</small>
+            </div>
+            <span class="fc-rule-amount">${brl(amountCents(rule.amount))}</span>
+        </div>
+        <div class="fc-rule-actions">
+            ${status.key !== "ended" ? `<button type="button" class="fc-action-btn small" data-fc-act="expense-edit" data-id="${esc(rule.id)}">Editar</button>` : ""}
+            ${status.key !== "ended" ? `<button type="button" class="fc-action-btn small" data-fc-act="expense-toggle" data-id="${esc(rule.id)}">${rule.paused ? "Retomar" : "Pausar"}</button>` : ""}
+            ${status.key !== "ended" ? `<button type="button" class="fc-action-btn small" data-fc-act="expense-end" data-id="${esc(rule.id)}">Encerrar</button>` : ""}
+            ${missing.length ? `<button type="button" class="fc-action-btn small" data-fc-act="expense-backfill" data-id="${esc(rule.id)}">Lançar ${missing.length} ${missing.length === 1 ? "mês anterior" : "meses anteriores"}</button>` : ""}
+            <button type="button" class="fc-action-btn small danger" data-fc-act="expense-remove" data-id="${esc(rule.id)}">Remover regra</button>
+        </div>
+    </div>`;
+}
+function renderRecurring() {
+    if (!root)
+        root = document.getElementById("fc-recurring-root");
+    if (!root)
+        return;
+    const txs = txApi.getTransactions();
+    const salaries = service.getSalaryRules();
+    const expenses = service.getExpenseRules();
+    const salaryHtml = salaries.length ? salaries.map(rule => salaryRuleHtml(rule, txs)).join("") : `<p class="fc-rec-empty">Nenhum salário recorrente. Cadastre uma vez para não precisar lembrar todo mês.</p>`;
+    const expenseHtml = expenses.length ? expenses.map(rule => expenseRuleHtml(rule, txs)).join("") : `<p class="fc-rec-empty">Nenhuma despesa fixa. Aluguel, internet e assinaturas podem ser lançados automaticamente.</p>`;
+    root.innerHTML = `
+        <div class="settings-group">
+            <div class="section-head">
+                <div>
+                    <h3>Salário recorrente</h3>
+                    <p class="section-description">Um lançamento por mês. Antes de receber, aparece como “A receber” e entra só na projeção.</p>
+                </div>
+                <button type="button" class="fc-action-btn small" data-fc-act="salary-new">Cadastrar</button>
+            </div>
+            <div class="fc-rule-list">${salaryHtml}</div>
+        </div>
+        <div class="settings-group">
+            <div class="section-head">
+                <div>
+                    <h3>Despesas fixas</h3>
+                    <p class="section-description">Criadas uma vez por mês como pendentes. Você pode editar ou marcar como pagas no extrato.</p>
+                </div>
+                <button type="button" class="fc-action-btn small" data-fc-act="expense-new">Cadastrar</button>
+            </div>
+            <div class="fc-rule-list">${expenseHtml}</div>
+        </div>
+        <div class="fc-rec-summary-actions">
+            <button type="button" class="fc-action-btn" data-fc-act="batch">Adicionar várias despesas</button>
+            <button type="button" class="fc-action-btn" data-fc-act="csv">Importar CSV</button>
+        </div>`;
+}
+async function onRootClick(event) {
+    const btn = event.target.closest && event.target.closest("[data-fc-act]");
+    if (!btn)
+        return;
+    const act = btn.getAttribute("data-fc-act");
+    const id = btn.getAttribute("data-id");
+    const salaries = service.getSalaryRules();
+    const expenses = service.getExpenseRules();
+    const salary = salaries.find(rule => String(rule.id) === String(id));
+    const expense = expenses.find(rule => String(rule.id) === String(id));
+    if (act === "salary-new") { openSalaryForm(); return; }
+    if (act === "expense-new") { openExpenseForm(); return; }
+    if (act === "batch" || act === "csv") { openBatch(); return; }
+    if (act === "salary-edit" && salary) { openSalaryForm(salary); return; }
+    if (act === "expense-edit" && expense) { openExpenseForm(expense); return; }
+    if (act === "salary-toggle" && salary) {
+        service.setSalaryPaused(salary.id, !salary.paused);
+        refresh();
+        toast.showToast(salary.paused ? "Salário retomado." : "Salário pausado. O histórico continua salvo.", "success");
+        return;
+    }
+    if (act === "expense-toggle" && expense) {
+        service.setExpensePaused(expense.id, !expense.paused);
+        refresh();
+        toast.showToast(expense.paused ? "Despesa fixa retomada." : "Despesa fixa pausada. O histórico continua salvo.", "success");
+        return;
+    }
+    if (act === "salary-end" && salary) {
+        const ok = await modal.showConfirmModal({ title: "Encerrar salário recorrente?", message: "A recorrência para de criar novos meses. Os lançamentos já criados continuam no extrato.", confirmText: "Encerrar", cancelText: "Cancelar", type: "danger" });
+        if (!ok)
+            return;
+        service.endSalaryRule(salary.id, endOfMonth(dates.currentMonthKey()));
+        refresh();
+        toast.showToast("Recorrência de salário encerrada. O histórico foi mantido.", "success");
+        return;
+    }
+    if (act === "expense-end" && expense) {
+        const ok = await modal.showConfirmModal({ title: "Encerrar despesa fixa?", message: "A recorrência para de criar novos meses. Os lançamentos já criados continuam no extrato.", confirmText: "Encerrar", cancelText: "Cancelar", type: "danger" });
+        if (!ok)
+            return;
+        service.endExpenseRule(expense.id, endOfMonth(dates.currentMonthKey()));
+        refresh();
+        toast.showToast("Despesa fixa encerrada. O histórico foi mantido.", "success");
+        return;
+    }
+    if (act === "salary-remove" && salary) {
+        const ok = await modal.showConfirmModal({ title: "Remover a regra de salário?", message: "A regra deixa de existir, mas os lançamentos já criados continuam no extrato. Isso não apaga seu histórico.", confirmText: "Remover regra", cancelText: "Cancelar", type: "danger" });
+        if (!ok)
+            return;
+        service.removeSalaryRule(salary.id);
+        refresh();
+        toast.showToast("Regra removida. Os lançamentos continuam salvos.", "success");
+        return;
+    }
+    if (act === "expense-remove" && expense) {
+        const ok = await modal.showConfirmModal({ title: "Remover a despesa fixa?", message: "A regra deixa de existir, mas os lançamentos já criados continuam no extrato.", confirmText: "Remover regra", cancelText: "Cancelar", type: "danger" });
+        if (!ok)
+            return;
+        service.removeExpenseRule(expense.id);
+        refresh();
+        toast.showToast("Regra removida. Os lançamentos continuam salvos.", "success");
+        return;
+    }
+    if (act === "salary-backfill" && salary)
+        return backfill(salary, "salary");
+    if (act === "expense-backfill" && expense)
+        return backfill(expense, "expense");
+}
+async function backfill(rule, kind) {
+    const txs = txApi.getTransactions();
+    const months = kind === "salary" ? service.pastSalaryMonths(rule, txs) : service.pastExpenseMonths(rule, txs);
+    if (!months.length) {
+        toast.showToast("Não há meses anteriores pendentes.", "info");
+        return;
+    }
+    const ok = await confirmMonths(
+        kind === "salary" ? "Criar salários de meses anteriores?" : "Criar despesas de meses anteriores?",
+        months,
+        kind,
+        "Criar estes meses",
+        "Cancelar"
+    );
+    if (!ok)
+        return;
+    const created = service.generateMonths(rule, kind, months);
+    refresh();
+    toast.showToast(`${created} ${created === 1 ? "lançamento criado" : "lançamentos criados"}.`, "success");
+}
+function confirmMonths(title, months, kind, confirmText = "Criar estes meses", cancelText = "Começar do mês atual") {
+    const rows = months.map(item => `<li><strong>${monthText(item.month)}</strong> — ${dates.formatBR(item.date)}</li>`).join("");
+    const what = kind === "salary" ? "A receber" : "pendentes";
+    return modal.showConfirmModal({
+        title,
+        message: `<p>Estes meses ainda não têm lançamento:</p><ul style="margin:8px 0 0 18px;line-height:1.7">${rows}</ul><p style="margin-top:10px">Eles ficarão como <strong>${what}</strong> e poderão ser editados um por um depois.</p>`,
+        confirmText,
+        cancelText,
+        type: "primary"
+    });
+}
+function openSalaryForm(rule = null) {
+    const isNew = !rule;
+    const start = rule ? rule.startDate : dates.todayISO();
+    const end = rule && rule.endDate ? rule.endDate : "";
+    const day = rule ? rule.receiptDay : 5;
+    const sheet = sheetUi.openSheet({
+        title: isNew ? "Salário recorrente" : "Editar salário recorrente",
+        subtitle: "O valor e o dia podem mudar depois. O que já foi lançado em meses anteriores não é alterado.",
+        body: `
+            <div class="fc-field"><label for="fc-sal-desc">Descrição</label><input id="fc-sal-desc" type="text" maxlength="80" value="${esc(rule ? rule.description : "Salário")}" autocomplete="off"></div>
+            <div class="fc-grid-2">
+                <div class="fc-field"><label for="fc-sal-amount">Valor previsto (R$)</label><input id="fc-sal-amount" type="text" inputmode="decimal" value="${rule ? esc(rule.amount) : ""}" placeholder="0,00" autocomplete="off"></div>
+                <div class="fc-field"><label for="fc-sal-day">Dia previsto de recebimento</label><input id="fc-sal-day" type="number" min="1" max="31" inputmode="numeric" value="${day}"><small>Em meses curtos, usa o último dia do mês.</small></div>
+            </div>
+            <div class="fc-grid-2">
+                <div class="fc-field"><label for="fc-sal-start">Início</label><input id="fc-sal-start" type="date" value="${start}"></div>
+                <div class="fc-field"><label for="fc-sal-end">Fim (opcional)</label><input id="fc-sal-end" type="date" value="${end}"><small>Deixe vazio para continuar até você encerrar.</small></div>
+            </div>
+            <label class="fc-check"><input id="fc-sal-paused" type="checkbox" ${rule && rule.paused ? "checked" : ""}> Começar pausado (não lançar este mês)</label>
+            <p class="fc-note">O lançamento do mês é criado uma única vez. Você pode corrigi-lo no extrato sem mudar os meses anteriores.</p>
+            <p class="fc-note error" id="fc-sal-error"></p>`,
+        foot: `<button type="button" class="fc-action-btn" data-sheet="cancel">Cancelar</button><button type="button" class="fc-action-btn primary" data-sheet="save">${isNew ? "Salvar salário" : "Salvar alterações"}</button>`
+    });
+    sheet.foot.addEventListener("click", async event => {
+        const btn = event.target.closest("[data-sheet]");
+        if (!btn)
+            return;
+        if (btn.getAttribute("data-sheet") === "cancel") {
+            sheet.close();
+            return;
+        }
+        const input = {
+            description: sheet.body.querySelector("#fc-sal-desc").value,
+            amount: sheet.body.querySelector("#fc-sal-amount").value,
+            receiptDay: sheet.body.querySelector("#fc-sal-day").value,
+            startDate: sheet.body.querySelector("#fc-sal-start").value,
+            endDate: sheet.body.querySelector("#fc-sal-end").value,
+            paused: sheet.body.querySelector("#fc-sal-paused").checked
+        };
+        const draft = service.normalizeSalaryRule(input, rule);
+        const errors = service.validateSalaryRule(draft, rule && rule.id);
+        if (errors.length) {
+            sheet.body.querySelector("#fc-sal-error").textContent = errors[0];
+            toast.showToast(errors[0], "error");
+            return;
+        }
+        const txs = txApi.getTransactions();
+        let months = service.currentMissing(draft, "salary", txs);
+        if (isNew) {
+            const past = service.pastSalaryMonths(draft, txs);
+            if (past.length) {
+                const createHistory = await confirmMonths(
+                    "Criar salários de meses anteriores?",
+                    past,
+                    "salary",
+                    "Criar histórico",
+                    "Começar do mês atual"
+                );
+                if (createHistory) {
+                    draft.generateFrom = draft.startDate.slice(0, 7);
+                    months = [...past, ...months];
+                }
+                else {
+                    draft.generateFrom = dates.currentMonthKey();
+                    months = service.currentMissing(draft, "salary", txs);
+                }
+            }
+        }
+        try {
+            service.saveSalaryRule(draft);
+            const created = months.length ? service.generateMonths(draft, "salary", months) : 0;
+            sheet.close();
+            refresh();
+            toast.showToast(created ? `Salário salvo. ${created} ${created === 1 ? "mês lançado" : "meses lançados"}.` : "Regra de salário salva. Os lançamentos anteriores não foram alterados.", "success");
+        }
+        catch (error) {
+            console.error("[FinControl] falha ao salvar salário recorrente:", error);
+            sheet.body.querySelector("#fc-sal-error").textContent = error.message || "Não foi possível salvar.";
+            toast.showToast(error.message || "Não foi possível salvar.", "error");
+        }
+    });
+}
+function openExpenseForm(rule = null) {
+    const isNew = !rule;
+    const start = rule ? rule.startDate : dates.todayISO();
+    const end = rule && rule.endDate ? rule.endDate : "";
+    const day = rule ? rule.dueDay : 5;
+    const cats = Array.from(new Set([...(options.categories && options.categories.despesa || []), "Outros"]));
+    const currentCat = rule ? rule.category : "Outros";
+    if (!cats.includes(currentCat))
+        cats.push(currentCat);
+    const cards = cardsApi.getCards();
+    const method = rule ? rule.paymentMethod : "pix";
+    const sheet = sheetUi.openSheet({
+        title: isNew ? "Despesa fixa" : "Editar despesa fixa",
+        subtitle: "Aluguel, internet, assinaturas... A despesa é criada uma vez por mês, como pendente.",
+        body: `
+            <div class="fc-field"><label for="fc-exp-desc">Descrição</label><input id="fc-exp-desc" type="text" maxlength="80" value="${esc(rule ? rule.description : "")}" placeholder="Ex.: Aluguel" autocomplete="off"></div>
+            <div class="fc-grid-2">
+                <div class="fc-field"><label for="fc-exp-amount">Valor (R$)</label><input id="fc-exp-amount" type="text" inputmode="decimal" value="${rule ? esc(rule.amount) : ""}" placeholder="0,00" autocomplete="off"></div>
+                <div class="fc-field"><label for="fc-exp-day">Dia de vencimento</label><input id="fc-exp-day" type="number" min="1" max="31" inputmode="numeric" value="${day}"><small>Em meses curtos, usa o último dia.</small></div>
+            </div>
+            <div class="fc-field"><label for="fc-exp-category">Categoria</label><select id="fc-exp-category">${cats.map(c => `<option value="${esc(c)}" ${c === currentCat ? "selected" : ""}>${esc(c)}</option>`).join("")}</select></div>
+            <div class="fc-grid-2">
+                <div class="fc-field"><label for="fc-exp-start">Início</label><input id="fc-exp-start" type="date" value="${start}"></div>
+                <div class="fc-field"><label for="fc-exp-end">Fim (opcional)</label><input id="fc-exp-end" type="date" value="${end}"></div>
+            </div>
+            <div class="fc-field"><label for="fc-exp-method">Forma de pagamento</label><select id="fc-exp-method">${Object.keys(METHOD).map(key => `<option value="${key}" ${key === method ? "selected" : ""}>${METHOD[key]}</option>`).join("")}</select></div>
+            <div class="fc-field" id="fc-exp-card-wrap" style="display:${method === "credito" ? "grid" : "none"}"><label for="fc-exp-card">Cartão de crédito</label><select id="fc-exp-card"><option value="">Selecione o cartão</option>${cards.map(card => `<option value="${esc(card.id)}" ${rule && String(rule.creditCardId) === String(card.id) ? "selected" : ""}>${esc(card.name)}</option>`).join("")}</select></div>
+            <label class="fc-check"><input id="fc-exp-paused" type="checkbox" ${rule && rule.paused ? "checked" : ""}> Começar pausada (não lançar este mês)</label>
+            <p class="fc-note">Se mudar o valor depois, só os próximos meses usam o novo valor. Cada mês já lançado pode ser corrigido no extrato.</p>
+            <p class="fc-note error" id="fc-exp-error"></p>`,
+        foot: `<button type="button" class="fc-action-btn" data-sheet="cancel">Cancelar</button><button type="button" class="fc-action-btn primary" data-sheet="save">${isNew ? "Salvar despesa" : "Salvar alterações"}</button>`
+    });
+    const methodField = sheet.body.querySelector("#fc-exp-method");
+    methodField.addEventListener("change", () => {
+        sheet.body.querySelector("#fc-exp-card-wrap").style.display = methodField.value === "credito" ? "grid" : "none";
+    });
+    sheet.foot.addEventListener("click", async event => {
+        const btn = event.target.closest("[data-sheet]");
+        if (!btn)
+            return;
+        if (btn.getAttribute("data-sheet") === "cancel") {
+            sheet.close();
+            return;
+        }
+        const input = {
+            description: sheet.body.querySelector("#fc-exp-desc").value,
+            amount: sheet.body.querySelector("#fc-exp-amount").value,
+            dueDay: sheet.body.querySelector("#fc-exp-day").value,
+            category: sheet.body.querySelector("#fc-exp-category").value,
+            startDate: sheet.body.querySelector("#fc-exp-start").value,
+            endDate: sheet.body.querySelector("#fc-exp-end").value,
+            paymentMethod: sheet.body.querySelector("#fc-exp-method").value,
+            creditCardId: sheet.body.querySelector("#fc-exp-card").value || null,
+            paused: sheet.body.querySelector("#fc-exp-paused").checked
+        };
+        const draft = service.normalizeExpenseRule(input, rule);
+        const errors = service.validateExpenseRule(draft);
+        if (errors.length) {
+            sheet.body.querySelector("#fc-exp-error").textContent = errors[0];
+            toast.showToast(errors[0], "error");
+            return;
+        }
+        const txs = txApi.getTransactions();
+        let months = service.currentMissing(draft, "expense", txs);
+        if (isNew) {
+            const past = service.pastExpenseMonths(draft, txs);
+            if (past.length) {
+                const createHistory = await confirmMonths(
+                    "Criar despesas de meses anteriores?",
+                    past,
+                    "expense",
+                    "Criar histórico",
+                    "Começar do mês atual"
+                );
+                if (createHistory) {
+                    draft.generateFrom = draft.startDate.slice(0, 7);
+                    months = [...past, ...months];
+                }
+                else {
+                    draft.generateFrom = dates.currentMonthKey();
+                    months = service.currentMissing(draft, "expense", txs);
+                }
+            }
+        }
+        try {
+            service.saveExpenseRule(draft);
+            const created = months.length ? service.generateMonths(draft, "expense", months) : 0;
+            sheet.close();
+            refresh();
+            toast.showToast(created ? `Despesa fixa salva. ${created} ${created === 1 ? "mês lançado" : "meses lançados"}.` : "Regra de despesa fixa salva.", "success");
+        }
+        catch (error) {
+            console.error("[FinControl] falha ao salvar despesa fixa:", error);
+            sheet.body.querySelector("#fc-exp-error").textContent = error.message || "Não foi possível salvar.";
+            toast.showToast(error.message || "Não foi possível salvar.", "error");
+        }
+    });
+}
+function normText(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+}
+function duplicateKey(date, amount, description) {
+    return `${date}|${money.toCents(amount)}|${normText(description)}`;
+}
+function parseFlexibleDate(value) {
+    const raw = String(value || "").trim();
+    if (!raw)
+        return "";
+    if (/^\d{4}-\d{2}-\d{2}$/.test(raw) && dates.isValidISO(raw))
+        return raw;
+    const br = raw.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/);
+    if (br) {
+        let year = Number(br[3]);
+        if (year < 100)
+            year += 2000;
+        const iso = `${year}-${pad(Number(br[2]))}-${pad(Number(br[1]))}`;
+        return dates.isValidISO(iso) ? iso : "";
+    }
+    return "";
+}
+function parseBoolean(value) {
+    return /^(1|true|sim|s|pago|paga|recebido|recebida|ok)$/i.test(String(value || "").trim());
+}
+function normalizeMethod(value) {
+    const v = normText(value);
+    if (!v)
+        return "";
+    if (v.includes("cred") || v.includes("cartao"))
+        return "credito";
+    if (v.includes("deb"))
+        return "debito";
+    if (v.includes("dinhe") || v.includes("especie"))
+        return "dinheiro";
+    if (v.includes("pix"))
+        return "pix";
+    return "";
+}
+function parseCsv(text) {
+    const clean = String(text || "").replace(/^\uFEFF/, "");
+    const firstLine = clean.split(/\r?\n/)[0] || "";
+    const semicolons = (firstLine.match(/;/g) || []).length;
+    const commas = (firstLine.match(/,/g) || []).length;
+    const delim = semicolons >= commas ? ";" : ",";
+    const rows = [];
+    let row = [];
+    let field = "";
+    let quoted = false;
+    for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        if (quoted) {
+            if (ch === '"' && clean[i + 1] === '"') { field += '"'; i++; }
+            else if (ch === '"')
+                quoted = false;
+            else
+                field += ch;
+        }
+        else if (ch === '"')
+            quoted = true;
+        else if (ch === delim) { row.push(field); field = ""; }
+        else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+        else if (ch !== "\r")
+            field += ch;
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    const nonEmpty = rows.filter(r => r.some(cell => String(cell).trim() !== ""));
+    if (!nonEmpty.length)
+        return { headers: [], rows: [] };
+    const looksHeader = nonEmpty[0].some(cell => /desc|valor|data|categ|forma|pago|hist|montante|total|nome/i.test(normText(cell)));
+    const headerRow = looksHeader ? nonEmpty.shift() : null;
+    const headers = headerRow ? headerRow.map((h, i) => String(h).trim() || `Coluna ${i + 1}`) : nonEmpty[0].map((_, i) => `Coluna ${i + 1}`);
+    const width = Math.max(headers.length, ...nonEmpty.map(r => r.length));
+    while (headers.length < width)
+        headers.push(`Coluna ${headers.length + 1}`);
+    return { headers, rows: nonEmpty };
+}
+function autoMap(headers) {
+    const map = { description: "", amount: "", date: "", category: "", paymentMethod: "", paid: "" };
+    headers.forEach((header, index) => {
+        const h = normText(header);
+        if (!map.description && /desc|hist|lan|nome|estabelec/.test(h))
+            map.description = String(index);
+        else if (!map.amount && /valor|montante|total|quantia|preco|preço/.test(h))
+            map.amount = String(index);
+        else if (!map.date && /data|dia|venc/.test(h))
+            map.date = String(index);
+        else if (!map.category && /categ|tipo/.test(h))
+            map.category = String(index);
+        else if (!map.paymentMethod && /forma|pagamento|meio/.test(h))
+            map.paymentMethod = String(index);
+        else if (!map.paid && /pago|paga|status|situa/.test(h))
+            map.paid = String(index);
+    });
+    return map;
+}
+function openBatch() {
+    const state = {
+        rows: [], step: 1, method: "pix", cardId: "", paid: false,
+        csv: null, suggestions: null, suggestKind: "", importNote: "", csvErrors: [], focusRow: -1
+    };
+    const sheet = sheetUi.openSheet({
+        title: "Adicionar várias despesas",
+        subtitle: "Revise tudo antes de salvar. Nada é gravado até você confirmar.",
+        body: "",
+        foot: ""
+    });
+    const today = dates.todayISO();
+    function defaultRow(extra = {}) {
+        return { description: "", amount: "", category: "Outros", date: today, paymentMethod: "", paid: false, ...extra };
+    }
+    function rowHtml(row, index) {
+        const cats = Array.from(new Set([...(options.categories && options.categories.despesa || []), "Outros", row.category || "Outros"]));
+        return `<div class="fc-batch-row" data-row="${index}">
+            <div class="fc-batch-row-head"><b>Despesa ${index + 1}</b><button type="button" class="fc-remove" data-batch="remove" data-row="${index}">Remover</button></div>
+            <div class="fc-batch-grid">
+                <input data-row="${index}" data-field="description" type="text" maxlength="120" placeholder="Descrição" value="${esc(row.description)}" autocomplete="off">
+                <input data-row="${index}" data-field="amount" type="text" inputmode="decimal" placeholder="0,00" value="${row.amount === 0 ? "" : esc(row.amount)}" autocomplete="off">
+                <select data-row="${index}" data-field="category">${cats.map(c => `<option value="${esc(c)}" ${c === row.category ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+                <input data-row="${index}" data-field="date" type="date" value="${row.date || today}">
+            </div>
+        </div>`;
+    }
+    function csvPanelHtml() {
+        const csv = state.csv;
+        const field = (key, label) => `<div class="fc-field"><label>${label}</label><select data-csv-map="${key}"><option value="">— não usar —</option>${csv.headers.map((h, i) => `<option value="${i}" ${String(csv.map[key]) === String(i) ? "selected" : ""}>${esc(h)}</option>`).join("")}</select></div>`;
+        const preview = csv.rows.slice(0, 5).map(row => `<tr>${csv.headers.map((_, i) => `<td>${esc(row[i] || "")}</td>`).join("")}</tr>`).join("");
+        return `<div class="fc-suggest">
+            <div class="fc-batch-row-head"><b>${esc(csv.fileName || "CSV")}</b><button type="button" class="fc-rule-actions" style="border:0;background:none;color:var(--text-secondary);font-weight:700;cursor:pointer" data-batch="csv-cancel">Descartar</button></div>
+            <p class="fc-note">${csv.rows.length} linha(s). Confira o mapeamento das colunas. Valor e data são validados; duplicadas são ignoradas.</p>
+            <div class="fc-csv-map">${field("description", "Descrição")}${field("amount", "Valor")}${field("date", "Data")}${field("category", "Categoria")}${field("paymentMethod", "Forma de pagamento")}${field("paid", "Já pago?")}</div>
+            <div class="fc-table-wrap"><table class="fc-table"><thead><tr>${csv.headers.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${preview}</tbody></table></div>
+            <div class="fc-rule-actions"><button type="button" class="fc-action-btn primary" data-batch="csv-apply">Usar estas linhas</button></div>
+        </div>`;
+    }
+    function suggestionsHtml() {
+        const items = state.suggestions || [];
+        const title = state.suggestKind === "prev" ? "Despesas do mês passado" : "Despesas frequentes";
+        return `<div class="fc-suggest">
+            <div class="fc-batch-row-head"><b>${title}</b><button type="button" class="fc-remove" data-batch="suggest-close">Fechar</button></div>
+            <p class="fc-note">Nenhuma sugestão vem marcada. Escolha só o que deve entrar neste mês.</p>
+            ${items.length ? `<div class="fc-suggest-list">${items.map((item, index) => `<label class="fc-suggest-item"><input type="checkbox" data-suggest-idx="${index}"><span><strong>${esc(item.description)}</strong> · ${brl(amountCents(item.amount))}<br><small>${esc(item.category)} · ${esc(item.meta || "")}</small></span></label>`).join("")}</div><div class="fc-rule-actions"><button type="button" class="fc-action-btn primary" data-batch="add-suggested">Adicionar selecionadas</button></div>` : `<p class="fc-note">Nenhuma sugestão encontrada.</p>`}
+        </div>`;
+    }
+    function renderStep1() {
+        const cards = cardsApi.getCards();
+        const cardWrap = state.method === "credito"
+            ? `<div class="fc-field"><label for="fc-batch-card">Cartão de crédito</label><select id="fc-batch-card"><option value="">Selecione o cartão</option>${cards.map(card => `<option value="${esc(card.id)}" ${String(state.cardId) === String(card.id) ? "selected" : ""}>${esc(card.name)}</option>`).join("")}</select></div>`
+            : "";
+        const rows = state.rows.map(rowHtml).join("");
+        sheet.body.innerHTML = `
+            <div class="fc-suggest">
+                <p class="fc-note">Comece com uma linha em branco ou reaproveite despesas. Você revisa tudo antes de salvar.</p>
+                <div class="fc-rule-actions">
+                    <button type="button" class="fc-action-btn small" data-batch="add">+ Linha</button>
+                    <button type="button" class="fc-action-btn small" data-batch="prev-month">Mês passado</button>
+                    <button type="button" class="fc-action-btn small" data-batch="frequent">Frequentes</button>
+                    <button type="button" class="fc-action-btn small" data-batch="csv">Importar CSV</button>
+                </div>
+            </div>
+            <div class="fc-grid-2">
+                <div class="fc-field"><label for="fc-batch-method">Forma de pagamento padrão</label><select id="fc-batch-method">${Object.keys(METHOD).map(key => `<option value="${key}" ${key === state.method ? "selected" : ""}>${METHOD[key]}</option>`).join("")}</select></div>
+                ${cardWrap}
+            </div>
+            ${state.csv ? csvPanelHtml() : ""}
+            ${state.suggestions ? suggestionsHtml() : ""}
+            <div class="fc-batch-rows">${rows || `<p class="fc-rec-empty">Nenhuma linha ainda. Use “+ Linha” ou um atalho acima.</p>`}</div>
+            <p class="fc-note">${state.rows.length} linha(s) · ${brl(state.rows.reduce((sum, row) => sum + Math.max(0, amountCents(row.amount)), 0))}</p>
+            <p class="fc-note error" id="fc-batch-error"></p>`;
+        sheet.foot.innerHTML = `<button type="button" class="fc-action-btn" data-batch="cancel">Cancelar</button><button type="button" class="fc-action-btn primary" data-batch="review">Revisar${state.rows.length ? ` (${state.rows.length})` : ""}</button>`;
+        if (state.focusRow >= 0) {
+            const input = sheet.body.querySelector(`[data-row="${state.focusRow}"][data-field="description"]`);
+            state.focusRow = -1;
+            if (input)
+                setTimeout(() => input.focus(), 40);
+        }
+    }
+    function validRows() {
+        return state.rows.filter(row => String(row.description || "").trim() && amountCents(row.amount) > 0 && dates.isValidISO(row.date || ""));
+    }
+    function renderStep2() {
+        const valid = validRows();
+        const invalid = state.rows.length - valid.length;
+        const total = valid.reduce((sum, row) => sum + amountCents(row.amount), 0);
+        const shown = valid.slice(0, 60);
+        const rows = shown.map(row => {
+            const method = row.paymentMethod || state.method;
+            return `<tr><td>${esc(row.description)}</td><td>${esc(row.category)}</td><td>${dates.formatBR(row.date)}</td><td>${METHOD[method] || method}</td><td class="num">${brl(amountCents(row.amount))}</td></tr>`;
+        }).join("");
+        sheet.body.innerHTML = `
+            <p class="fc-section-title">Revise antes de salvar</p>
+            <div class="fc-table-wrap"><table class="fc-table"><thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Forma</th><th class="num">Valor</th></tr></thead><tbody>${rows}</tbody></table></div>
+            <p class="fc-note"><strong>${valid.length}</strong> despesa(s) · Total <strong>${brl(total)}</strong>${valid.length > shown.length ? ` · mostrando ${shown.length} na prévia` : ""}</p>
+            ${invalid ? `<p class="fc-note warn">${invalid} linha(s) sem descrição, valor ou data válida serão ignoradas.</p>` : ""}
+            ${state.importNote ? `<p class="fc-note">${esc(state.importNote)}</p>` : ""}
+            <label class="fc-check"><input id="fc-batch-paid" type="checkbox" ${state.paid ? "checked" : ""}> Estas despesas já foram pagas</label>
+            <p class="fc-note">${state.paid ? "Todas serão salvas como pagas." : "Elas serão salvas como pendentes, a menos que o arquivo indique que já foram pagas."}</p>
+            <p class="fc-note error" id="fc-batch-error"></p>`;
+        sheet.foot.innerHTML = `<button type="button" class="fc-action-btn" data-batch="back">Voltar</button><button type="button" class="fc-action-btn primary" data-batch="save">Adicionar ${valid.length}</button>`;
+    }
+    function render() {
+        if (state.step === 2)
+            renderStep2();
+        else
+            renderStep1();
+    }
+    function previousMonthSuggestions() {
+        const txs = txApi.getTransactions();
+        const current = dates.currentMonthKey();
+        const prev = dates.addMonthsToKey(current, -1);
+        const present = new Set(txs.filter(t => t.type === "despesa" && t.date && t.date.startsWith(current)).map(t => duplicateKey(t.date, t.amount, t.description)));
+        const seen = new Set();
+        const out = [];
+        for (const tx of txs) {
+            if (tx.type !== "despesa" || !tx.date || !tx.date.startsWith(prev))
+                continue;
+            const date = dates.addMonthsClamped(tx.date, 1);
+            const key = duplicateKey(date, tx.amount, tx.description);
+            if (seen.has(key) || present.has(key))
+                continue;
+            seen.add(key);
+            out.push({
+                description: tx.description || "Despesa",
+                amount: money.fromCents(money.toCents(tx.amount)),
+                category: tx.category || "Outros",
+                date,
+                meta: `no mês passado, ${tx.paid ? "paga" : "pendente"} em ${dates.formatBR(tx.date)}`
+            });
+            if (out.length >= 40)
+                break;
+        }
+        return out;
+    }
+    function frequentSuggestions() {
+        const txs = txApi.getTransactions();
+        const current = dates.currentMonthKey();
+        const cutoff = dates.addMonthsClamped(dates.todayISO(), -6);
+        const present = new Set(txs.filter(t => t.type === "despesa" && t.date && t.date.startsWith(current)).map(t => duplicateKey(t.date, t.amount, t.description)));
+        const groups = new Map();
+        for (const tx of txs) {
+            if (tx.type !== "despesa" || !tx.date || tx.date < cutoff)
+                continue;
+            const key = normText(tx.description) + "|" + normText(tx.category);
+            if (!key.trim() || key === "|")
+                continue;
+            const group = groups.get(key) || { description: tx.description || "Despesa", category: tx.category || "Outros", count: 0, total: 0, last: tx.date };
+            group.count += 1;
+            group.total += money.toCents(tx.amount);
+            if (tx.date > group.last)
+                group.last = tx.date;
+            groups.set(key, group);
+        }
+        const out = [];
+        for (const group of groups.values()) {
+            if (group.count < 2)
+                continue;
+            const date = `${current}-${pad(Math.min(Number(dates.todayISO().slice(8, 10)), dates.daysInMonth(current)))}`;
+            if (present.has(duplicateKey(date, money.fromCents(Math.round(group.total / group.count)), group.description)))
+                continue;
+            out.push({
+                description: group.description,
+                amount: money.fromCents(Math.round(group.total / group.count)),
+                category: group.category,
+                date,
+                meta: `${group.count} vezes nos últimos 6 meses · último em ${dates.formatBR(group.last)}`
+            });
+        }
+        out.sort((a, b) => b.meta.localeCompare(a.meta));
+        return out.slice(0, 20);
+    }
+    function openCsvPicker() {
+        const input = document.createElement("input");
+        input.type = "file";
+        input.accept = ".csv,text/csv,text/plain";
+        input.style.display = "none";
+        input.addEventListener("change", () => {
+            const file = input.files && input.files[0];
+            if (!file)
+                return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = parseCsv(reader.result);
+                    if (!parsed.headers.length) {
+                        toast.showToast("O arquivo CSV está vazio ou não foi reconhecido.", "error");
+                        return;
+                    }
+                    state.csv = { fileName: file.name, headers: parsed.headers, rows: parsed.rows, map: autoMap(parsed.headers) };
+                    state.suggestions = null;
+                    render();
+                    toast.showToast(`${parsed.rows.length} linha(s) lidas. Confira as colunas.`, "info");
+                }
+                catch (error) {
+                    console.error("[FinControl] CSV:", error);
+                    toast.showToast("Não foi possível ler o CSV.", "error");
+                }
+                finally {
+                    input.remove();
+                }
+            };
+            reader.onerror = () => {
+                toast.showToast("Não foi possível ler o arquivo.", "error");
+                input.remove();
+            };
+            reader.readAsText(file, "utf-8");
+        });
+        document.body.appendChild(input);
+        input.click();
+    }
+    function applyCsv() {
+        const csv = state.csv;
+        if (!csv)
+            return;
+        if (csv.map.description === "" || csv.map.amount === "" || csv.map.date === "") {
+            toast.showToast("Escolha as colunas de descrição, valor e data.", "error");
+            return;
+        }
+        const existing = new Set(txApi.getTransactions().filter(t => t.type === "despesa").map(t => duplicateKey(t.date, t.amount, t.description)));
+        const seen = new Set();
+        const imported = [];
+        const errors = [];
+        let duplicates = 0;
+        csv.rows.forEach((row, index) => {
+            const pick = key => csv.map[key] !== "" ? String(row[Number(csv.map[key])] || "").trim() : "";
+            const description = pick("description");
+            const amountCentsValue = money.toCents(pick("amount"));
+            const date = parseFlexibleDate(pick("date"));
+            if (!description) { errors.push(`Linha ${index + 2}: sem descrição.`); return; }
+            if (!(amountCentsValue > 0)) { errors.push(`Linha ${index + 2}: valor inválido.`); return; }
+            if (!date) { errors.push(`Linha ${index + 2}: data inválida.`); return; }
+            const key = duplicateKey(date, money.fromCents(amountCentsValue), description);
+            if (existing.has(key) || seen.has(key)) { duplicates += 1; return; }
+            seen.add(key);
+            imported.push({
+                description,
+                amount: money.fromCents(amountCentsValue),
+                category: pick("category") || "Outros",
+                date,
+                paymentMethod: normalizeMethod(pick("paymentMethod")) || "",
+                paid: parseBoolean(pick("paid"))
+            });
+        });
+        if (!imported.length) {
+            toast.showToast("Nenhuma linha válida para importar." + (duplicates ? ` ${duplicates} duplicada(s) ignorada(s).` : ""), "error");
+            return;
+        }
+        state.rows.push(...imported);
+        state.importNote = `${imported.length} linha(s) importada(s).` + (errors.length ? ` ${errors.length} inválida(s) ignorada(s).` : "") + (duplicates ? ` ${duplicates} duplicada(s) ignorada(s).` : "");
+        state.csv = null;
+        state.csvErrors = errors;
+        render();
+        toast.showToast(`${imported.length} linha(s) importada(s). Revise antes de salvar.`, "success");
+    }
+    function saveBatch() {
+        const valid = validRows();
+        if (!valid.length) {
+            toast.showToast("Nenhuma despesa válida para salvar.", "error");
+            return;
+        }
+        const card = state.cardId ? cardsApi.getCard(state.cardId) : null;
+        const needsCard = valid.some(row => (row.paymentMethod || state.method) === "credito");
+        if (needsCard && !card) {
+            const error = sheet.body.querySelector("#fc-batch-error");
+            if (error)
+                error.textContent = "Selecione o cartão de crédito.";
+            toast.showToast("Selecione o cartão de crédito.", "error");
+            return;
+        }
+        const list = [];
+        const paidDate = state.paid ? dates.todayISO() : null;
+        try {
+            for (const row of valid) {
+                const method = row.paymentMethod || state.method;
+                const paid = Boolean(state.paid || row.paid);
+                if (method === "credito") {
+                    const parts = cardEngine.buildPurchase({ card, description: String(row.description).trim(), category: row.category || "Outros", total: row.amount, date: row.date, installments: 1 });
+                    parts.forEach(tx => list.push({ ...tx, paid, paidDate: paid ? dates.todayISO() : null, historicalOnly: false }));
+                }
+                else {
+                    list.push({
+                        id: ids.uid("tx"), type: "despesa", category: row.category || "Outros",
+                        description: String(row.description).trim().slice(0, 120), amount: money.fromCents(amountCents(row.amount)),
+                        date: row.date, installment: false, installmentNumber: null, installmentTotal: null,
+                        installmentGroupId: null, paymentMethod: method, creditCardId: null, paid,
+                        paidDate: paid ? dates.todayISO() : null
+                    });
+                }
+            }
+            txApi.addTransactions(list);
+        }
+        catch (error) {
+            console.error("[FinControl] falha ao salvar despesas em lote:", error);
+            const box = sheet.body.querySelector("#fc-batch-error");
+            if (box)
+                box.textContent = error.message || "Não foi possível salvar.";
+            toast.showToast(error.message || "Não foi possível salvar.", "error");
+            return;
+        }
+        sheet.close();
+        refresh();
+        toast.showToast(`${list.length} ${list.length === 1 ? "despesa adicionada" : "despesas adicionadas"}${paidDate ? " como pagas" : ""}.`, "success");
+    }
+    sheet.body.addEventListener("input", event => {
+        const el = event.target;
+        if (el.matches && el.matches("[data-batch-field], [data-field]")) {
+            const index = Number(el.getAttribute("data-row"));
+            const field = el.getAttribute("data-field");
+            if (Number.isInteger(index) && state.rows[index] && field)
+                state.rows[index][field] = el.value;
+        }
+        if (el.matches && el.matches("#fc-batch-paid"))
+            state.paid = el.checked;
+        if (el.matches && el.matches("[data-csv-map]")) {
+            if (state.csv)
+                state.csv.map[el.getAttribute("data-csv-map")] = el.value;
+        }
+    });
+    sheet.body.addEventListener("change", event => {
+        const el = event.target;
+        if (el.id === "fc-batch-method") {
+            state.method = el.value;
+            if (state.method !== "credito")
+                state.cardId = "";
+            render();
+        }
+        if (el.id === "fc-batch-card")
+            state.cardId = el.value;
+        if (el.id === "fc-batch-paid")
+            state.paid = el.checked;
+        if (el.matches && el.matches("[data-csv-map]")) {
+            if (state.csv)
+                state.csv.map[el.getAttribute("data-csv-map")] = el.value;
+        }
+    });
+    sheet.body.addEventListener("click", event => {
+        const btn = event.target.closest && event.target.closest("[data-batch]");
+        if (!btn)
+            return;
+        const act = btn.getAttribute("data-batch");
+        if (act === "add") {
+            state.rows.push(defaultRow());
+            state.focusRow = state.rows.length - 1;
+            render();
+        }
+        else if (act === "remove") {
+            state.rows.splice(Number(btn.getAttribute("data-row")), 1);
+            render();
+        }
+        else if (act === "prev-month") {
+            state.suggestions = previousMonthSuggestions();
+            state.suggestKind = "prev";
+            render();
+        }
+        else if (act === "frequent") {
+            state.suggestions = frequentSuggestions();
+            state.suggestKind = "frequent";
+            render();
+        }
+        else if (act === "suggest-close") {
+            state.suggestions = null;
+            render();
+        }
+        else if (act === "add-suggested") {
+            const chosen = Array.from(sheet.body.querySelectorAll("[data-suggest-idx]:checked")).map(input => Number(input.getAttribute("data-suggest-idx")));
+            if (!chosen.length) {
+                toast.showToast("Marque pelo menos uma sugestão.", "info");
+                return;
+            }
+            chosen.forEach(index => {
+                const item = state.suggestions && state.suggestions[index];
+                if (item)
+                    state.rows.push(defaultRow({ description: item.description, amount: item.amount, category: item.category, date: item.date }));
+            });
+            state.suggestions = null;
+            render();
+            toast.showToast(`${chosen.length} linha(s) adicionada(s). Revise antes de salvar.`, "success");
+        }
+        else if (act === "csv")
+            openCsvPicker();
+        else if (act === "csv-cancel") {
+            state.csv = null;
+            render();
+        }
+        else if (act === "csv-apply")
+            applyCsv();
+        else if (act === "cancel")
+            sheet.close();
+        else if (act === "review") {
+            if (!state.rows.length) {
+                toast.showToast("Adicione pelo menos uma despesa.", "info");
+                return;
+            }
+            state.step = 2;
+            render();
+        }
+        else if (act === "back") {
+            state.step = 1;
+            render();
+        }
+        else if (act === "save")
+            saveBatch();
+    });
+    sheet.foot.addEventListener("click", event => {
+        const btn = event.target.closest && event.target.closest("[data-batch]");
+        if (!btn)
+            return;
+        const act = btn.getAttribute("data-batch");
+        if (act === "cancel")
+            sheet.close();
+        else if (act === "review") {
+            if (!state.rows.length) {
+                toast.showToast("Adicione pelo menos uma despesa.", "info");
+                return;
+            }
+            state.step = 2;
+            render();
+        }
+        else if (act === "back") {
+            state.step = 1;
+            render();
+        }
+        else if (act === "save")
+            saveBatch();
+    });
+    // Já nasce com duas linhas em branco para agilizar o lançamento manual.
+    state.rows.push(defaultRow(), defaultRow());
+    render();
+}
+},
+
+"modules/onboarding/ui.js":function(exports,require,module){"use strict";
+// FinControl 3.6 — primeiro acesso: nome e configuração mínima, sempre dispensável.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initOnboarding = initOnboarding;
+exports.refresh = refresh;
+exports.markSeen = markSeen;
+const service = require("../recurring/service.js");
+const format = require("../cards/format.js");
+const modal = require("../../utils/modal.js");
+const toast = require("../../utils/toast.js");
+const esc = format.esc;
+let options = { onChange: () => { }, getProfileName: () => "", setProfileName: () => false, openSalaryForm: null, openExpenseForm: null };
+let wired = false;
+function initOnboarding(opts = {}) {
+    options = { ...options, ...opts };
+    if (!wired) {
+        wired = true;
+        const settingsSave = document.getElementById("fc-profile-save");
+        if (settingsSave)
+            settingsSave.addEventListener("click", () => setTimeout(refresh, 20));
+    }
+    refresh();
+}
+function markSeen() {
+    try { service.saveOnboarding({ welcomeSeen: true, welcomeSeenAt: new Date().toISOString(), setupDone: true }); }
+    catch (_) { }
+}
+function refresh() {
+    const hint = document.getElementById("fc-home-hint");
+    if (hint)
+        hint.innerHTML = "";
+    if (service.isFreshInstall()) {
+        showWelcome();
+        return;
+    }
+    if (options.getProfileName())
+        return;
+    if (service.getOnboarding().nameSuggestionDismissed)
+        return;
+    if (service.hasFinanceData())
+        showNameHint();
+}
+function showWelcome() {
+    const old = document.querySelector(".fc-welcome");
+    if (old)
+        old.remove();
+    markSeen();
+    const panel = document.createElement("div");
+    panel.className = "fc-welcome";
+    panel.setAttribute("role", "dialog");
+    panel.setAttribute("aria-label", "Primeiro acesso ao FinControl");
+    panel.innerHTML = `
+        <div class="fc-welcome-head">
+            <h2>Bem-vindo ao FinControl</h2>
+            <button type="button" class="fc-welcome-close" data-ob="close" aria-label="Fechar">×</button>
+        </div>
+        <p>Você não precisa cadastrar todo o histórico. Comece pelo básico e adicione outras despesas conforme elas acontecerem.</p>
+        <div class="name-row">
+            <input id="fc-welcome-name" type="text" maxlength="32" autocomplete="name" placeholder="Como quer ser chamado? (opcional)">
+            <button type="button" class="fc-action-btn small" data-ob="name-save">Salvar</button>
+        </div>
+        <div class="fc-welcome-actions">
+            <button type="button" class="fc-action-btn" data-ob="salary">Cadastrar salário</button>
+            <button type="button" class="fc-action-btn" data-ob="expense">Adicionar despesa fixa</button>
+        </div>
+        <p class="fc-note" style="margin-top:10px">Cada etapa é opcional. O reconhecimento de comprovantes e os seus dados ficam neste aparelho.</p>
+        <button type="button" class="fc-welcome-skip" data-ob="close">Agora não</button>`;
+    document.body.appendChild(panel);
+    panel.addEventListener("click", event => {
+        const btn = event.target.closest && event.target.closest("[data-ob]");
+        if (!btn)
+            return;
+        const act = btn.getAttribute("data-ob");
+        if (act === "close") {
+            panel.remove();
+            return;
+        }
+        if (act === "name-save") {
+            const input = panel.querySelector("#fc-welcome-name");
+            const ok = options.setProfileName(input.value);
+            if (ok) {
+                toast.showToast(input.value.trim() ? "Nome salvo." : "Nome removido.", "success");
+                options.onChange();
+            }
+            return;
+        }
+        if (act === "salary" || act === "expense") {
+            panel.remove();
+            try {
+                if (act === "salary" && typeof options.openSalaryForm === "function")
+                    options.openSalaryForm();
+                else if (act === "expense" && typeof options.openExpenseForm === "function")
+                    options.openExpenseForm();
+            }
+            catch (error) {
+                console.error("[FinControl] primeiro acesso:", error);
+            }
+        }
+    });
+    setTimeout(() => {
+        const input = panel.querySelector("#fc-welcome-name");
+        if (input)
+            input.focus();
+    }, 250);
+}
+function showNameHint() {
+    const hint = document.getElementById("fc-home-hint");
+    if (!hint)
+        return;
+    hint.innerHTML = `
+        <div class="fc-name-hint">
+            <span>Quer que o app te chame pelo nome?</span>
+            <button type="button" class="fc-link-btn" data-ob-hint="open">Definir nome</button>
+            <button type="button" class="fc-hint-dismiss" data-ob-hint="dismiss" aria-label="Dispensar sugestão">×</button>
+        </div>`;
+    // onclick (e não addEventListener) evita empilhar handlers se refresh() rodar de novo.
+    hint.onclick = async event => {
+        const btn = event.target.closest && event.target.closest("[data-ob-hint]");
+        if (!btn)
+            return;
+        const act = btn.getAttribute("data-ob-hint");
+        if (act === "dismiss") {
+            try { service.saveOnboarding({ nameSuggestionDismissed: true }); }
+            catch (_) { }
+            hint.innerHTML = "";
+            return;
+        }
+        if (act === "open") {
+            const value = await modal.showInputModal({
+                title: "Como quer ser chamado?",
+                message: "O nome aparece só na saudação da tela inicial e fica salvo neste aparelho.",
+                inputLabel: "Seu nome",
+                inputType: "text",
+                placeholder: "Ex.: Felipe",
+                confirmText: "Salvar",
+                cancelText: "Agora não"
+            });
+            if (value === null)
+                return;
+            if (options.setProfileName(value)) {
+                hint.innerHTML = "";
+                options.onChange();
+                toast.showToast(String(value).trim() ? "Nome salvo." : "Nome removido.", "success");
+            }
+        }
+    };
+}
+},
+
+"modules/receipt/ui.js":function(exports,require,module){"use strict";
+// FinControl 3.6 — leitura LOCAL de comprovante com Tesseract.js vendorizado.
+// A imagem nunca sai do aparelho. O OCR só é carregado quando a pessoa pede.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initReceipt = initReceipt;
+const sheetUi = require("../ui/sheet.js");
+const format = require("../cards/format.js");
+const money = require("../../core/money.js");
+const dates = require("../../core/dates.js");
+const toast = require("../../utils/toast.js");
+const esc = format.esc;
+let onApply = () => { };
+let wired = false;
+function initReceipt(opts = {}) {
+    onApply = typeof opts.onApply === "function" ? opts.onApply : onApply;
+    if (wired)
+        return;
+    wired = true;
+    document.querySelectorAll('[data-fc-tool="receipt"]').forEach(button => {
+        button.addEventListener("click", () => openReceipt());
+    });
+}
+function ensureTesseract() {
+    if (window.Tesseract)
+        return Promise.resolve(window.Tesseract);
+    if (window.__fcTesseractLoading)
+        return window.__fcTesseractLoading;
+    window.__fcTesseractLoading = new Promise((resolve, reject) => {
+        const script = document.createElement("script");
+        script.src = "./vendor/tesseract/tesseract.min.js";
+        script.async = true;
+        script.onload = () => {
+            if (window.Tesseract)
+                resolve(window.Tesseract);
+            else
+                reject(new Error("O leitor não foi carregado."));
+        };
+        script.onerror = () => reject(new Error("Não foi possível carregar o leitor. Verifique a conexão na primeira leitura."));
+        document.head.appendChild(script);
+    });
+    return window.__fcTesseractLoading;
+}
+function parseDateFromText(line) {
+    const br = String(line).match(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+    if (br) {
+        let year = Number(br[3]);
+        if (year < 100)
+            year += 2000;
+        const iso = `${year}-${String(Number(br[2])).padStart(2, "0")}-${String(Number(br[1])).padStart(2, "0")}`;
+        return dates.isValidISO(iso) ? iso : "";
+    }
+    const isoMatch = String(line).match(/\b(\d{4}-\d{2}-\d{2})\b/);
+    return isoMatch && dates.isValidISO(isoMatch[1]) ? isoMatch[1] : "";
+}
+function moneyValuesIn(text) {
+    const values = [];
+    const re = /(?:R\$\s*)?(\d{1,3}(?:\.\d{3})*,\d{2}|\d+,\d{2}|\d+\.\d{2})/g;
+    let match;
+    while ((match = re.exec(text)) !== null) {
+        const cents = money.toCents(match[1]);
+        if (cents > 0)
+            values.push({ raw: match[0], cents, index: match.index });
+    }
+    return values;
+}
+function parseReceiptText(text) {
+    const lines = String(text || "").split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    let amount = 0;
+    let date = "";
+    let method = "";
+    let description = "";
+    for (const line of lines) {
+        const lower = line.toLowerCase();
+        if (!date) {
+            const found = parseDateFromText(line);
+            if (found)
+                date = found;
+        }
+        if (!method && /d[eé]bito/.test(lower))
+            method = "debito";
+        else if (!method && /cr[eé]dito/.test(lower))
+            method = "credito";
+    }
+    const priority = lines.find(line => /(total|valor\s*(pago|da compra)?|pago|d[eé]bito|cr[eé]dito)/i.test(line) && moneyValuesIn(line).length);
+    const source = priority || lines.find(line => /R\$\s*\d|\d+,\d{2}/.test(line)) || text;
+    const candidates = moneyValuesIn(source);
+    if (candidates.length) {
+        candidates.sort((a, b) => b.cents - a.cents);
+        amount = candidates[0].cents;
+    }
+    description = lines.find(line => {
+        const clean = line.replace(/[^\p{L}\p{N} .,&'-]/gu, "").trim();
+        return clean.length >= 3 && /[A-Za-zÀ-ÿ]/.test(clean) && !/total|valor|data|hora|via|chip|senha|autoriza|cnpj|cpf|rua|av\.|praça|estabelec|comprovante|recibo|pagamento/i.test(clean);
+    }) || "Compra";
+    return { amount, date, method, description: description.slice(0, 80) };
+}
+function openReceipt() {
+    const state = { file: null, url: "", text: "", busy: false, closed: false };
+    const sheet = sheetUi.openSheet({
+        title: "Ler comprovante",
+        subtitle: "A imagem e o texto ficam somente neste aparelho. Nada é enviado para servidores.",
+        onClose: () => {
+            state.closed = true;
+            if (state.url)
+                URL.revokeObjectURL(state.url);
+        },
+        body: `
+            <div class="fc-privacy"><span aria-hidden="true">🔒</span><span>Processamento local. Sem conta, sem chave de API e sem envio de fotos ou dados financeiros.</span></div>
+            <div class="fc-grid-2">
+                <button type="button" class="fc-action-btn" data-ocr="camera">Tirar foto</button>
+                <button type="button" class="fc-action-btn" data-ocr="gallery">Escolher imagem</button>
+            </div>
+            <input type="file" id="fc-ocr-camera" accept="image/*" capture="environment" style="display:none">
+            <input type="file" id="fc-ocr-gallery" accept="image/*" style="display:none">
+            <div id="fc-ocr-preview-wrap"></div>
+            <div class="fc-field"><label for="fc-ocr-amount">Valor encontrado (R$)</label><input id="fc-ocr-amount" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></div>
+            <div class="fc-grid-2">
+                <div class="fc-field"><label for="fc-ocr-date">Data</label><input id="fc-ocr-date" type="date" value="${dates.todayISO()}"></div>
+                <div class="fc-field"><label for="fc-ocr-desc">Descrição</label><input id="fc-ocr-desc" type="text" maxlength="120" placeholder="Ex.: Mercado" autocomplete="off"></div>
+            </div>
+            <button type="button" class="fc-action-btn primary" data-ocr="run">Ler comprovante</button>
+            <div class="fc-ocr-progress" aria-hidden="true"><i id="fc-ocr-progress"></i></div>
+            <p class="fc-ocr-status" id="fc-ocr-status">Escolha uma foto ou imagem. Depois toque em “Ler comprovante”.</p>
+            <details><summary>Texto reconhecido</summary><pre class="fc-ocr-text" id="fc-ocr-text"></pre></details>`,
+        foot: `<button type="button" class="fc-action-btn" data-ocr="cancel">Cancelar</button><button type="button" class="fc-action-btn primary" data-ocr="apply">Usar no formulário</button>`
+    });
+    const status = sheet.body.querySelector("#fc-ocr-status");
+    const progress = sheet.body.querySelector("#fc-ocr-progress");
+    const textBox = sheet.body.querySelector("#fc-ocr-text");
+    function setStatus(html) { status.innerHTML = html; }
+    function setProgress(value) { progress.style.width = Math.max(0, Math.min(100, value)) + "%"; }
+    function acceptFile(file) {
+        if (!file)
+            return;
+        state.file = file;
+        if (state.url)
+            URL.revokeObjectURL(state.url);
+        state.url = URL.createObjectURL(file);
+        sheet.body.querySelector("#fc-ocr-preview-wrap").innerHTML = `<img class="fc-receipt-preview" src="${state.url}" alt="Prévia do comprovante escolhido">`;
+        setProgress(0);
+        setStatus("Imagem pronta. Toque em <strong>Ler comprovante</strong> para reconhecer o texto neste aparelho.");
+    }
+    async function runOcr() {
+        if (state.busy)
+            return;
+        if (!state.file) {
+            toast.showToast("Escolha uma foto ou imagem primeiro.", "info");
+            return;
+        }
+        state.busy = true;
+        setProgress(4);
+        setStatus("Carregando o leitor local...");
+        let worker = null;
+        try {
+            const Tesseract = await ensureTesseract();
+            if (state.closed)
+                return;
+            worker = await Tesseract.createWorker("por", 1, {
+                workerPath: "./vendor/tesseract/worker.min.js",
+                langPath: "./vendor/tesseract",
+                corePath: "./vendor/tesseract/tesseract-core.wasm.js",
+                gzip: true,
+                logger: message => {
+                    if (!message)
+                        return;
+                    const label = message.status === "recognizing text" ? "Reconhecendo o texto..." : message.status === "loading language traineddata" ? "Carregando o português..." : "Preparando o leitor...";
+                    setStatus(label);
+                    if (typeof message.progress === "number")
+                        setProgress(Math.max(4, Math.round(message.progress * (message.status === "recognizing text" ? 70 : 35)) + (message.status === "recognizing text" ? 25 : 0)));
+                }
+            });
+            const result = await worker.recognize(state.file);
+            state.text = String(result && result.data && result.data.text || "");
+            textBox.textContent = state.text;
+            const parsed = parseReceiptText(state.text);
+            if (parsed.amount > 0)
+                sheet.body.querySelector("#fc-ocr-amount").value = money.fromCents(parsed.amount).toFixed(2).replace(".", ",");
+            if (parsed.date)
+                sheet.body.querySelector("#fc-ocr-date").value = parsed.date;
+            if (parsed.description && parsed.description !== "Compra")
+                sheet.body.querySelector("#fc-ocr-desc").value = parsed.description;
+            setProgress(100);
+            setStatus(parsed.amount > 0 ? "Leitura concluída. Confira o valor, a data e a descrição antes de usar." : "Leitura concluída, mas não encontrei um valor. Preencha manualmente e use no formulário.");
+        }
+        catch (error) {
+            console.error("[FinControl] OCR:", error);
+            setStatus("Não foi possível ler automaticamente. Você ainda pode preencher o valor e a data manualmente.");
+            toast.showToast(error && error.message ? error.message : "Não foi possível ler o comprovante.", "error");
+        }
+        finally {
+            try { if (worker) await worker.terminate(); }
+            catch (_) { }
+            state.busy = false;
+        }
+    }
+    sheet.body.addEventListener("click", event => {
+        const btn = event.target.closest && event.target.closest("[data-ocr]");
+        if (!btn)
+            return;
+        const act = btn.getAttribute("data-ocr");
+        if (act === "camera")
+            sheet.body.querySelector("#fc-ocr-camera").click();
+        else if (act === "gallery")
+            sheet.body.querySelector("#fc-ocr-gallery").click();
+        else if (act === "run")
+            runOcr();
+    });
+    sheet.body.addEventListener("change", event => {
+        const id = event.target && event.target.id;
+        if (id === "fc-ocr-camera" || id === "fc-ocr-gallery")
+            acceptFile(event.target.files && event.target.files[0]);
+    });
+    sheet.foot.addEventListener("click", event => {
+        const btn = event.target.closest && event.target.closest("[data-ocr]");
+        if (!btn)
+            return;
+        const act = btn.getAttribute("data-ocr");
+        if (act === "cancel") {
+            sheet.close();
+            return;
+        }
+        if (act === "apply") {
+            const amount = money.toCents(sheet.body.querySelector("#fc-ocr-amount").value);
+            const date = sheet.body.querySelector("#fc-ocr-date").value;
+            const description = sheet.body.querySelector("#fc-ocr-desc").value.trim() || "Compra";
+            if (!(amount > 0)) {
+                toast.showToast("Informe o valor do comprovante.", "error");
+                sheet.body.querySelector("#fc-ocr-amount").focus();
+                return;
+            }
+            if (!dates.isValidISO(date)) {
+                toast.showToast("Informe uma data válida.", "error");
+                return;
+            }
+            const parsed = parseReceiptText(state.text || "");
+            onApply({
+                type: "despesa",
+                description,
+                amount: money.fromCents(amount),
+                date,
+                category: "Outros",
+                paymentMethod: parsed.method || ""
+            });
+            sheet.close();
+            toast.showToast("Dados preenchidos no formulário. Confira antes de salvar.", "success");
+        }
+    });
+}
+},
+
 "modules/planning/engine.js":function(exports,require,module){"use strict";
 // FinControl 3.0.2 — Planejamento mensal · regras financeiras PURAS (sem DOM, sem storage, sem escrita).
 // Tudo em CENTAVOS inteiros. Nenhuma obrigação é contada duas vezes:
@@ -8018,7 +10112,8 @@ function monthStart(key) { return `${key}-01`; }
 function monthEnd(key) { return `${key}-${String((0, dates_js_1.daysInMonth)(key)).padStart(2, "0")}`; }
 /** Receita já recebida: marcada como recebida OU sem data OU data que já chegou (regra original do painel). */
 function isReceived(tx, today) {
-    return tx.type === "receita" && (tx.paid === true || !tx.date || tx.date <= today);
+    // projected=true é receita futura de recorrência: só projeta, nunca entra no saldo real.
+    return tx.type === "receita" && tx.projected !== true && (tx.paid === true || !tx.date || tx.date <= today);
 }
 /** Saldo atual = receitas recebidas − despesas efetivamente pagas − dinheiro reservado em metas.
  *  Compra no crédito só sai do saldo quando a FATURA é paga (paid=true); parcela de histórico nunca sai. */
@@ -8163,6 +10258,7 @@ const money_js_1 = require("../../core/money.js");
 const dates_js_1 = require("../../core/dates.js");
 const modal_js_1 = require("../../utils/modal.js");
 const toast_js_1 = require("../../utils/toast.js");
+const recurringService = require("../recurring/service.js");
 const state = { month: null }; // null = mês atual (acompanha a virada de mês)
 const openAcc = new Set();
 let wired = false;
@@ -8186,7 +10282,9 @@ function readReserved() {
 function compute() {
     const today = (0, dates_js_1.todayISO)();
     const month = state.month || (0, dates_js_1.monthKey)(today);
-    return engine.planningFor({ txs: (0, transactions_js_1.getTransactions)(), cards: (0, cards_js_1.getCards)(), today, month, reservedCents: readReserved() });
+    // Salário de meses futuros entra só na projeção; nunca é gravado nem entra no saldo.
+    const txs = recurringService.withProjectedSalary((0, transactions_js_1.getTransactions)(), month, today);
+    return engine.planningFor({ txs, cards: (0, cards_js_1.getCards)(), today, month, reservedCents: readReserved() });
 }
 function item(top, amount, meta, foot) {
     return `<li class="pl-item"><div class="pl-item-top"><strong class="pl-name">${top}</strong><b class="pl-amt">${amount}</b></div>${meta ? `<p class="pl-meta">${meta}</p>` : ""}${foot ? `<div class="pl-item-foot">${foot}</div>` : ""}</li>`;

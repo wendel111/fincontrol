@@ -87,3 +87,34 @@ index.html (módulos app, backup, cards, goals, storage, transactions, ui, cards
 ## NÃO verificado
 - Aparelho Android/iOS real e ciclo real de atualização do Service Worker.
 - Leitor de tela real; apenas contraste, foco e navegação por teclado foram conferidos.
+
+---
+
+# 3.6.0 — Recorrências, primeiro acesso e comprovantes
+## Alterações (localizadas sobre o 3.5.0)
+- Novos módulos no bundle único `index.html`: `modules/ui/sheet.js`, `modules/recurring/service.js`, `modules/recurring/ui.js`, `modules/onboarding/ui.js` e `modules/receipt/ui.js`.
+- Novas chaves locais em `core/schema.js`: `fincontrol_salary_rules`, `fincontrol_recurring_expenses` e `fincontrol_onboarding`. `fincontrol_salary_plan` continua existindo e intocado.
+- Recorrências não criam um tipo novo de transação: geram transações normais com `recurrenceId`, `recurrenceKind` e `recurrenceMonth`, preservando cálculos, faturas, extrato e backup.
+- Geração idempotente apenas do mês corrente; meses anteriores exigem confirmação com a lista exata de meses/datas; exclusão de uma ocorrência grava o mês em `skippedMonths` para não recriá-la.
+- Salário futuro é projetado virtualmente (`projected: true`) em `modules/planning/ui.js`; `modules/planning/engine.js` passou a tratá-lo como pendente, então nunca entra no saldo real.
+- `backup.js`: novos campos opcionais `salaryRules` e `recurringExpenses` com validação leve. O nome de exibição e o estado de onboarding não entram no backup; fotos não são armazenadas.
+- `app.js`: salvamento do nome refatorado em `applyProfileName`, usado pelo painel, pela sugestão e por Ajustes; `applyTransactionDraft` preenche o formulário a partir do comprovante.
+- Tesseract.js 5.1.1 vendorizado em `vendor/tesseract/` (JS, worker, core WASM e português). O script só é carregado ao tocar em "Ler comprovante"; a imagem é processada no navegador e descartada ao fechar.
+- CSS 3.6 para atalhos, painéis deslizantes, cartões de recorrência, lote, CSV, boas-vindas e OCR. Modais acima dos painéis e toasts acima de ambos.
+- Versão 3.6.0 em `sw.js`, `meta fincontrol-build`, `APP_VERSION`, Ajustes, LEIA-ME e `_headers` para cache imutável de `vendor/`.
+
+## Verificado (Chromium, servidor HTTP local)
+- Sem erros de console no carregamento nem após reload.
+- Primeiro acesso: painel dispensável, nome salvo e saudação atualizada; após reload o painel não volta. Com dados existentes e sem nome, aparece apenas a sugestão discreta, que abre o modal e salva.
+- Salário recorrente: criação gera uma única transação no mês, marcada "A receber"; reload não duplica; pausa/retomada mantém o histórico; edição do valor altera só a regra (3.200) e preserva a ocorrência já criada (3.000).
+- Projeção: meses futuros mostram o salário virtual uma vez por mês, sem gravar transações futuras. Mês atual mostra o valor pendente.
+- Despesa fixa: geração pendente, cartão opcional e tombstone na exclusão (o mês excluído não volta após reload). Início no passado mostra confirmação com out/2026 e nov/2026 antes de criar out, nov e dez.
+- Lote: linhas, revisão e salvamento; CSV com cabeçalho, mapeamento automático, uma linha válida importada, uma inválida e uma duplicada ignoradas, com aviso na revisão.
+- OCR local: nenhum arquivo do Tesseract é baixado ao abrir o painel; só após "Ler comprovante". A imagem de teste foi reconhecida ("VALOR R$ 27,90", "DATA 09/12/2026") e o valor/data/descrição preencheram o formulário. Nenhuma requisição para domínio externo.
+- Backup: exportação contém `salaryRules` e `recurringExpenses`, não contém onboarding nem nome; importação mostra contagens, restaura e marca o onboarding como visto, sem reabrir o painel de boas-vindas.
+- "Apagar todos os dados" remove as chaves novas e o nome, conforme o texto da interface.
+
+## NÃO verificado
+- Câmera real de celular (o teste usou imagem escolhida) e precisão do OCR em fotos reais de cupons amassados/escuros.
+- iOS/Safari e Android reais; ciclo de atualização do Service Worker e uso offline do OCR após o primeiro download.
+- Sem Node.js/Python disponível no ambiente: a validação foi feita no navegador, não por suíte automatizada.

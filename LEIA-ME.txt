@@ -89,3 +89,15 @@ ATUALIZAÇÃO 3.5.0 — TEMA CLARO, SAUDAÇÃO E NAVEGAÇÃO
 - O aviso de nova versão passou a usar as cores do tema atual e a respeitar a barra inferior/área segura.
 - Nenhuma regra financeira, chave de dados ou formato de backup foi alterado.
 - VERSION do sw.js, fincontrol-build e APP_VERSION em 3.5.0.
+
+
+ATUALIZAÇÃO 3.6.0 — RECORRÊNCIAS, PRIMEIRO ACESSO E COMPROVANTES
+- Salário recorrente: descrição, valor previsto, início, dia previsto de recebimento, fim opcional e pausa. É criado no máximo um lançamento por mês, sem duplicar ao recarregar. Salários futuros aparecem como "A receber" e entram apenas na projeção; continuam fora do saldo real até serem recebidos.
+- Despesas fixas: aluguel, internet e assinaturas viram lançamentos pendentes uma vez por mês, com categoria, forma de pagamento e cartão opcional. Cada mês pode ser editado ou excluído sem alterar os anteriores.
+- Meses anteriores só são criados depois de uma confirmação que mostra exatamente quais meses e datas serão lançados. Nada é criado retroativamente sem a sua escolha.
+- "Adicionar várias despesas": várias linhas com descrição, valor, categoria e data, revisão antes de salvar, sugestões do mês anterior e de despesas frequentes (nunca marcadas sozinhas).
+- Importar CSV opcional: prévia, escolha das colunas, validação de valor/data, detecção de duplicadas e confirmação. Uma despesa só entra como paga se o arquivo indicar isso ou se você marcar.
+- Primeiro acesso: painel simples com nome opcional, atalhos para salário e despesa fixa, todas as etapas dispensáveis. Quem já tem dados não vê o painel; sem nome, aparece apenas uma sugestão discreta.
+- "Ler comprovante": tira foto ou escolhe uma imagem e reconhece o texto neste aparelho com Tesseract.js vendorizado (português). A imagem e o texto não são enviados a servidores, não exigem conta nem chave de API. O leitor só é baixado quando você toca em ler; depois fica no cache para uso offline. A câmera traseira é sugerida no celular, mas a escolha de imagem continua disponível.
+- Novas chaves locais: fincontrol_salary_rules, fincontrol_recurring_expenses e fincontrol_onboarding. Transações, cálculos, faturas e backups antigos continuam compatíveis; backups novos incluem as recorrências.
+- VERSION do sw.js, fincontrol-build e APP_VERSION em 3.6.0.
