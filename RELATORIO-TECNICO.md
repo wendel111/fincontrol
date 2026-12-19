@@ -130,3 +130,12 @@ index.html (módulos app, backup, cards, goals, storage, transactions, ui, cards
 - Início, Transações, Cartões, Análises, Metas e Mais nos temas escuro e claro: sem erros de JS, sem rolagem horizontal visível.
 ## NÃO verificado
 - Gráficos (Chart.js não carregou no ambiente de teste), Android real, desktop, ciclo de atualização do Service Worker.
+
+---
+# 3.7.1 — Estrutura no estilo de banco digital
+## Alterações (apresentação; regras financeiras e dados intactos)
+- Início: botão grande "Nova transação" virou linha de atalhos (Nova, Cartões, Planejar, Metas); vencimentos com o dia em destaque e transações recentes com ícone de categoria.
+- Transações: formulário "Nova transação" recolhido (abre pelo botão +, pelo atalho do Início e ao editar); lista estilo extrato, agrupada por dia com o total do dia (quando ordenada por data); linha compacta com ícone, categoria · meio de pagamento, valor e etiqueta (Paga, Pendente, Vencida, Na fatura, Recebida, A receber); ações aparecem ao tocar na linha; filtros em uma linha de chips; aviso longo do filtro escondido; recorrentes abaixo da lista.
+- "Vencida" e "Na fatura" são só rótulos calculados na tela (despesa não paga com data passada; compra no crédito não paga). Nada é gravado.
+## Verificado (Playwright/Chromium, 390 px, temas escuro e claro)
+- Abrir formulário pelo Início, adicionar despesa, marcar como paga pela linha, editar (preenche e abre o formulário), excluir com confirmação; cabeçalhos de dia somem ao ordenar por valor; sem erros de JS.

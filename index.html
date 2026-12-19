@@ -1312,7 +1312,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="fincontrol-build" content="3.7.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
+    <meta name="fincontrol-build" content="3.7.1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -2543,6 +2543,127 @@ input,select,textarea{border-radius:14px}
 
 /* ---------- barras de progresso ---------- */
 .progress-fill,.cm-bar-flat>div,.pl-limit i{border-radius:999px}
+/* ---------- 3.7: escala mais compacta no celular ---------- */
+.balance-value{font-size:clamp(34px,9vw,42px)!important}
+.balance-label{text-transform:none!important;letter-spacing:0!important;font-weight:500!important;font-size:13px!important}
+.app-header h1{font-size:24px}
+
+/* ---------- 3.7: atalhos do Início ---------- */
+.fc-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;grid-column:1/-1}
+.fc-quick-btn{
+  display:flex;flex-direction:column;align-items:center;gap:8px;min-height:84px;padding:12px 4px;
+  border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--text-primary);
+  font:500 12px Inter,system-ui,sans-serif;cursor:pointer;
+}
+.fc-quick-btn:hover{border-color:var(--border-strong)}
+.fc-quick-ico{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;background:var(--surface-raised);color:var(--primary-2)}
+.fc-quick-btn.is-main .fc-quick-ico{background:var(--primary);color:var(--on-primary)}
+.fc-quick-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 3.7: linhas do Início com ícone ---------- */
+.home-row{justify-content:flex-start}
+.home-ico{
+  flex:none;width:40px;height:40px;border-radius:13px;display:grid;place-items:center;
+  background:var(--surface-raised);color:var(--text-secondary);
+  font:600 13px var(--font-num);
+}
+.home-ico svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.home-ico.is-in{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+.home-ico-day{color:var(--text-primary)}
+.home-ico-day.is-late{color:var(--danger);background:color-mix(in srgb,var(--danger) 12%,transparent)}
+.home-row-side b.neg{color:var(--text-primary)}
+
+/* ---------- 3.7: aba Transações — formulário recolhido ---------- */
+.fc-tools-note{display:none}
+.fc-tx-form{padding:0!important;overflow:hidden}
+.fc-tx-form h2{margin:0!important;font-size:inherit}
+.fc-form-toggle{
+  width:100%;min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 18px;border:0;background:none;color:var(--text-primary);
+  font:600 16px Inter,system-ui,sans-serif;cursor:pointer;text-align:left;
+}
+.fc-form-toggle svg{
+  width:36px;height:36px;padding:8px;border-radius:12px;background:var(--primary);color:var(--on-primary);
+  fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;
+}
+.fc-form-toggle svg path{transform-box:fill-box;transform-origin:center;transition:transform .2s ease}
+.fc-tx-form.is-open .fc-form-toggle svg path{transform:rotate(45deg) scale(1.15)}
+.fc-tx-form #transaction-form{display:none;padding:0 18px 18px}
+.fc-tx-form.is-open #transaction-form{display:grid}
+
+/* ---------- 3.7: filtros compactos ---------- */
+.transactions .month-filter label,.transactions .sort-box label{font-size:11.5px;color:var(--text-secondary)}
+.transaction-method-tabs,.transactions .filters{
+  display:flex!important;flex-wrap:nowrap!important;gap:6px;overflow-x:auto;scrollbar-width:none;margin:8px 0!important;
+}
+.transaction-method-tabs::-webkit-scrollbar,.transactions .filters::-webkit-scrollbar{display:none}
+.transaction-method-tab,.transactions .filter-btn{
+  flex:0 0 auto!important;width:auto!important;min-height:38px!important;padding:0 14px!important;
+  border-radius:999px!important;font:500 13px Inter,system-ui,sans-serif!important;white-space:nowrap;box-shadow:none!important;
+}
+.transaction-method-hint{display:none}
+.transactions .filters{padding-top:2px}
+#sort-select{min-height:42px}
+
+/* ---------- 3.7: lista estilo extrato bancário ---------- */
+#transaction-list{gap:0!important}
+#transaction-list li.tx-day{
+  display:flex!important;flex-direction:row!important;justify-content:space-between!important;align-items:baseline!important;gap:10px!important;min-height:0!important;transform:none!important;
+  padding:16px 2px 2px!important;border:0!important;background:none!important;box-shadow:none!important;
+  font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-secondary);
+}
+#transaction-list li.tx-day span:last-child{font-family:var(--font-num);text-transform:none;letter-spacing:0}
+#transaction-list li.tx-day:first-child{padding-top:6px!important}
+#transaction-list li.tx-row{
+  display:block!important;padding:0!important;border:0!important;border-radius:0!important;
+  border-bottom:1px solid var(--border)!important;background:none!important;opacity:1!important;
+}
+#transaction-list li.tx-row:hover{background:none!important;transform:none!important}
+@media (max-width:400px){#transaction-list li.tx-row>.tx-actions{padding-left:0!important}}
+.tx-main{
+  width:100%;display:flex;align-items:center;gap:12px;padding:10px 2px;
+  border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;border-radius:14px;
+}
+.tx-ico{
+  flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;
+  background:var(--surface-raised);color:var(--text-secondary);
+}
+.tx-ico svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.income-item .tx-ico{color:var(--green);background:color-mix(in srgb,var(--green) 12%,transparent)}
+.tx-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.tx-info strong{font-size:14.5px;font-weight:500;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-info small{font-size:12px;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.tx-tags br{display:none}
+.tx-tags .invoice-tag,.tx-tags .installment-tag{font-size:10.5px;padding:1px 8px}
+.tx-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:5px;max-width:45%}
+.tx-amount{font:600 15px var(--font-num);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--text-primary)}
+.income-item .tx-amount{color:var(--green)}
+.paid-item .tx-info strong{text-decoration:none!important}
+.tx-badge{margin:0!important;font-size:10.5px!important;padding:2px 8px!important}
+.tx-st-ok .tx-badge{color:var(--green)!important;background:color-mix(in srgb,var(--green) 12%,transparent)!important;border-color:color-mix(in srgb,var(--green) 26%,transparent)!important}
+.tx-st-wait .tx-badge{color:var(--warning)!important;background:color-mix(in srgb,var(--warning) 12%,transparent)!important;border-color:color-mix(in srgb,var(--warning) 26%,transparent)!important}
+.tx-st-late .tx-badge{color:var(--danger)!important;background:color-mix(in srgb,var(--danger) 14%,transparent)!important;border-color:color-mix(in srgb,var(--danger) 30%,transparent)!important}
+.tx-st-card .tx-badge{color:#B3A9FF!important;background:rgba(139,124,255,.14)!important;border-color:rgba(139,124,255,.3)!important}
+[data-theme="light"] .tx-st-card .tx-badge{color:#5b3fd6!important}
+#transaction-list{grid-template-columns:minmax(0,1fr)!important}
+#transaction-list li.tx-row,#transaction-list li.tx-day{min-width:0}
+#transaction-list li.tx-row::before,#transaction-list li.tx-row::after,#transaction-list li.tx-day::before,#transaction-list li.tx-day::after{content:none!important;display:none!important}
+.tx-main{min-width:0}
+#transaction-list li.tx-row>.tx-actions{display:none!important;gap:8px;padding:0 2px 14px 54px;flex-direction:row!important;flex-wrap:nowrap!important}
+#transaction-list li.tx-row.is-open>.tx-actions{display:flex!important}
+#transaction-list li.is-open .tx-main{padding-bottom:10px}
+.tx-actions button{
+  flex:1 1 0;width:auto!important;height:40px!important;min-height:40px!important;padding:0 10px!important;
+  display:inline-flex!important;align-items:center;justify-content:center;gap:6px;
+  border:1px solid var(--border)!important;border-radius:12px!important;background:var(--surface-raised)!important;
+  color:var(--text-primary)!important;font:500 12.5px Inter,system-ui,sans-serif!important;white-space:nowrap;
+}
+.tx-actions button{min-width:0!important;overflow:hidden}
+.tx-actions button svg{display:block!important;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tx-actions .paid-btn{flex:1.5 1 0!important;background:var(--primary)!important;border-color:var(--primary)!important;color:var(--on-primary)!important}
+.tx-actions .delete-btn{color:var(--danger)!important}
+.transactions{padding-bottom:6px}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2618,8 +2739,13 @@ input,select,textarea{border-radius:14px}
       <span class="balance-label">Saldo disponível</span>
       <p id="balance" class="balance-value">R$ 0,00</p>
       <p class="balance-note">Receitas recebidas − despesas pagas − reservas em metas.</p>
-      <button type="button" class="primary-cta" data-quick="transaction"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>Nova transação</button>
     </article>
+    <nav class="fc-quick" aria-label="Atalhos">
+      <button type="button" class="fc-quick-btn is-main" data-quick="transaction"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Nova</button>
+      <button type="button" class="fc-quick-btn" data-go="cards-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 10h18"/></svg></span>Cartões</button>
+      <button type="button" class="fc-quick-btn" data-go="planning-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3z"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Planejar</button>
+      <button type="button" class="fc-quick-btn" data-go="goals-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>Metas</button>
+    </nav>
     <section class="home-card" aria-labelledby="home-month-title">
       <div class="home-head"><h2 id="home-month-title">Resumo do mês</h2></div>
       <div class="home-trio">
@@ -2838,8 +2964,8 @@ input,select,textarea{border-radius:14px}
             </div>
             <p class="fc-tools-note">O comprovante é lido neste aparelho. Nada é enviado para servidores.</p>
 
-            <section class="form-section" aria-labelledby="new-transaction-title">
-                <h2 id="new-transaction-title">Nova transação</h2>
+            <section class="form-section fc-tx-form" aria-labelledby="new-transaction-title">
+                <h2 id="new-transaction-title"><button type="button" class="fc-form-toggle" aria-expanded="false" aria-controls="transaction-form"><span>Nova transação</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h2>
 
                 <form id="transaction-form" novalidate>
                     <div class="form-grid">
@@ -2933,7 +3059,6 @@ input,select,textarea{border-radius:14px}
                 </form>
             </section>
 
-            <section id="fc-recurring-root" class="fc-rec-acc" aria-label="Salário e despesas recorrentes"></section>
 
             <section class="transactions" aria-labelledby="transactions-title">
                 <div class="list-meta">
@@ -2983,6 +3108,8 @@ input,select,textarea{border-radius:14px}
 
                 <ul id="transaction-list"></ul>
             </section>
+
+            <section id="fc-recurring-root" class="fc-rec-acc" aria-label="Salário e despesas recorrentes"></section>
 
         </section>
 
@@ -3101,7 +3228,7 @@ input,select,textarea{border-radius:14px}
 
                 <div class="settings-group">
                     <h3>Sobre</h3>
-                    <p>Versão do aplicativo <strong>3.7.0</strong>. Feito para funcionar offline e instalado como PWA.</p>
+                    <p>Versão do aplicativo <strong>3.7.1</strong>. Feito para funcionar offline e instalado como PWA.</p>
                     <p class="settings-version"><span>Dados salvos localmente</span><span>Sem sincronização</span></p>
                 </div>
             </section>
@@ -3575,6 +3702,20 @@ function finishEditing() {
     submitButton.textContent = "Adicionar";
     cancelButton.style.display = "none";
 }
+/* 3.7: o formulário de nova transação fica recolhido até ser pedido. */
+function fcOpenTxForm(open = true) {
+    const box = document.querySelector(".fc-tx-form");
+    if (!box) return;
+    box.classList.toggle("is-open", open);
+    const t = box.querySelector(".fc-form-toggle");
+    if (t) t.setAttribute("aria-expanded", String(open));
+}
+document.addEventListener("click", event => {
+    const t = event.target.closest && event.target.closest(".fc-form-toggle");
+    if (!t) return;
+    const box = t.closest(".fc-tx-form");
+    fcOpenTxForm(!(box && box.classList.contains("is-open")));
+});
 function startEditing(transaction) {
     editingId = transaction.id;
     typeSelect.value = transaction.type;
@@ -3596,6 +3737,7 @@ function startEditing(transaction) {
         creditCardSelect.value = String(transaction.creditCardId ?? "");
     }
     setEditLock(Boolean(transaction.installment));
+    fcOpenTxForm();
     submitButton.textContent = "Salvar";
     cancelButton.style.display = "inline-block";
     if (transaction.installment) {
@@ -3762,6 +3904,7 @@ function focusQuick(action) {
     };
     if (action === "transaction") {
         activateSection("transactions-section", { keepScroll: true });
+        fcOpenTxForm();
         setTimeout(() => {
             const field = document.getElementById("type");
             if (field) {
@@ -4940,7 +5083,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.7.0";
+exports.APP_VERSION = "3.7.1";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -7686,11 +7829,74 @@ function renderTransactions() {
         `;
         return;
     }
+    const sortSel = document.getElementById("sort-select");
+    const byDate = !sortSel || sortSel.value === "newest" || sortSel.value === "oldest";
+    let lastDate = null;
     transactions.forEach(transaction => {
+        if (byDate && transaction.date !== lastDate) {
+            lastDate = transaction.date;
+            const dayTotal = transactions
+                .filter(t => t.date === transaction.date)
+                .reduce((sum, t) => sum + (t.type === "receita" ? 1 : -1) * Number(t.amount || 0), 0);
+            const head = document.createElement("li");
+            head.className = "tx-day";
+            head.setAttribute("role", "presentation");
+            head.innerHTML = `<span>${txDayLabel(transaction.date)}</span><span>${dayTotal >= 0 ? "+" : "−"} ${formatCurrency(Math.abs(dayTotal))}</span>`;
+            list.appendChild(head);
+        }
         const li = createTransactionElement(transaction);
         list.appendChild(li);
     });
 }
+/* ---- 3.7: apresentação da lista (status, ícone, cabeçalho do dia). Não altera dados. ---- */
+function txLocalToday() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function txDayLabel(iso) {
+    if (!iso) return "Sem data";
+    const today = txLocalToday();
+    const [y, m, d] = iso.split("-").map(Number);
+    const dt = new Date(y, m - 1, d);
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    const diff = Math.round((dt - t) / 86400000);
+    const base = dt.toLocaleDateString("pt-BR", { day: "2-digit", month: "short" }).replace(".", "");
+    const withYear = y !== t.getFullYear() ? `${base} ${y}` : base;
+    if (iso === today) return `Hoje · ${withYear}`;
+    if (diff === -1) return `Ontem · ${withYear}`;
+    if (diff === 1) return `Amanhã · ${withYear}`;
+    const wd = dt.toLocaleDateString("pt-BR", { weekday: "short" }).replace(".", "");
+    return `${wd} · ${withYear}`;
+}
+function txStatus(t) {
+    if (t.type === "receita") {
+        return t.paid ? { key: "ok", label: "Recebida" } : { key: "wait", label: "A receber" };
+    }
+    if (t.paid) return { key: "ok", label: "Paga" };
+    if (t.paymentMethod === "credito") return { key: "card", label: "Na fatura" };
+    if (t.date && t.date < txLocalToday()) return { key: "late", label: "Vencida" };
+    return { key: "wait", label: "Pendente" };
+}
+const TX_ICONS = {
+    "Alimentação": '<path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10"/><path d="M17 3c-2 0-3 3-3 6h3v12"/>',
+    "Transporte": '<path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/>',
+    "Saúde": '<path d="M19.5 12.6 12 20l-7.5-7.4A5 5 0 0 1 12 6a5 5 0 0 1 7.5 6.6z"/>',
+    "Lazer": '<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M8.5 14.5a5 5 0 0 0 7 0"/>',
+    "Compras": '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+    "Educação": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',
+    "Contas": '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+    "Moradia": '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',
+    "Salário": '<path d="M3 7h18v10H3z"/><circle cx="12" cy="12" r="2.5"/>',
+    "Freelance": '<path d="M4 7h16v12H4z"/><path d="M9 7V5h6v2"/>',
+    "Investimentos": '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'
+};
+function txIcon(t) {
+    const body = TX_ICONS[t.category] || (t.paymentMethod === "credito"
+        ? '<path d="M3 6h18v12H3z"/><path d="M3 10h18"/>'
+        : (t.type === "receita" ? '<path d="M12 19V5M5 12l7-7 7 7"/>' : '<path d="M12 5v14M5 12l7 7 7-7"/>'));
+    return `<svg viewBox="0 0 24 24">${body}</svg>`;
+}
+window.__fcTxIcon = txIcon;
 function createTransactionElement(transaction) {
     const li = document.createElement("li");
     const signal = transaction.type === "receita" ? "+" : "-";
@@ -7711,39 +7917,50 @@ function createTransactionElement(transaction) {
             return `<span class="invoice-tag">${(0, format_js_1.esc)(tag.cardName)} · fatura ${(0, format_js_1.monthLabel)(tag.key)}${transaction.paid ? " · paga" : ""}</span><br>`;
         })()
         : "";
-    li.classList.add(transactionClass);
+    li.classList.add(transactionClass, "tx-row");
     if (transaction.paid) {
         li.classList.add("paid-item");
     }
     const safeDescription = (0, format_js_1.esc)(transaction.description);
     const safeCategory = (0, format_js_1.esc)(transaction.category);
+    const status = txStatus(transaction);
+    li.classList.add("tx-st-" + status.key);
+    const sortSelect = document.getElementById("sort-select");
+    const groupedByDay = !sortSelect || sortSelect.value === "newest" || sortSelect.value === "oldest";
+    const meta = [safeCategory, (0, format_js_1.esc)(formatPaymentMethod(transaction.paymentMethod)), groupedByDay ? "" : formatDate(transaction.date)]
+        .filter(Boolean).join(" · ");
+    const extraTags = invoiceTag + installmentTag;
     li.innerHTML = `
-        <div>
-            <strong>${safeDescription}</strong>
-            <small>${safeCategory}</small>
-
-            <span class="payment-tag payment-${transaction.paymentMethod || "none"}">
-            ${(0, format_js_1.esc)(formatPaymentMethod(transaction.paymentMethod))}
+        <button type="button" class="tx-main" aria-expanded="false">
+            <span class="tx-ico" aria-hidden="true">${txIcon(transaction)}</span>
+            <span class="tx-info">
+                <strong>${safeDescription}</strong>
+                <small>${meta}</small>
+                ${extraTags ? `<span class="tx-tags">${extraTags}</span>` : ""}
             </span>
-
-            ${invoiceTag}
-
-            ${installmentTag}
-
-            <small>${formatDate(transaction.date)}</small>
-            <span class="pending-tag">${transaction.type === "despesa" ? (transaction.paid ? "Paga" : "Pendente") : (transaction.paid ? "Recebida" : "A receber")}</span>
-        </div>
-
-        <div>
-            <span>
-                ${signal} ${formatCurrency(transaction.amount)}
+            <span class="tx-side">
+                <b class="tx-amount">${signal} ${formatCurrency(transaction.amount)}</b>
+                <span class="pending-tag tx-badge">${status.label}</span>
             </span>
-            <button class="paid-btn" type="button" aria-label="${transaction.paid ? "Desfazer status de" : "Marcar como"} ${transaction.type === "despesa" ? "paga" : "recebida"}: ${safeDescription}">${transaction.paid ? "Desfazer status" : (transaction.type === "despesa" ? "Marcar paga" : "Marcar recebida")}</button>
-            <button class="edit-btn" type="button" aria-label="Editar transação: ${safeDescription}"><span aria-hidden="true">✏️</span></button>
-
-            <button class="delete-btn" type="button" aria-label="Excluir transação: ${safeDescription}"><span aria-hidden="true">🗑️</span></button>
+        </button>
+        <div class="tx-actions">
+            <button class="paid-btn" type="button" aria-label="${transaction.paid ? "Desfazer status de" : "Marcar como"} ${transaction.type === "despesa" ? "paga" : "recebida"}: ${safeDescription}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${transaction.paid ? "M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" : "M20 6 9 17l-5-5"}"/></svg>${transaction.paid ? "Desfazer" : (transaction.type === "despesa" ? "Marcar paga" : "Marcar recebida")}</button>
+            <button class="edit-btn" type="button" aria-label="Editar transação: ${safeDescription}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Editar</button>
+            <button class="delete-btn" type="button" aria-label="Excluir transação: ${safeDescription}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>Excluir</button>
         </div>
     `;
+    li.querySelector(".tx-main").addEventListener("click", () => {
+        const open = !li.classList.contains("is-open");
+        li.parentElement && li.parentElement.querySelectorAll("li.is-open").forEach(other => {
+            if (other !== li) {
+                other.classList.remove("is-open");
+                const b = other.querySelector(".tx-main");
+                if (b) b.setAttribute("aria-expanded", "false");
+            }
+        });
+        li.classList.toggle("is-open", open);
+        li.querySelector(".tx-main").setAttribute("aria-expanded", String(open));
+    });
     li.querySelector(".paid-btn")
         .addEventListener("click", () => {
         (0, transactions_js_1.togglePaid)(transaction.id);
@@ -10617,7 +10834,9 @@ function go(section) {
 function dueRow(x, today) {
     const status = x.dueDate < today ? "vencida" : "pendente";
     const name = x.kind === "invoice" ? `Fatura ${esc(x.cardName)}` : esc(x.description);
+    const day = String(x.dueDate || "").slice(8, 10);
     return `<li><button type="button" class="home-row" data-go="planning-section">
+      <span class="home-ico home-ico-day${status === "vencida" ? " is-late" : ""}" aria-hidden="true">${day}</span>
       <span class="home-row-main"><strong>${name}</strong><small>${engine.dueText(x.dueDate, today)} · ${(0, format_js_1.shortDate)(x.dueDate, true)}</small></span>
       <span class="home-row-side"><b>${brl(x.cents)}</b><span class="pl-chip pl-${status}">${status === "vencida" ? "Vencida" : "A vencer"}</span></span></button></li>`;
 }
@@ -10625,6 +10844,7 @@ function recentRow(t) {
     const income = t.type === "receita";
     const meta = [(0, format_js_1.shortDate)(t.date, true), t.category ? esc(t.category) : "", income ? "" : (METHOD[t.paymentMethod] || "")].filter(Boolean).join(" · ");
     return `<li><button type="button" class="home-row" data-go="transactions-section">
+      <span class="home-ico${income ? " is-in" : ""}" aria-hidden="true">${typeof window.__fcTxIcon === "function" ? window.__fcTxIcon(t) : ""}</span>
       <span class="home-row-main"><strong>${esc(t.description || "Sem descrição")}</strong><small>${meta}</small></span>
       <span class="home-row-side"><b class="${income ? "pos" : "neg"}">${income ? "+" : "−"} ${brl((0, money_js_1.toCents)(t.amount))}</b></span></button></li>`;
 }
