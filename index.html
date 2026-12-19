@@ -2682,6 +2682,26 @@ input,select,textarea{border-radius:14px}
 .fc-backup-banner button{flex:0 0 auto;width:auto;min-height:36px;padding:6px 14px;font-size:13px}
 .fc-backup-banner button.ghost{background:transparent;border:1px solid var(--border);color:var(--text-primary)}
 .fc-backup-status{margin:6px 0 0;font-size:13px;color:var(--text-secondary)}
+
+.fc-ob-step{margin:12px 0 6px;font-size:14px;font-weight:600}
+.fc-welcome .name-row{display:flex;gap:8px;align-items:stretch}
+.fc-welcome .name-row input{flex:1 1 auto;min-width:0;width:auto}
+.fc-welcome .name-row button{flex:0 0 auto;width:auto;padding-inline:16px}
+.fc-qa{display:grid;gap:14px}
+.fc-qa-amount,.fc-qa-desc{display:grid;gap:6px;font-size:13px;color:var(--text-secondary)}
+.fc-qa-amount input{font-size:28px;font-weight:700;padding:10px 12px}
+.fc-qa-group{display:grid;gap:6px}
+.fc-qa-label{font-size:13px;color:var(--text-secondary)}
+.fc-qa-chips,.fc-qa-type{display:flex;flex-wrap:wrap;gap:8px}
+.fc-chip{position:relative;cursor:pointer}
+.fc-chip input{position:absolute;opacity:0;pointer-events:none}
+.fc-chip span{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-muted);color:var(--text-primary);font-size:14px}
+.fc-chip input:checked+span{background:var(--primary);border-color:var(--primary);color:var(--on-primary,#06110a);font-weight:600}
+.fc-chip input:focus-visible+span{outline:2px solid var(--primary);outline-offset:2px}
+.fc-qa-type .fc-chip{flex:1}.fc-qa-type .fc-chip span{width:100%;justify-content:center}
+.fc-qa-error{margin:0;color:var(--danger);font-size:13px}
+.fc-qa-save{width:100%;min-height:48px;font-size:16px;background:var(--primary);color:var(--on-primary,#06110a);border:0;font-weight:700;border-radius:14px}
+.fc-qa-more{width:100%;margin-top:8px;background:transparent;border:1px solid var(--border);color:var(--text-primary)}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2765,7 +2785,7 @@ input,select,textarea{border-radius:14px}
       <p class="balance-note">Receitas recebidas − despesas pagas − reservas em metas.</p>
     </article>
     <nav class="fc-quick" aria-label="Atalhos">
-      <button type="button" class="fc-quick-btn is-main" data-quick="transaction"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Nova</button>
+      <button type="button" class="fc-quick-btn is-main" data-quickadd="1"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Nova</button>
       <button type="button" class="fc-quick-btn" data-go="cards-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 10h18"/></svg></span>Cartões</button>
       <button type="button" class="fc-quick-btn" data-go="planning-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3z"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Planejar</button>
       <button type="button" class="fc-quick-btn" data-go="goals-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>Metas</button>
@@ -3352,6 +3372,7 @@ const recurringUi = require("./modules/recurring/ui.js");
 const onboardingUi = require("./modules/onboarding/ui.js");
 const receiptUi = require("./modules/receipt/ui.js");
 const safetyUi = require("./modules/safety/ui.js");
+const quickAdd = require("./modules/quickadd/ui.js");
 let editingId = null;
 const categories = {
     receita: [
@@ -3976,6 +3997,9 @@ function setupNavigation() {
     }
     document.querySelectorAll("[data-quick]").forEach(button => {
         button.addEventListener("click", () => focusQuick(button.dataset.quick));
+    });
+    document.querySelectorAll("[data-quickadd]").forEach(button => {
+        button.addEventListener("click", () => quickAdd.openQuickAdd({ categories, onSaved: renderApp, openFull: () => focusQuick("transaction") }));
     });
     const todayLabel = document.getElementById("today-label");
     if (todayLabel) {
@@ -10105,6 +10129,88 @@ function openBatch() {
 }
 },
 
+"modules/quickadd/ui.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — lançamento rápido: valor, categoria e pronto (2 toques). Crédito/parcelas usam o formulário completo.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.openQuickAdd = openQuickAdd;
+exports.parseAmountCents = parseAmountCents;
+const sheet = require("../ui/sheet.js");
+const format = require("../cards/format.js");
+const money = require("../../core/money.js");
+const dates = require("../../core/dates.js");
+const tx = require("../../transactions.js");
+const toast = require("../../utils/toast.js");
+const esc = format.esc;
+const METHODS = [["pix", "Pix"], ["debito", "Débito"], ["dinheiro", "Dinheiro"]];
+function parseAmountCents(v) {
+    const c = money.toCents(String(v || "").replace(/[^\d.,-]/g, ""));
+    return Number.isFinite(c) ? c : 0;
+}
+function yesterdayISO() {
+    const d = new Date(); d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function chips(name, list, checked) {
+    return list.map(([v, l]) => `<label class="fc-chip"><input type="radio" name="${name}" value="${esc(v)}"${v === checked ? " checked" : ""}><span>${esc(l)}</span></label>`).join("");
+}
+function openQuickAdd({ categories, onSaved = () => { }, openFull = null } = {}) {
+    let type = "despesa";
+    const body = `
+      <form class="fc-qa" novalidate>
+        <div class="fc-qa-type" role="radiogroup" aria-label="Tipo">${chips("qa-type", [["despesa", "Gastei"], ["receita", "Recebi"]], "despesa")}</div>
+        <label class="fc-qa-amount"><span>Valor</span><input name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" required></label>
+        <div class="fc-qa-group"><span class="fc-qa-label">Categoria</span><div class="fc-qa-chips" data-qa="cats"></div></div>
+        <div class="fc-qa-group" data-qa="methods-wrap"><span class="fc-qa-label">Como pagou</span><div class="fc-qa-chips">${chips("qa-method", METHODS, "pix")}</div></div>
+        <div class="fc-qa-group"><span class="fc-qa-label">Quando</span><div class="fc-qa-chips">${chips("qa-when", [["hoje", "Hoje"], ["ontem", "Ontem"]], "hoje")}</div></div>
+        <label class="fc-qa-desc"><span>Descrição (opcional)</span><input name="description" type="text" maxlength="80" autocomplete="off"></label>
+        <p class="fc-qa-error" role="alert" hidden></p>
+      </form>`;
+    const foot = `<button type="button" class="fc-qa-save" data-qa="save">Salvar</button>${openFull ? `<button type="button" class="fc-qa-more" data-qa="full">Cartão de crédito, parcelas ou outra data</button>` : ""}`;
+    const sh = sheet.openSheet({ title: "Lançamento rápido", body, foot });
+    const form = sh.body.querySelector("form");
+    const catsEl = sh.body.querySelector('[data-qa="cats"]');
+    const methodsWrap = sh.body.querySelector('[data-qa="methods-wrap"]');
+    const err = sh.body.querySelector(".fc-qa-error");
+    function renderCats() {
+        const list = (categories && categories[type]) || ["Outros"];
+        catsEl.innerHTML = chips("qa-cat", list.map(c => [c, c]), list[0]);
+        methodsWrap.hidden = type !== "despesa";
+    }
+    renderCats();
+    form.addEventListener("change", e => {
+        if (e.target.name === "qa-type") { type = e.target.value; renderCats(); }
+    });
+    function save() {
+        const cents = parseAmountCents(form.amount.value);
+        if (!(cents > 0)) { err.textContent = "Digite um valor maior que zero."; err.hidden = false; form.amount.focus(); return; }
+        const pick = n => { const el = form.querySelector(`input[name="${n}"]:checked`); return el ? el.value : ""; };
+        const category = pick("qa-cat") || "Outros";
+        const date = pick("qa-when") === "ontem" ? yesterdayISO() : dates.todayISO();
+        const description = form.description.value.trim() || category;
+        try {
+            tx.addTransaction({
+                id: Date.now(), type, category, description, amount: money.fromCents(cents), date,
+                installment: false, installmentNumber: null, installmentTotal: null, installmentGroupId: null,
+                paymentMethod: type === "despesa" ? (pick("qa-method") || "pix") : "pix", creditCardId: null, paid: true
+            });
+        } catch (e) {
+            err.textContent = (e && e.message) || "Não foi possível salvar."; err.hidden = false; return;
+        }
+        sh.close();
+        toast.showToast(`${type === "receita" ? "Receita" : "Gasto"} de ${money.formatBRL(cents)} salvo.`, "success");
+        onSaved();
+    }
+    form.addEventListener("submit", e => { e.preventDefault(); save(); });
+    sh.foot.addEventListener("click", e => {
+        const a = e.target.closest && e.target.closest("[data-qa]");
+        if (!a) return;
+        if (a.getAttribute("data-qa") === "save") save();
+        if (a.getAttribute("data-qa") === "full") { sh.close(); openFull(); }
+    });
+    return sh;
+}
+
+},
 "modules/safety/ui.js":function(exports,require,module){"use strict";
 // FinControl 4.0 — proteção dos dados: armazenamento persistente, lembrete e envio de backup.
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -10203,6 +10309,10 @@ const service = require("../recurring/service.js");
 const format = require("../cards/format.js");
 const modal = require("../../utils/modal.js");
 const toast = require("../../utils/toast.js");
+const txStore = require("../../transactions.js");
+const quickAdd = require("../quickadd/ui.js");
+const moneyMod = require("../../core/money.js");
+const datesMod = require("../../core/dates.js");
 const esc = format.esc;
 let options = { onChange: () => { }, getProfileName: () => "", setProfileName: () => false, openSalaryForm: null, openExpenseForm: null };
 let wired = false;
@@ -10249,14 +10359,21 @@ function showWelcome() {
             <h2>Bem-vindo ao FinControl</h2>
             <button type="button" class="fc-welcome-close" data-ob="close" aria-label="Fechar">×</button>
         </div>
-        <p>Você não precisa cadastrar todo o histórico. Comece pelo básico e adicione outras despesas conforme elas acontecerem.</p>
+        <p>Três passos rápidos e o app já mostra quanto você pode gastar por dia. Tudo é opcional.</p>
+        <p class="fc-ob-step"><b>1.</b> Quanto você tem na conta hoje?</p>
         <div class="name-row">
-            <input id="fc-welcome-name" type="text" maxlength="32" autocomplete="name" placeholder="Como quer ser chamado? (opcional)">
-            <button type="button" class="fc-action-btn small" data-ob="name-save">Salvar</button>
+            <input id="fc-welcome-balance" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1.250,00" aria-label="Saldo atual na conta">
+            <button type="button" class="fc-action-btn small" data-ob="balance-save">Salvar</button>
         </div>
+        <p class="fc-ob-step"><b>2.</b> Seu salário e <b>3.</b> suas contas fixas</p>
         <div class="fc-welcome-actions">
             <button type="button" class="fc-action-btn" data-ob="salary">Cadastrar salário</button>
             <button type="button" class="fc-action-btn" data-ob="expense">Adicionar despesa fixa</button>
+        </div>
+        <p class="fc-ob-step">Seu nome (opcional)</p>
+        <div class="name-row">
+            <input id="fc-welcome-name" type="text" maxlength="32" autocomplete="name" placeholder="Como quer ser chamado?">
+            <button type="button" class="fc-action-btn small" data-ob="name-save">Salvar</button>
         </div>
         <p class="fc-note" style="margin-top:10px">Cada etapa é opcional. O reconhecimento de comprovantes e os seus dados ficam neste aparelho.</p>
         <button type="button" class="fc-welcome-skip" data-ob="close">Agora não</button>`;
@@ -10268,6 +10385,19 @@ function showWelcome() {
         const act = btn.getAttribute("data-ob");
         if (act === "close") {
             panel.remove();
+            return;
+        }
+        if (act === "balance-save") {
+            const input = panel.querySelector("#fc-welcome-balance");
+            const cents = quickAdd.parseAmountCents(input.value);
+            if (!(cents > 0)) { toast.showToast("Digite o valor que você tem na conta hoje.", "warning"); input.focus(); return; }
+            try {
+                txStore.addTransaction({ id: Date.now(), type: "receita", category: "Outros", description: "Saldo inicial", amount: moneyMod.fromCents(cents), date: datesMod.todayISO(),
+                    installment: false, installmentNumber: null, installmentTotal: null, installmentGroupId: null, paymentMethod: "pix", creditCardId: null, paid: true });
+                btn.disabled = true; btn.textContent = "Salvo ✓"; input.disabled = true;
+                toast.showToast(`Saldo inicial de ${moneyMod.formatBRL(cents)} salvo.`, "success");
+                options.onChange();
+            } catch (e) { toast.showToast("Não foi possível salvar o saldo.", "error"); }
             return;
         }
         if (act === "name-save") {
@@ -10293,7 +10423,7 @@ function showWelcome() {
         }
     });
     setTimeout(() => {
-        const input = panel.querySelector("#fc-welcome-name");
+        const input = panel.querySelector("#fc-welcome-balance");
         if (input)
             input.focus();
     }, 250);
