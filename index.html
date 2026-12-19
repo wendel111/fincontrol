@@ -1312,7 +1312,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="fincontrol-build" content="3.7.1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
+    <meta name="fincontrol-build" content="4.0.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -2664,6 +2664,24 @@ input,select,textarea{border-radius:14px}
 .tx-actions .paid-btn{flex:1.5 1 0!important;background:var(--primary)!important;border-color:var(--primary)!important;color:var(--on-primary)!important}
 .tx-actions .delete-btn{color:var(--danger)!important}
 .transactions{padding-bottom:6px}
+
+/* ============================================================
+   FinControl 4.0 — crescimento: "quanto posso gastar", backup e nuvem
+   ============================================================ */
+.fc-free{display:grid;gap:4px;padding:16px 18px;border-left:4px solid var(--success)}
+.fc-free.is-neg{border-left-color:var(--danger)}
+.fc-free-label{margin:0;font-size:13px;font-weight:600;color:var(--text-secondary);letter-spacing:.02em}
+.fc-free-day{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.fc-free-day strong{font-size:clamp(26px,8vw,34px);color:var(--success);overflow-wrap:anywhere}
+.fc-free.is-neg .fc-free-day strong{color:var(--danger)}
+.fc-free-day span{font-size:14px;color:var(--text-secondary)}
+.fc-free-note{margin:0;font-size:13px;color:var(--text-secondary);line-height:1.4}
+.fc-backup-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;
+  background:color-mix(in srgb,var(--warning) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--warning) 40%,transparent);color:var(--text-primary);font-size:13px}
+.fc-backup-banner p{margin:0;flex:1 1 180px;min-width:0}
+.fc-backup-banner button{flex:0 0 auto;width:auto;min-height:36px;padding:6px 14px;font-size:13px}
+.fc-backup-banner button.ghost{background:transparent;border:1px solid var(--border);color:var(--text-primary)}
+.fc-backup-status{margin:6px 0 0;font-size:13px;color:var(--text-secondary)}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2735,6 +2753,12 @@ input,select,textarea{border-radius:14px}
         <section id="dashboard-section" class="app-section active-section">
   <div id="fc-home-hint"></div>
   <div id="home-root" class="home-stack">
+    <section class="home-card fc-free" aria-labelledby="fc-free-title">
+      <h2 id="fc-free-title" class="fc-free-label">Quanto posso gastar</h2>
+      <p class="fc-free-day"><strong id="fc-free-day">R$ 0,00</strong> <span>por dia</span></p>
+      <p id="fc-free-note" class="fc-free-note">Livre até o fim do mês, já descontando contas e faturas.</p>
+    </section>
+    <div id="fc-backup-banner-slot"></div>
     <article class="card balance-card home-balance">
       <span class="balance-label">Saldo disponível</span>
       <p id="balance" class="balance-value">R$ 0,00</p>
@@ -3188,8 +3212,11 @@ input,select,textarea{border-radius:14px}
                     <p>Exporte um arquivo JSON para guardar suas transações, cartões, faturas, metas e recorrências. Fotos de comprovantes e o nome de exibição não entram no arquivo.</p>
                     <div class="settings-row">
                         <button id="export-button" type="button">Exportar dados</button>
+                        <button id="share-backup-button" type="button" hidden>Enviar backup (Drive, WhatsApp…)</button>
                         <button id="import-button" type="button">Importar dados</button>
                     </div>
+                    <p id="fc-backup-status" class="fc-backup-status" aria-live="polite"></p>
+                    <p id="fc-persist-status" class="fc-backup-status"></p>
                     <input
                         type="file"
                         id="import-file"
@@ -3239,7 +3266,7 @@ input,select,textarea{border-radius:14px}
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="./vendor/chartjs/chart.umd.min.js"></script>
 <script>
 /* FinControl — rede de segurança: nada falha em silêncio. Antes da inicialização termina => aviso na tela; depois => aviso discreto. */
 (function () {
@@ -3324,6 +3351,7 @@ const store_js_1 = require("./core/store.js");
 const recurringUi = require("./modules/recurring/ui.js");
 const onboardingUi = require("./modules/onboarding/ui.js");
 const receiptUi = require("./modules/receipt/ui.js");
+const safetyUi = require("./modules/safety/ui.js");
 let editingId = null;
 const categories = {
     receita: [
@@ -3532,6 +3560,7 @@ safeInit("cartões", () => (0, ui_js_1.initCardsModule)({ onChange: renderApp })
 safeInit("metas", () => (0, ui_js_2.initGoalsModule)({ onChange: renderApp }));
 safeInit("recorrências", () => recurringUi.initRecurring({ onChange: renderApp, categories }));
 safeInit("comprovantes", () => receiptUi.initReceipt({ onApply: applyTransactionDraft }));
+safeInit("proteção dos dados", () => safetyUi.initSafety({ go: section => { const b = document.querySelector(`.app-nav .nav-btn[data-section="${section}"]`); if (b) b.click(); else if (typeof activateSection === "function") activateSection(section); } }));
 safeInit("primeiro acesso", () => onboardingUi.initOnboarding({
     onChange: renderApp,
     getProfileName: profileName,
@@ -4044,6 +4073,7 @@ function escapeText(text) {
 function renderApp() {
     (0, ui_js_3.renderApp)();
     refreshCreditCardOptions();
+    try { safetyUi.refreshSafety(); } catch (_) { }
 }
 function refreshCreditCardOptions() {
     if (paymentMethodSelect.value !== "credito") {
@@ -4099,6 +4129,11 @@ async function confirmImport({ incoming, current, exportedAt }) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BACKUP_FIELDS = void 0;
 exports.exportData = exportData;
+exports.buildBackup = buildBackup;
+exports.shareBackup = shareBackup;
+exports.lastBackupAt = lastBackupAt;
+exports.markBackupDone = markBackupDone;
+exports.LAST_BACKUP_KEY = "fincontrol_last_backup";
 exports.importBackup = importBackup;
 exports.parseBackup = parseBackup;
 exports.describeCounts = describeCounts;
@@ -4179,7 +4214,15 @@ function currentCounts() {
     return counts;
 }
 /* ============================== exportação ============================== */
-function exportData() {
+function lastBackupAt() {
+    try { const v = localStorage.getItem(exports.LAST_BACKUP_KEY); return v && !isNaN(Date.parse(v)) ? v : null; }
+    catch (_) { return null; }
+}
+function markBackupDone() {
+    try { localStorage.setItem(exports.LAST_BACKUP_KEY, new Date().toISOString()); } catch (_) { }
+    try { window.dispatchEvent(new CustomEvent("fincontrol:backup-done")); } catch (_) { }
+}
+function buildBackup() {
     const data = {};
     const unreadable = {};
     for (const def of exports.BACKUP_FIELDS) {
@@ -4224,6 +4267,21 @@ function exportData() {
     const payload = { _fincontrol: meta, ...data };
     const fileName = `fincontrol-backup-${(0, dates_js_1.todayISO)()}.json`;
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    return { payload, fileName, blob, summary: describeCounts(counts), warnings, counts };
+}
+/** Envia o backup pelo "Compartilhar" do celular (Drive, WhatsApp, e-mail). Retorna null se o aparelho não suporta. */
+async function shareBackup() {
+    const b = buildBackup();
+    let file = null;
+    try { file = new File([b.blob], b.fileName, { type: "application/json" }); } catch (_) { }
+    if (!file || !navigator.canShare || !navigator.canShare({ files: [file] }))
+        return null;
+    await navigator.share({ files: [file], title: "Backup FinControl", text: "Backup do FinControl de " + (0, dates_js_1.todayISO)() });
+    markBackupDone();
+    return b;
+}
+function exportData() {
+    const { fileName, blob, summary, warnings, counts } = buildBackup();
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -4236,7 +4294,8 @@ function exportData() {
         link.remove();
         URL.revokeObjectURL(url);
     }, 30000);
-    return { fileName, summary: describeCounts(counts), warnings, counts };
+    markBackupDone();
+    return { fileName, summary, warnings, counts };
 }
 /* ============================== importação ============================== */
 function validateField(def, value, name) {
@@ -5083,7 +5142,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.7.1";
+exports.APP_VERSION = "4.0.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -10046,6 +10105,94 @@ function openBatch() {
 }
 },
 
+"modules/safety/ui.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — proteção dos dados: armazenamento persistente, lembrete e envio de backup.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initSafety = initSafety;
+exports.refreshSafety = refreshSafety;
+const backup = require("../../backup.js");
+const toast = require("../../utils/toast.js");
+const REMIND_DAYS = 7;
+const SNOOZE_KEY = "fincontrol_backup_snooze";
+let options = { go: () => { } };
+function daysSince(iso) {
+    if (!iso) return null;
+    return Math.floor((Date.now() - Date.parse(iso)) / 86400000);
+}
+function hasData() {
+    try {
+        const t = JSON.parse(localStorage.getItem("fincontrol_transactions") || "[]");
+        return Array.isArray(t) && t.length > 0;
+    } catch (_) { return false; }
+}
+function ago(days) {
+    if (days === null) return "nunca";
+    if (days <= 0) return "hoje";
+    if (days === 1) return "ontem";
+    return `há ${days} dias`;
+}
+function canShareFiles() {
+    try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["{}"], "t.json", { type: "application/json" })] })); }
+    catch (_) { return false; }
+}
+async function doShare() {
+    try {
+        const r = await backup.shareBackup();
+        if (!r) { backup.exportData(); toast.showToast("Backup baixado no aparelho.", "success"); }
+        else toast.showToast("Backup enviado.", "success");
+    } catch (e) {
+        if (e && e.name === "AbortError") return; // usuário cancelou o compartilhar
+        console.error("[FinControl] falha ao enviar backup:", e);
+        toast.showToast("Não foi possível enviar o backup. Tente \"Exportar dados\".", "error");
+    }
+    refreshSafety();
+}
+function refreshSafety() {
+    const last = backup.lastBackupAt();
+    const days = daysSince(last);
+    const status = document.getElementById("fc-backup-status");
+    if (status) status.textContent = `Último backup: ${ago(days)}.`;
+    const slot = document.getElementById("fc-backup-banner-slot");
+    if (!slot) return;
+    let snoozed = false;
+    try { const s = localStorage.getItem(SNOOZE_KEY); snoozed = !!s && Date.now() - Date.parse(s) < 86400000 * 3; } catch (_) { }
+    const need = hasData() && !snoozed && (days === null || days >= REMIND_DAYS);
+    if (!need) { slot.innerHTML = ""; return; }
+    slot.innerHTML = `<div class="fc-backup-banner" role="status"><p>${days === null ? "Você ainda não fez nenhum backup." : `Seu último backup foi ${ago(days)}.`} Se o celular for trocado ou o navegador limpo, os dados se perdem.</p><button type="button" data-act="backup">Fazer backup</button><button type="button" class="ghost" data-act="later">Depois</button></div>`;
+}
+async function requestPersist() {
+    const el = document.getElementById("fc-persist-status");
+    if (!navigator.storage || !navigator.storage.persist) {
+        if (el) el.textContent = "Este navegador não permite proteger o armazenamento. Faça backups com frequência.";
+        return;
+    }
+    try {
+        let ok = await navigator.storage.persisted();
+        if (!ok) ok = await navigator.storage.persist();
+        if (el) el.textContent = ok
+            ? "Armazenamento protegido: o navegador não apaga seus dados sozinho para liberar espaço."
+            : "O navegador ainda não protegeu o armazenamento. Instalar o app na tela inicial ajuda; enquanto isso, faça backups.";
+    } catch (_) { }
+}
+function initSafety(opts = {}) {
+    options = { ...options, ...opts };
+    const share = document.getElementById("share-backup-button");
+    if (share) {
+        share.hidden = !canShareFiles();
+        share.addEventListener("click", doShare);
+    }
+    const slot = document.getElementById("fc-backup-banner-slot");
+    if (slot) slot.addEventListener("click", ev => {
+        const act = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-act");
+        if (act === "backup") doShare();
+        if (act === "later") { try { localStorage.setItem(SNOOZE_KEY, new Date().toISOString()); } catch (_) { } refreshSafety(); }
+    });
+    window.addEventListener("fincontrol:backup-done", refreshSafety);
+    requestPersist();
+    refreshSafety();
+}
+
+},
 "modules/onboarding/ui.js":function(exports,require,module){"use strict";
 // FinControl 3.6 — primeiro acesso: nome e configuração mínima, sempre dispensável.
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -10618,6 +10765,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.renderPlanning = renderPlanning;
 exports.setPlanningMonth = setPlanningMonth;
 exports.longMonth = longMonth;
+exports.readReserved = readReserved;
 const engine = require("./engine.js");
 const transactions_js_1 = require("../../transactions.js");
 const cards_js_1 = require("../../cards.js");
@@ -10884,6 +11032,21 @@ function renderHome() {
         rs.className = result < 0 ? "neg" : "pos";
     // próximos vencimentos (até 3; vencidas primeiro, depois por data)
     const p = engine.planningFor({ txs, cards: (0, cards_js_1.getCards)(), today, month, reservedCents: 0 });
+    // "Quanto posso gastar": projeção do fim do mês (saldo − reservas em metas + a receber − contas/faturas) ÷ dias restantes.
+    try {
+        const reserved = typeof planningUi.readReserved === "function" ? planningUi.readReserved() : 0;
+        const pf = engine.planningFor({ txs, cards: (0, cards_js_1.getCards)(), today, month, reservedCents: reserved });
+        const daysLeft = Math.max(1, (0, dates_js_1.daysInMonth)(month) - Number(today.slice(8, 10)) + 1);
+        const free = pf.projectedCents;
+        const perDay = free > 0 ? Math.floor(free / daysLeft) : 0;
+        const box = document.querySelector(".fc-free");
+        if (box) box.classList.toggle("is-neg", free < 0);
+        set("fc-free-day", free < 0 ? brl(0) : brl(perDay));
+        set("fc-free-note", free < 0
+            ? `Faltam ${brl(-free)} para cobrir as contas e faturas deste mês.`
+            : `${brl(free)} livres até o fim do mês (${daysLeft} ${daysLeft === 1 ? "dia" : "dias"}), já descontando contas, faturas e metas.`);
+    }
+    catch (e) { console.error("[FinControl] quanto posso gastar:", e); }
     const due = [...p.openBills.map(b => ({ ...b, kind: "bill", cents: b.amountCents })), ...p.openInvoices.map(i => ({ ...i, kind: "invoice", cents: i.openCents }))]
         .sort((a, b) => (a.dueDate < b.dueDate ? -1 : a.dueDate > b.dueDate ? 1 : 0)).slice(0, 3);
     set("home-due-list", due.length ? due.map(x => dueRow(x, today)).join("") : `<li class="home-empty">Nenhuma conta ou fatura pendente.</li>`);
