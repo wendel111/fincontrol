@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FinControl — saiba quanto você pode gastar hoje</title>
+<meta name="description" content="App de controle financeiro gratuito, sem cadastro obrigatório. Seus dados ficam no seu celular. Funciona offline e importa o extrato do Nubank.">
+<meta name="theme-color" content="#060c17">
+<meta property="og:title" content="FinControl — quanto você pode gastar hoje?">
+<meta property="og:description" content="Grátis, sem anúncios, sem cadastro obrigatório. Seus dados ficam no seu celular.">
+<meta property="og:image" content="./icons/icon-512.png">
+<link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>
+:root{--bg:#060c17;--card:#0e1726;--line:#1c2a40;--text:#eef3fb;--muted:#9aa9c0;--accent:#c4f36b;--ink:#0a1405}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#15304a 0%,transparent 60%),var(--bg);color:var(--text);
+  font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:28px 20px 64px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;color:var(--text);text-decoration:none}
+.brand img{width:32px;height:32px;border-radius:9px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:14px;
+  background:var(--accent);color:var(--ink);font-weight:700;text-decoration:none;border:0}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);min-height:40px;padding:8px 16px;font-weight:600}
+.hero{display:grid;gap:32px;align-items:center;padding:48px 0 32px}
+@media(min-width:820px){.hero{grid-template-columns:1.1fr .9fr}}
+h1{font-size:clamp(32px,7vw,52px);line-height:1.08;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;margin:0 0 24px;max-width:34ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.small{font-size:13px;color:var(--muted)}
+.phone{justify-self:center;width:min(320px,100%);background:var(--card);border:1px solid var(--line);border-radius:32px;padding:22px 18px;
+  box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.phone .lbl{font-size:13px;color:var(--muted);margin:0}
+.phone .big{font-size:40px;font-weight:800;color:var(--accent);margin:2px 0 0;line-height:1.1}
+.phone .big span{font-size:15px;color:var(--muted);font-weight:500}
+.phone .note{font-size:13px;color:var(--muted);margin:6px 0 18px}
+.phone ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.phone li{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:#0a121f;font-size:14px}
+.phone li b{color:#ff8a8a;font-weight:600}.phone li b.in{color:var(--accent)}
+.grid{display:grid;gap:14px;margin-top:24px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+h2{font-size:clamp(24px,5vw,32px);margin:56px 0 8px;letter-spacing:-.01em}
+.steps{counter-reset:s;display:grid;gap:12px;margin-top:16px;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:14px;align-items:flex-start}
+.steps li::before{content:counter(s);flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--ink);font-weight:800}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:8px 0 0}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <a class="brand" href="./sobre.html"><img src="./icons/icon-192.png" alt="">FinControl</a>
+    <a class="btn ghost" href="./">Abrir o app</a>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Saiba <em>quanto você pode gastar hoje</em>, sem planilha.</h1>
+      <p class="lead">Controle financeiro gratuito, sem anúncios e sem cadastro obrigatório. Seus dados ficam no seu celular.</p>
+      <div class="cta">
+        <a class="btn" href="./">Começar agora, é grátis</a>
+        <span class="small">Funciona no navegador. Dá para instalar na tela inicial.</span>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <p class="lbl">Quanto posso gastar</p>
+      <p class="big">R$ 92,66 <span>por dia</span></p>
+      <p class="note">R$ 1.204,60 livres até o fim do mês, já descontando contas e faturas.</p>
+      <ul>
+        <li>Mercado <b>− R$ 45,90</b></li>
+        <li>Salário <b class="in">+ R$ 3.000,00</b></li>
+        <li>Fatura do cartão <b>− R$ 850,00</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="grid">
+    <article class="card"><h3>Seus dados são seus</h3><p>Tudo fica salvo no seu aparelho. Se quiser, entre com seu e-mail para guardar uma cópia e usar em outro celular.</p></article>
+    <article class="card"><h3>Lance em 2 toques</h3><p>Valor, categoria, pronto. Ou importe o extrato do Nubank (CSV ou OFX) e deixe o app separar as categorias.</p></article>
+    <article class="card"><h3>Cartão sem susto</h3><p>Compras no crédito vão para a fatura certa. Você vê o que vence e o que ainda sobra, antes de passar o cartão.</p></article>
+  </div>
+
+  <h2>Comece em 1 minuto</h2>
+  <ol class="steps">
+    <li><div><b>Diga quanto tem na conta hoje.</b><br><span class="small">Não precisa cadastrar o histórico.</span></div></li>
+    <li><div><b>Cadastre o salário e as contas fixas.</b><br><span class="small">Elas se repetem sozinhas todo mês.</span></div></li>
+    <li><div><b>Veja quanto pode gastar por dia.</b><br><span class="small">E lance os gastos conforme acontecem.</span></div></li>
+  </ol>
+
+  <h2>Perguntas frequentes</h2>
+  <details><summary>É grátis mesmo?</summary><p>Sim. Sem anúncios e sem plano pago.</p></details>
+  <details><summary>Preciso criar conta?</summary><p>Não. A conta é opcional e serve só para guardar uma cópia na nuvem e usar em mais de um aparelho.</p></details>
+  <details><summary>O app acessa minha conta do banco?</summary><p>Não. Ele nunca pede senha de banco. Você importa o arquivo de extrato que o próprio banco gera.</p></details>
+  <details><summary>E se eu trocar de celular?</summary><p>Faça um backup (o app lembra você) ou entre com sua conta para sincronizar.</p></details>
+  <details><summary>Funciona sem internet?</summary><p>Sim. Depois de aberto uma vez, funciona offline.</p></details>
+
+  <div class="cta" style="margin-top:32px"><a class="btn" href="./">Abrir o FinControl</a></div>
+
+  <footer><span>FinControl</span><a href="./privacidade.html">Privacidade</a></footer>
+</main>
+</body>
+</html>

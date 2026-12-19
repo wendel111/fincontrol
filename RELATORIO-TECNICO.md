@@ -139,3 +139,28 @@ index.html (módulos app, backup, cards, goals, storage, transactions, ui, cards
 - "Vencida" e "Na fatura" são só rótulos calculados na tela (despesa não paga com data passada; compra no crédito não paga). Nada é gravado.
 ## Verificado (Playwright/Chromium, 390 px, temas escuro e claro)
 - Abrir formulário pelo Início, adicionar despesa, marcar como paga pela linha, editar (preenche e abre o formulário), excluir com confirmação; cabeçalhos de dia somem ao ordenar por valor; sem erros de JS.
+
+---
+# 4.0.0 — Crescimento: mais gente usando
+## Mudanças
+- **Início**: novo cartão "Quanto posso gastar" no topo. Mostra o valor por dia e o total livre até o fim do mês. O cálculo é a projeção já existente do planejamento (saldo − reservas em metas + a receber − contas/faturas do mês) dividida pelos dias restantes. Quando fica negativo, mostra quanto falta.
+- **Proteção dos dados** (`modules/safety/ui.js`): pede `navigator.storage.persist()` e mostra o status em Ajustes. Mostra "Último backup: …" e um lembrete no Início quando há dados e nenhum backup há 7 dias ou mais (adiável por 3 dias). Ganhou o botão "Enviar backup", que usa o compartilhar do celular quando o aparelho suporta.
+- `backup.js`: exportação separada em `buildBackup()`. Novos `shareBackup`, `lastBackupAt`, `markBackupDone`, `restoreFromPayload` e `dataFingerprint`. O formato do arquivo não mudou.
+- **Chart.js 4.4.1 vendorizado** em `vendor/chartjs/` e pré-cacheado no SW. Os gráficos agora funcionam offline e não dependem mais da CDN.
+- **Lançamento rápido** (`modules/quickadd/ui.js`): o botão "Nova" do Início abre um painel com Gastei/Recebi, valor, categoria, forma (Pix/Débito/Dinheiro) e Hoje/Ontem. Crédito, parcelas e outras datas vão para o formulário completo.
+- **Primeiro acesso em 3 passos**: saldo atual (vira a receita "Saldo inicial"), salário e contas fixas (formulários já existentes) e nome.
+- **Importar extrato** (`modules/statement/`): CSV da conta e do cartão Nubank, OFX e CSV genérico com colunas de data e valor. Abre uma prévia com categoria sugerida. Itens repetidos (por `importId` ou data+valor+descrição) e pagamentos de fatura/estornos vêm desmarcados. Compras do cartão viram despesa no crédito do cartão escolhido. Campos novos e aditivos na transação: `importId` e `imported`.
+- **Nuvem opcional** (`modules/cloud/sync.js`, `supabase/schema.sql`, `NUVEM.md`): login por link no e-mail, sem senha. Uma cópia completa (formato do backup) por usuário, protegida por RLS. Enviada 4 s depois de cada mudança e baixada ao abrir. Se os dois lados mudaram, a pessoa escolhe qual manter. Fica desligada enquanto `window.FC_CLOUD` estiver vazio.
+- **Páginas novas**: `sobre.html` (página inicial) e `privacidade.html`. Também `DIVULGACAO.md`.
+- Versão 4.0.0 em sw.js, meta `fincontrol-build` e `APP_VERSION`.
+## Verificado (Playwright/Chromium, dados de teste isolados)
+- 360, 390 e 430 px: sem rolagem horizontal em Início, Transações, Cartões, Análises, Planejamento, Metas, Ajustes e Mais. Sem erros de JS. Tema claro e escuro do Início conferidos.
+- Quanto posso gastar: R$ 2.500 livres em 13 dias dá R$ 192,30 por dia. Caso negativo ("Faltam R$ 500,00").
+- Backup: lembrete some depois de exportar; status "hoje". Exportar → limpar → importar preserva `importId`/`imported`.
+- Lançamento rápido: valida valor vazio, grava despesa/receita, "Ontem", esconde a forma de pagamento para receita e abre o formulário completo.
+- Primeiro acesso: o saldo inicial entra no saldo e no "quanto posso gastar".
+- Importação: conta CSV (4 itens, pagamento de fatura desmarcado), cartão CSV (estorno desmarcado, compras no cartão), OFX (2 itens). Reimportar o mesmo arquivo → 0 selecionados. Persiste após recarregar.
+- Nuvem, com um Supabase simulado: envio do link, primeiro envio, envio automático após mudança, baixar mudança feita em outro aparelho, conflito com escolha, sair mantendo os dados locais. Sem configuração, a seção fica oculta.
+## NÃO verificado
+- Supabase real (depende do projeto do dono), e-mail de login real, Android/iPhone reais, compartilhar arquivo no celular, `storage.persist()` concedido de fato (o Chromium de teste negou, que é o comportamento esperado fora de um app instalado).
+- Arquivos reais do Nubank: o formato foi implementado pelo padrão conhecido (conta: `Data,Valor,Identificador,Descrição`; cartão: `date,title,amount`). Confirmar com um arquivo de verdade.

@@ -1312,7 +1312,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="fincontrol-build" content="3.7.1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
+    <meta name="fincontrol-build" content="4.0.0"><script>/* Nuvem (Supabase): cole aqui a Project URL e a chave anon public. Vazio = app 100% local. */window.FC_CLOUD={url:"",anonKey:""};</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -2664,6 +2664,55 @@ input,select,textarea{border-radius:14px}
 .tx-actions .paid-btn{flex:1.5 1 0!important;background:var(--primary)!important;border-color:var(--primary)!important;color:var(--on-primary)!important}
 .tx-actions .delete-btn{color:var(--danger)!important}
 .transactions{padding-bottom:6px}
+
+/* ============================================================
+   FinControl 4.0 — crescimento: "quanto posso gastar", backup e nuvem
+   ============================================================ */
+.fc-free{display:grid;gap:4px;padding:16px 18px;border-left:4px solid var(--success)}
+.fc-free.is-neg{border-left-color:var(--danger)}
+.fc-free-label{margin:0;font-size:13px;font-weight:600;color:var(--text-secondary);letter-spacing:.02em}
+.fc-free-day{margin:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.fc-free-day strong{font-size:clamp(26px,8vw,34px);color:var(--success);overflow-wrap:anywhere}
+.fc-free.is-neg .fc-free-day strong{color:var(--danger)}
+.fc-free-day span{font-size:14px;color:var(--text-secondary)}
+.fc-free-note{margin:0;font-size:13px;color:var(--text-secondary);line-height:1.4}
+.fc-backup-banner{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;
+  background:color-mix(in srgb,var(--warning) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--warning) 40%,transparent);color:var(--text-primary);font-size:13px}
+.fc-backup-banner p{margin:0;flex:1 1 180px;min-width:0}
+.fc-backup-banner button{flex:0 0 auto;width:auto;min-height:36px;padding:6px 14px;font-size:13px}
+.fc-backup-banner button.ghost{background:transparent;border:1px solid var(--border);color:var(--text-primary)}
+.fc-backup-status{margin:6px 0 0;font-size:13px;color:var(--text-secondary)}
+
+.fc-ob-step{margin:12px 0 6px;font-size:14px;font-weight:600}
+.fc-welcome .name-row{display:flex;gap:8px;align-items:stretch}
+.fc-welcome .name-row input{flex:1 1 auto;min-width:0;width:auto}
+.fc-welcome .name-row button{flex:0 0 auto;width:auto;padding-inline:16px}
+.fc-qa{display:grid;gap:14px}
+.fc-qa-amount,.fc-qa-desc{display:grid;gap:6px;font-size:13px;color:var(--text-secondary)}
+.fc-qa-amount input{font-size:28px;font-weight:700;padding:10px 12px}
+.fc-qa-group{display:grid;gap:6px}
+.fc-qa-label{font-size:13px;color:var(--text-secondary)}
+.fc-qa-chips,.fc-qa-type{display:flex;flex-wrap:wrap;gap:8px}
+.fc-chip{position:relative;cursor:pointer}
+.fc-chip input{position:absolute;opacity:0;pointer-events:none}
+.fc-chip span{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface-muted);color:var(--text-primary);font-size:14px}
+.fc-chip input:checked+span{background:var(--primary);border-color:var(--primary);color:var(--on-primary,#06110a);font-weight:600}
+.fc-chip input:focus-visible+span{outline:2px solid var(--primary);outline-offset:2px}
+.fc-qa-type .fc-chip{flex:1}.fc-qa-type .fc-chip span{width:100%;justify-content:center}
+.fc-qa-error{margin:0;color:var(--danger);font-size:13px}
+.fc-qa-save{width:100%;min-height:48px;font-size:16px;background:var(--primary);color:var(--on-primary,#06110a);border:0;font-weight:700;border-radius:14px}
+.fc-qa-more{width:100%;margin-top:8px;background:transparent;border:1px solid var(--border);color:var(--text-primary)}
+
+#fc-cloud-group[hidden],#share-backup-button[hidden],.fc-qa-group[hidden],.fc-qa-error[hidden]{display:none!important}
+.fc-cloud-row{display:flex;gap:8px}.fc-cloud-row input{flex:1 1 auto;min-width:0}.fc-cloud-row button{flex:0 0 auto;width:auto}
+.fc-st-note,.fc-st-sum{margin:0 0 10px;font-size:13px;color:var(--text-secondary)}
+.fc-st-card{display:grid;gap:6px;margin:0 0 10px;font-size:13px;color:var(--text-secondary)}
+.fc-st-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fc-st-row label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--surface-muted);cursor:pointer}
+.fc-st-row.is-dup{opacity:.55}
+.fc-st-main{display:grid;min-width:0}.fc-st-main strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.fc-st-main small{font-size:12px;color:var(--text-secondary)}
+.fc-st-row b{font-size:14px;white-space:nowrap}.fc-st-row b.neg{color:var(--danger)}.fc-st-row b.pos{color:var(--success)}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2735,13 +2784,19 @@ input,select,textarea{border-radius:14px}
         <section id="dashboard-section" class="app-section active-section">
   <div id="fc-home-hint"></div>
   <div id="home-root" class="home-stack">
+    <section class="home-card fc-free" aria-labelledby="fc-free-title">
+      <h2 id="fc-free-title" class="fc-free-label">Quanto posso gastar</h2>
+      <p class="fc-free-day"><strong id="fc-free-day">R$ 0,00</strong> <span>por dia</span></p>
+      <p id="fc-free-note" class="fc-free-note">Livre até o fim do mês, já descontando contas e faturas.</p>
+    </section>
+    <div id="fc-backup-banner-slot"></div>
     <article class="card balance-card home-balance">
       <span class="balance-label">Saldo disponível</span>
       <p id="balance" class="balance-value">R$ 0,00</p>
       <p class="balance-note">Receitas recebidas − despesas pagas − reservas em metas.</p>
     </article>
     <nav class="fc-quick" aria-label="Atalhos">
-      <button type="button" class="fc-quick-btn is-main" data-quick="transaction"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Nova</button>
+      <button type="button" class="fc-quick-btn is-main" data-quickadd="1"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Nova</button>
       <button type="button" class="fc-quick-btn" data-go="cards-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 10h18"/></svg></span>Cartões</button>
       <button type="button" class="fc-quick-btn" data-go="planning-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3z"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Planejar</button>
       <button type="button" class="fc-quick-btn" data-go="goals-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>Metas</button>
@@ -2957,12 +3012,16 @@ input,select,textarea{border-radius:14px}
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
                     Ler comprovante
                 </button>
+                <button type="button" class="fc-action-btn" data-fc-tool="statement">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="M9 14l3 3 3-3"/></svg>
+                    Importar extrato
+                </button>
                 <button type="button" class="fc-action-btn" data-fc-tool="batch">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><path d="M18 16v6"/><path d="M15 19h6"/></svg>
                     Várias despesas
                 </button>
             </div>
-            <p class="fc-tools-note">O comprovante é lido neste aparelho. Nada é enviado para servidores.</p>
+            <p class="fc-tools-note">Comprovantes e extratos (CSV/OFX do Nubank e outros bancos) são lidos neste aparelho.</p>
 
             <section class="form-section fc-tx-form" aria-labelledby="new-transaction-title">
                 <h2 id="new-transaction-title"><button type="button" class="fc-form-toggle" aria-expanded="false" aria-controls="transaction-form"><span>Nova transação</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h2>
@@ -3183,13 +3242,22 @@ input,select,textarea{border-radius:14px}
                     </div>
                 </div>
 
+                <div class="settings-group" id="fc-cloud-group" hidden>
+                    <h3>Conta e sincronização</h3>
+                    <div id="fc-cloud-root"></div>
+                </div>
+
                 <div class="settings-group">
                     <h3>Backup e restauração</h3>
                     <p>Exporte um arquivo JSON para guardar suas transações, cartões, faturas, metas e recorrências. Fotos de comprovantes e o nome de exibição não entram no arquivo.</p>
                     <div class="settings-row">
                         <button id="export-button" type="button">Exportar dados</button>
+                        <button id="share-backup-button" type="button" hidden>Enviar backup (Drive, WhatsApp…)</button>
                         <button id="import-button" type="button">Importar dados</button>
                     </div>
+                    <p id="fc-backup-status" class="fc-backup-status" aria-live="polite"></p>
+                    <p id="fc-persist-status" class="fc-backup-status"></p>
+                    <p class="fc-backup-status"><a href="./sobre.html">Sobre o FinControl</a> · <a href="./privacidade.html">Privacidade</a></p>
                     <input
                         type="file"
                         id="import-file"
@@ -3239,7 +3307,7 @@ input,select,textarea{border-radius:14px}
 
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="./vendor/chartjs/chart.umd.min.js"></script>
 <script>
 /* FinControl — rede de segurança: nada falha em silêncio. Antes da inicialização termina => aviso na tela; depois => aviso discreto. */
 (function () {
@@ -3324,6 +3392,10 @@ const store_js_1 = require("./core/store.js");
 const recurringUi = require("./modules/recurring/ui.js");
 const onboardingUi = require("./modules/onboarding/ui.js");
 const receiptUi = require("./modules/receipt/ui.js");
+const safetyUi = require("./modules/safety/ui.js");
+const quickAdd = require("./modules/quickadd/ui.js");
+const statementUi = require("./modules/statement/ui.js");
+const cloud = require("./modules/cloud/sync.js");
 let editingId = null;
 const categories = {
     receita: [
@@ -3532,6 +3604,9 @@ safeInit("cartões", () => (0, ui_js_1.initCardsModule)({ onChange: renderApp })
 safeInit("metas", () => (0, ui_js_2.initGoalsModule)({ onChange: renderApp }));
 safeInit("recorrências", () => recurringUi.initRecurring({ onChange: renderApp, categories }));
 safeInit("comprovantes", () => receiptUi.initReceipt({ onApply: applyTransactionDraft }));
+safeInit("nuvem", () => { cloud.initCloud(); });
+safeInit("importação de extrato", () => statementUi.initStatementImport({ onChange: renderApp }));
+safeInit("proteção dos dados", () => safetyUi.initSafety({ go: section => { const b = document.querySelector(`.app-nav .nav-btn[data-section="${section}"]`); if (b) b.click(); else if (typeof activateSection === "function") activateSection(section); } }));
 safeInit("primeiro acesso", () => onboardingUi.initOnboarding({
     onChange: renderApp,
     getProfileName: profileName,
@@ -3948,6 +4023,9 @@ function setupNavigation() {
     document.querySelectorAll("[data-quick]").forEach(button => {
         button.addEventListener("click", () => focusQuick(button.dataset.quick));
     });
+    document.querySelectorAll("[data-quickadd]").forEach(button => {
+        button.addEventListener("click", () => quickAdd.openQuickAdd({ categories, onSaved: renderApp, openFull: () => focusQuick("transaction") }));
+    });
     const todayLabel = document.getElementById("today-label");
     if (todayLabel) {
         todayLabel.textContent = new Date().toLocaleDateString("pt-BR", {
@@ -4044,6 +4122,8 @@ function escapeText(text) {
 function renderApp() {
     (0, ui_js_3.renderApp)();
     refreshCreditCardOptions();
+    try { safetyUi.refreshSafety(); } catch (_) { }
+    try { cloud.notifyChange(); } catch (_) { }
 }
 function refreshCreditCardOptions() {
     if (paymentMethodSelect.value !== "credito") {
@@ -4099,6 +4179,13 @@ async function confirmImport({ incoming, current, exportedAt }) {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BACKUP_FIELDS = void 0;
 exports.exportData = exportData;
+exports.buildBackup = buildBackup;
+exports.shareBackup = shareBackup;
+exports.lastBackupAt = lastBackupAt;
+exports.markBackupDone = markBackupDone;
+exports.restoreFromPayload = restoreFromPayload;
+exports.dataFingerprint = dataFingerprint;
+exports.LAST_BACKUP_KEY = "fincontrol_last_backup";
 exports.importBackup = importBackup;
 exports.parseBackup = parseBackup;
 exports.describeCounts = describeCounts;
@@ -4179,7 +4266,15 @@ function currentCounts() {
     return counts;
 }
 /* ============================== exportação ============================== */
-function exportData() {
+function lastBackupAt() {
+    try { const v = localStorage.getItem(exports.LAST_BACKUP_KEY); return v && !isNaN(Date.parse(v)) ? v : null; }
+    catch (_) { return null; }
+}
+function markBackupDone() {
+    try { localStorage.setItem(exports.LAST_BACKUP_KEY, new Date().toISOString()); } catch (_) { }
+    try { window.dispatchEvent(new CustomEvent("fincontrol:backup-done")); } catch (_) { }
+}
+function buildBackup() {
     const data = {};
     const unreadable = {};
     for (const def of exports.BACKUP_FIELDS) {
@@ -4224,6 +4319,38 @@ function exportData() {
     const payload = { _fincontrol: meta, ...data };
     const fileName = `fincontrol-backup-${(0, dates_js_1.todayISO)()}.json`;
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+    return { payload, fileName, blob, summary: describeCounts(counts), warnings, counts };
+}
+/** Impressão digital dos dados (sem a data de exportação): muda só quando algum dado muda. */
+function dataFingerprint(payload) {
+    const p = payload || buildBackup().payload;
+    const { _fincontrol, ...data } = p;
+    const txt = JSON.stringify(data);
+    let h = 2166136261;
+    for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(16) + ":" + txt.length;
+}
+/** Restaura a partir de um objeto já carregado (nuvem). Mesmas validações e reversão do arquivo. */
+function restoreFromPayload(payload) {
+    const parsed = parseBackup(JSON.stringify(payload));
+    const updates = buildUpdates(parsed.values);
+    saveSafetySnapshot();
+    applyUpdates(updates);
+    return parsed.counts;
+}
+/** Envia o backup pelo "Compartilhar" do celular (Drive, WhatsApp, e-mail). Retorna null se o aparelho não suporta. */
+async function shareBackup() {
+    const b = buildBackup();
+    let file = null;
+    try { file = new File([b.blob], b.fileName, { type: "application/json" }); } catch (_) { }
+    if (!file || !navigator.canShare || !navigator.canShare({ files: [file] }))
+        return null;
+    await navigator.share({ files: [file], title: "Backup FinControl", text: "Backup do FinControl de " + (0, dates_js_1.todayISO)() });
+    markBackupDone();
+    return b;
+}
+function exportData() {
+    const { fileName, blob, summary, warnings, counts } = buildBackup();
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -4236,7 +4363,8 @@ function exportData() {
         link.remove();
         URL.revokeObjectURL(url);
     }, 30000);
-    return { fileName, summary: describeCounts(counts), warnings, counts };
+    markBackupDone();
+    return { fileName, summary, warnings, counts };
 }
 /* ============================== importação ============================== */
 function validateField(def, value, name) {
@@ -5083,7 +5211,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.7.1";
+exports.APP_VERSION = "4.0.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -10046,6 +10174,510 @@ function openBatch() {
 }
 },
 
+"modules/cloud/sync.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — conta e sincronização com Supabase (opcional).
+// Modelo: o aparelho continua sendo a fonte principal e funciona offline; com login, uma cópia completa
+// (o mesmo formato do backup) é enviada para a nuvem e pode ser baixada em outro aparelho.
+// Conflito: se nuvem e aparelho mudaram desde a última sincronização, a pessoa escolhe qual manter.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initCloud = initCloud;
+exports.notifyChange = notifyChange;
+exports.isConfigured = isConfigured;
+const backup = require("../../backup.js");
+const toast = require("../../utils/toast.js");
+const modal = require("../../utils/modal.js");
+const format = require("../cards/format.js");
+const esc = format.esc;
+const TABLE = "fincontrol_snapshots";
+const STATE_KEY = "fincontrol_cloud_state"; // { lastSyncAt, lastFingerprint, remoteUpdatedAt }
+let client = null, user = null, busy = false, timer = null;
+function cfg() { const c = window.FC_CLOUD || {}; return { url: String(c.url || "").trim(), key: String(c.anonKey || "").trim() }; }
+function isConfigured() { const c = cfg(); return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(c.url) && c.key.length > 20; }
+function readState() { try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}") || {}; } catch (_) { return {}; } }
+function writeState(patch) { try { localStorage.setItem(STATE_KEY, JSON.stringify({ ...readState(), ...patch })); } catch (_) { } }
+function loadLib() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve();
+    return new Promise((ok, fail) => {
+        const sc = document.createElement("script"); sc.src = "./vendor/supabase/supabase.js";
+        sc.onload = () => ok(); sc.onerror = () => fail(new Error("Não foi possível carregar o módulo da nuvem (sem internet?)."));
+        document.head.appendChild(sc);
+    });
+}
+function ago(iso) {
+    if (!iso) return "nunca";
+    const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (m < 1) return "agora"; if (m < 60) return `há ${m} min`;
+    const h = Math.round(m / 60); if (h < 24) return `há ${h} h`;
+    return `há ${Math.round(h / 24)} dias`;
+}
+function render(msg = "") {
+    const root = document.getElementById("fc-cloud-root"); if (!root) return;
+    if (!user) {
+        root.innerHTML = `<p>Entre com seu e-mail para guardar uma cópia na nuvem e usar em outro celular. Sem senha: você recebe um link de acesso.</p>
+          <div class="name-row fc-cloud-row"><input id="fc-cloud-email" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" aria-label="E-mail"><button type="button" data-cloud="login">Receber link</button></div>
+          <p class="fc-backup-status">${esc(msg)}</p>`;
+        return;
+    }
+    const st = readState();
+    root.innerHTML = `<p>Conectado como <b>${esc(user.email || "")}</b>.</p>
+      <p class="fc-backup-status">Última sincronização: ${esc(ago(st.lastSyncAt))}.${msg ? " " + esc(msg) : ""}</p>
+      <div class="settings-row"><button type="button" data-cloud="sync">Sincronizar agora</button><button type="button" data-cloud="logout">Sair</button></div>`;
+}
+async function fetchRemote() {
+    const { data, error } = await client.from(TABLE).select("data,updated_at").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    return data;
+}
+async function push() {
+    const b = backup.buildBackup();
+    const now = new Date().toISOString();
+    const { error } = await client.from(TABLE).upsert({ user_id: user.id, data: b.payload, updated_at: now, device: navigator.userAgent.slice(0, 120) });
+    if (error) throw error;
+    writeState({ lastSyncAt: now, lastFingerprint: backup.dataFingerprint(b.payload), remoteUpdatedAt: now });
+}
+function applyRemote(remote) {
+    backup.restoreFromPayload(remote.data);
+    writeState({ lastSyncAt: new Date().toISOString(), lastFingerprint: backup.dataFingerprint(remote.data), remoteUpdatedAt: remote.updated_at });
+    toast.showToast("Dados da nuvem carregados. Recarregando…", "success");
+    setTimeout(() => location.reload(), 600);
+}
+async function sync({ manual = false } = {}) {
+    if (!client || !user || busy) return;
+    if (!navigator.onLine) { if (manual) toast.showToast("Sem internet. Seus dados continuam salvos no aparelho.", "warning"); return; }
+    busy = true;
+    try {
+        const st = readState();
+        const remote = await fetchRemote();
+        const localFp = backup.dataFingerprint();
+        const localChanged = localFp !== st.lastFingerprint;
+        const remoteChanged = !!remote && remote.updated_at !== st.remoteUpdatedAt;
+        if (!remote) { await push(); if (manual) toast.showToast("Cópia enviada para a nuvem.", "success"); }
+        else if (remoteChanged && !localChanged) { applyRemote(remote); return; }
+        else if (localChanged && !remoteChanged) { await push(); if (manual) toast.showToast("Sincronizado.", "success"); }
+        else if (localChanged && remoteChanged) {
+            const remoteFp = backup.dataFingerprint(remote.data);
+            if (remoteFp === localFp) writeState({ lastFingerprint: localFp, remoteUpdatedAt: remote.updated_at, lastSyncAt: new Date().toISOString() });
+            else {
+                const keepCloud = await modal.showConfirmModal({
+                    title: "Dados diferentes",
+                    message: `Este aparelho e a nuvem (atualizada ${ago(remote.updated_at)}) têm dados diferentes. Qual você quer manter? O outro lado é substituído (uma cópia de segurança fica guardada no aparelho).`,
+                    confirmText: "Usar os da nuvem", cancelText: "Usar os deste aparelho", type: "info"
+                });
+                if (keepCloud) { applyRemote(remote); return; }
+                await push();
+            }
+        }
+        else if (manual) { writeState({ lastSyncAt: new Date().toISOString() }); toast.showToast("Tudo em dia.", "success"); }
+        render();
+    } catch (e) {
+        console.error("[FinControl] sincronização:", e);
+        if (manual) toast.showToast("Falha ao sincronizar: " + esc((e && e.message) || "erro"), "error");
+        render("Falha na última tentativa.");
+    } finally { busy = false; }
+}
+function notifyChange() {
+    if (!client || !user) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (backup.dataFingerprint() !== readState().lastFingerprint) sync(); }, 4000);
+}
+async function onClick(e) {
+    const act = e.target && e.target.getAttribute && e.target.getAttribute("data-cloud"); if (!act) return;
+    if (act === "login") {
+        const email = (document.getElementById("fc-cloud-email") || {}).value || "";
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { render("Digite um e-mail válido."); return; }
+        e.target.disabled = true;
+        const { error } = await client.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
+        render(error ? "Não foi possível enviar: " + error.message : "Link enviado! Abra o e-mail neste aparelho e toque no link.");
+    }
+    if (act === "sync") sync({ manual: true });
+    if (act === "logout") { await client.auth.signOut(); user = null; writeState({ lastFingerprint: null, remoteUpdatedAt: null }); render("Você saiu. Os dados continuam neste aparelho."); }
+}
+async function initCloud() {
+    const group = document.getElementById("fc-cloud-group");
+    if (!isConfigured() || !group) return;
+    group.hidden = false;
+    const root = document.getElementById("fc-cloud-root");
+    root.addEventListener("click", onClick);
+    root.innerHTML = `<p class="fc-backup-status">Carregando…</p>`;
+    try {
+        await loadLib();
+        const c = cfg();
+        client = window.supabase.createClient(c.url, c.key, { auth: { persistSession: true, detectSessionInUrl: true, storageKey: "fincontrol_cloud_auth" } });
+        const { data } = await client.auth.getSession();
+        user = data && data.session ? data.session.user : null;
+        client.auth.onAuthStateChange((_ev, session) => { const was = user; user = session ? session.user : null; render(); if (user && !was) sync({ manual: true }); });
+        render();
+        if (user) sync();
+        window.addEventListener("online", () => sync());
+    } catch (e) {
+        console.error("[FinControl] nuvem:", e);
+        root.innerHTML = `<p class="fc-backup-status">${esc(e.message || "Nuvem indisponível agora.")} O app segue funcionando no aparelho.</p>`;
+    }
+}
+
+},
+"modules/statement/parse.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — leitura de extratos (puro, sem DOM). Suporta CSV da conta e do cartão Nubank, OFX e CSV genérico.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.parseStatement = parseStatement;
+exports.guessCategory = guessCategory;
+exports.splitCsvLine = splitCsvLine;
+function splitCsvLine(line, sep) {
+    const out = []; let cur = "", q = false;
+    for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (q) { if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+        else if (c === '"') q = true;
+        else if (c === sep) { out.push(cur); cur = ""; }
+        else cur += c;
+    }
+    out.push(cur);
+    return out.map(x => x.trim());
+}
+const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+function toISO(d) {
+    d = String(d || "").trim();
+    let m = d.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    m = d.match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+    m = d.match(/^(\d{4})(\d{2})(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    return null;
+}
+/** "1.234,56" | "-12.34" | "R$ 12,00" -> centavos (com sinal) */
+function cents(v) {
+    let s = String(v || "").replace(/[R$\s]/g, ""); if (!s) return NaN;
+    const neg = /^-|^\(.*\)$/.test(s); s = s.replace(/[-()]/g, "");
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    const n = Number(s); if (!Number.isFinite(n)) return NaN;
+    const c = Math.round(n * 100); return neg ? -c : c;
+}
+const RULES = [
+    ["Transporte", /uber|\b99\b|99app|99 pop|cabify|posto|combust|shell|ipiranga|petrobras|estaciona|metro|onibus|bilhete unico|sem parar|veloe/],
+    ["Alimentação", /ifood|rappi|restaurante|lanchonete|padaria|mercado|supermerc|atacad|assai|carrefour|hortifruti|acougue|burger|pizza|cafe|bar /],
+    ["Saúde", /farmac|drogaria|droga|raia|pague menos|hospital|clinica|laborat|unimed|hapvida|amil|dentist|odonto/],
+    ["Lazer", /netflix|spotify|disney|prime video|hbo|max\.com|youtube|cinema|ingresso|steam|playstation|xbox|deezer/],
+    ["Educação", /escola|faculdade|curso|udemy|alura|livraria|colegio|universidade/],
+    ["Contas", /energia|enel|cemig|copel|light|sabesp|agua|saneamento|vivo|claro|\btim\b|oi |internet|net servicos|aluguel|condominio|iptu|ipva|seguro/],
+    ["Compras", /amazon|mercado ?livre|mercadolivre|shopee|shein|magalu|magazine|americanas|aliexpress|renner|riachuelo|c&a|centauro|netshoes/]
+];
+function guessCategory(desc, type) {
+    const d = norm(desc);
+    if (type === "receita") return /salario|folha|pagto sal/.test(d) ? "Salário" : "Outros";
+    for (const [cat, re] of RULES) if (re.test(d)) return cat;
+    return "Outros";
+}
+function parseOFX(text) {
+    const items = [];
+    const blocks = text.split(/<STMTTRN>/i).slice(1);
+    const tag = (b, t) => { const m = b.match(new RegExp("<" + t + ">([^<\\r\\n]*)", "i")); return m ? m[1].trim() : ""; };
+    const isCard = /<CCSTMTRS>|<CREDITCARDMSGSRSV1>/i.test(text);
+    for (const b of blocks) {
+        const date = toISO(tag(b, "DTPOSTED")); const c = cents(tag(b, "TRNAMT"));
+        if (!date || !Number.isFinite(c) || c === 0) continue;
+        const desc = tag(b, "MEMO") || tag(b, "NAME") || "Lançamento";
+        items.push({ date, cents: c, description: desc, externalId: tag(b, "FITID") || null });
+    }
+    return { kind: isCard ? "card" : "account", source: "ofx", items };
+}
+function parseStatement(text, fileName = "") {
+    text = String(text || "").replace(/^\uFEFF/, "");
+    if (/<OFX>|OFXHEADER|<STMTTRN>/i.test(text)) return parseOFX(text);
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    if (!lines.length) throw new Error("O arquivo está vazio.");
+    const sep = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
+    const head = splitCsvLine(lines[0], sep).map(norm);
+    const idx = names => head.findIndex(h => names.includes(h));
+    const iDate = idx(["data", "date", "data lancamento", "data de lancamento"]);
+    const iVal = idx(["valor", "amount", "valor (r$)", "value"]);
+    const iDesc = idx(["descricao", "title", "historico", "description", "lancamento"]);
+    const iId = idx(["identificador", "id"]);
+    if (iDate < 0 || iVal < 0) throw new Error("Não reconheci as colunas de data e valor deste arquivo. Envie o CSV ou OFX exportado pelo banco.");
+    // Cartão Nubank: colunas em inglês (date,title,amount), compras positivas. Conta: Data,Valor,Identificador,Descrição (saídas negativas).
+    const isCard = head.includes("title") && head.includes("amount");
+    const items = [];
+    for (const line of lines.slice(1)) {
+        const col = splitCsvLine(line, sep);
+        const date = toISO(col[iDate]); let c = cents(col[iVal]);
+        if (!date || !Number.isFinite(c) || c === 0) continue;
+        if (isCard) c = -c; // no cartão, positivo = compra (saída)
+        items.push({ date, cents: c, description: (iDesc >= 0 ? col[iDesc] : "") || "Lançamento", externalId: iId >= 0 ? (col[iId] || null) : null });
+    }
+    return { kind: isCard ? "card" : "account", source: isCard ? "nubank-card-csv" : "csv", items };
+}
+
+},
+"modules/statement/ui.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — importar extrato do banco com prévia, categorias sugeridas e proteção contra duplicidade.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initStatementImport = initStatementImport;
+exports.planImport = planImport;
+const parse = require("./parse.js");
+const sheet = require("../ui/sheet.js");
+const format = require("../cards/format.js");
+const money = require("../../core/money.js");
+const tx = require("../../transactions.js");
+const cardsStore = require("../../cards.js");
+const toast = require("../../utils/toast.js");
+const esc = format.esc;
+let options = { onChange: () => { } };
+const keyOf = (date, cents, desc) => `${date}|${Math.abs(cents)}|${String(desc || "").toLowerCase().replace(/\s+/g, " ").trim()}`;
+/** Monta a lista do que seria importado (puro: recebe as transações atuais). */
+function planImport(parsed, existing, cardId = null) {
+    const ext = new Set(), loose = new Set();
+    for (const t of existing) {
+        if (t.importId) ext.add(String(t.importId));
+        loose.add(keyOf(t.date, Math.round(Number(t.amount) * 100), t.description));
+    }
+    return parsed.items.map((it, i) => {
+        const isCard = parsed.kind === "card";
+        const type = it.cents < 0 ? "despesa" : "receita";
+        const importId = it.externalId ? `${parsed.source}:${it.externalId}` : null;
+        const dup = (importId && ext.has(importId)) || loose.has(keyOf(it.date, it.cents, it.description));
+        const d = String(it.description || "");
+        // pagamento da fatura (na conta) ou pagamento recebido/estorno (no cartão) duplicariam valores: desmarcados por padrão
+        const transfer = isCard ? type === "receita" : /pagamento de fatura|pagamento fatura|fatura nubank/i.test(d);
+        return { i, date: it.date, cents: Math.abs(it.cents), type, description: d, importId, dup, transfer,
+            category: parse.guessCategory(d, type), checked: !dup && !transfer, card: isCard, cardId };
+    });
+}
+function toTx(row, n) {
+    const base = { id: Date.now() * 1000 + n, type: row.type, category: row.category, description: row.description, amount: money.fromCents(row.cents), date: row.date,
+        installment: false, installmentNumber: null, installmentTotal: null, installmentGroupId: null, importId: row.importId || undefined, imported: true };
+    if (row.card) return { ...base, paymentMethod: "credito", creditCardId: row.cardId, paid: false };
+    return { ...base, paymentMethod: "pix", creditCardId: null, paid: true };
+}
+function openPreview(parsed, fileName) {
+    const isCard = parsed.kind === "card";
+    const cards = cardsStore.getCards();
+    if (isCard && !cards.length) {
+        toast.showToast("Este é um extrato de cartão. Cadastre o cartão em Cartões e importe de novo.", "warning");
+        return;
+    }
+    let cardId = isCard ? cards[0].id : null;
+    let rows = planImport(parsed, tx.getTransactions(), cardId);
+    if (!rows.length) { toast.showToast("Nenhum lançamento encontrado no arquivo.", "warning"); return; }
+    const cardPick = isCard ? `<label class="fc-st-card">Cartão <select data-st="card">${cards.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></label>` : "";
+    const list = () => rows.map(r => `<li class="fc-st-row${r.dup ? " is-dup" : ""}"><label>
+        <input type="checkbox" data-st-i="${r.i}"${r.checked ? " checked" : ""}>
+        <span class="fc-st-main"><strong>${esc(r.description)}</strong><small>${format.shortDate ? format.shortDate(r.date, true) : esc(r.date)} · ${esc(r.category)}${r.dup ? " · já importado" : r.transfer ? (isCard ? " · pagamento/estorno" : " · pagamento de fatura") : ""}</small></span>
+        <b class="${r.type === "receita" ? "pos" : "neg"}">${r.type === "receita" ? "+" : "−"} ${money.formatBRL(r.cents)}</b></label></li>`).join("");
+    const summary = () => { const sel = rows.filter(r => r.checked); return `${sel.length} de ${rows.length} selecionados`; };
+    const body = `<p class="fc-st-note">${esc(fileName)} · ${isCard ? "fatura do cartão" : "extrato da conta"}. Desmarcamos os repetidos e ${isCard ? "pagamentos/estornos" : "pagamentos de fatura"} para não contar duas vezes. Confira antes de importar.</p>${cardPick}<p class="fc-st-sum" data-st="sum">${summary()}</p><ul class="fc-st-list">${list()}</ul>`;
+    const sh = sheet.openSheet({ title: "Importar extrato", body, foot: `<button type="button" class="fc-qa-save" data-st="go">Importar selecionados</button>` });
+    sh.body.addEventListener("change", e => {
+        const i = e.target.getAttribute && e.target.getAttribute("data-st-i");
+        if (i !== null && i !== undefined) { rows[Number(i)].checked = e.target.checked; }
+        if (e.target.getAttribute && e.target.getAttribute("data-st") === "card") {
+            const picked = cards.find(c => String(c.id) === e.target.value); cardId = picked ? picked.id : e.target.value; rows.forEach(r => r.cardId = cardId);
+        }
+        sh.body.querySelector('[data-st="sum"]').textContent = summary();
+    });
+    sh.foot.addEventListener("click", e => {
+        if (!(e.target.closest && e.target.closest('[data-st="go"]'))) return;
+        const sel = rows.filter(r => r.checked);
+        if (!sel.length) { toast.showToast("Nenhum lançamento selecionado.", "warning"); return; }
+        try { tx.addTransactions(sel.map((r, n) => toTx(r, n))); }
+        catch (err) { toast.showToast("Não foi possível importar: " + esc((err && err.message) || "erro"), "error"); return; }
+        sh.close();
+        toast.showToast(`${sel.length} lançamentos importados.`, "success");
+        options.onChange();
+    });
+}
+function pickFile() {
+    const input = document.createElement("input");
+    input.type = "file"; input.accept = ".csv,.ofx,.txt,text/csv,application/x-ofx";
+    input.addEventListener("change", () => {
+        const f = input.files && input.files[0]; if (!f) return;
+        if (f.size > 5 * 1024 * 1024) { toast.showToast("Arquivo grande demais (máx. 5 MB).", "error"); return; }
+        const r = new FileReader();
+        r.onload = () => {
+            let text = String(r.result || "");
+            try {
+                if (/\uFFFD/.test(text)) { /* OFX antigos vêm em Latin-1 */ }
+                const parsed = parse.parseStatement(text, f.name);
+                openPreview(parsed, f.name);
+            } catch (err) { toast.showToast(esc((err && err.message) || "Arquivo não reconhecido."), "error"); }
+        };
+        r.onerror = () => toast.showToast("Não foi possível ler o arquivo.", "error");
+        r.readAsText(f, /\.ofx$/i.test(f.name) ? "ISO-8859-1" : "UTF-8");
+    });
+    input.click();
+}
+function initStatementImport(opts = {}) {
+    options = { ...options, ...opts };
+    document.querySelectorAll('[data-fc-tool="statement"]').forEach(b => b.addEventListener("click", pickFile));
+}
+
+},
+"modules/quickadd/ui.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — lançamento rápido: valor, categoria e pronto (2 toques). Crédito/parcelas usam o formulário completo.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.openQuickAdd = openQuickAdd;
+exports.parseAmountCents = parseAmountCents;
+const sheet = require("../ui/sheet.js");
+const format = require("../cards/format.js");
+const money = require("../../core/money.js");
+const dates = require("../../core/dates.js");
+const tx = require("../../transactions.js");
+const toast = require("../../utils/toast.js");
+const esc = format.esc;
+const METHODS = [["pix", "Pix"], ["debito", "Débito"], ["dinheiro", "Dinheiro"]];
+function parseAmountCents(v) {
+    const c = money.toCents(String(v || "").replace(/[^\d.,-]/g, ""));
+    return Number.isFinite(c) ? c : 0;
+}
+function yesterdayISO() {
+    const d = new Date(); d.setDate(d.getDate() - 1);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function chips(name, list, checked) {
+    return list.map(([v, l]) => `<label class="fc-chip"><input type="radio" name="${name}" value="${esc(v)}"${v === checked ? " checked" : ""}><span>${esc(l)}</span></label>`).join("");
+}
+function openQuickAdd({ categories, onSaved = () => { }, openFull = null } = {}) {
+    let type = "despesa";
+    const body = `
+      <form class="fc-qa" novalidate>
+        <div class="fc-qa-type" role="radiogroup" aria-label="Tipo">${chips("qa-type", [["despesa", "Gastei"], ["receita", "Recebi"]], "despesa")}</div>
+        <label class="fc-qa-amount"><span>Valor</span><input name="amount" type="text" inputmode="decimal" autocomplete="off" placeholder="0,00" required></label>
+        <div class="fc-qa-group"><span class="fc-qa-label">Categoria</span><div class="fc-qa-chips" data-qa="cats"></div></div>
+        <div class="fc-qa-group" data-qa="methods-wrap"><span class="fc-qa-label">Como pagou</span><div class="fc-qa-chips">${chips("qa-method", METHODS, "pix")}</div></div>
+        <div class="fc-qa-group"><span class="fc-qa-label">Quando</span><div class="fc-qa-chips">${chips("qa-when", [["hoje", "Hoje"], ["ontem", "Ontem"]], "hoje")}</div></div>
+        <label class="fc-qa-desc"><span>Descrição (opcional)</span><input name="description" type="text" maxlength="80" autocomplete="off"></label>
+        <p class="fc-qa-error" role="alert" hidden></p>
+      </form>`;
+    const foot = `<button type="button" class="fc-qa-save" data-qa="save">Salvar</button>${openFull ? `<button type="button" class="fc-qa-more" data-qa="full">Cartão de crédito, parcelas ou outra data</button>` : ""}`;
+    const sh = sheet.openSheet({ title: "Lançamento rápido", body, foot });
+    const form = sh.body.querySelector("form");
+    const catsEl = sh.body.querySelector('[data-qa="cats"]');
+    const methodsWrap = sh.body.querySelector('[data-qa="methods-wrap"]');
+    const err = sh.body.querySelector(".fc-qa-error");
+    function renderCats() {
+        const list = (categories && categories[type]) || ["Outros"];
+        catsEl.innerHTML = chips("qa-cat", list.map(c => [c, c]), list[0]);
+        methodsWrap.hidden = type !== "despesa";
+    }
+    renderCats();
+    form.addEventListener("change", e => {
+        if (e.target.name === "qa-type") { type = e.target.value; renderCats(); }
+    });
+    function save() {
+        const cents = parseAmountCents(form.amount.value);
+        if (!(cents > 0)) { err.textContent = "Digite um valor maior que zero."; err.hidden = false; form.amount.focus(); return; }
+        const pick = n => { const el = form.querySelector(`input[name="${n}"]:checked`); return el ? el.value : ""; };
+        const category = pick("qa-cat") || "Outros";
+        const date = pick("qa-when") === "ontem" ? yesterdayISO() : dates.todayISO();
+        const description = form.description.value.trim() || category;
+        try {
+            tx.addTransaction({
+                id: Date.now(), type, category, description, amount: money.fromCents(cents), date,
+                installment: false, installmentNumber: null, installmentTotal: null, installmentGroupId: null,
+                paymentMethod: type === "despesa" ? (pick("qa-method") || "pix") : "pix", creditCardId: null, paid: true
+            });
+        } catch (e) {
+            err.textContent = (e && e.message) || "Não foi possível salvar."; err.hidden = false; return;
+        }
+        sh.close();
+        toast.showToast(`${type === "receita" ? "Receita" : "Gasto"} de ${money.formatBRL(cents)} salvo.`, "success");
+        onSaved();
+    }
+    form.addEventListener("submit", e => { e.preventDefault(); save(); });
+    sh.foot.addEventListener("click", e => {
+        const a = e.target.closest && e.target.closest("[data-qa]");
+        if (!a) return;
+        if (a.getAttribute("data-qa") === "save") save();
+        if (a.getAttribute("data-qa") === "full") { sh.close(); openFull(); }
+    });
+    return sh;
+}
+
+},
+"modules/safety/ui.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — proteção dos dados: armazenamento persistente, lembrete e envio de backup.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initSafety = initSafety;
+exports.refreshSafety = refreshSafety;
+const backup = require("../../backup.js");
+const toast = require("../../utils/toast.js");
+const REMIND_DAYS = 7;
+const SNOOZE_KEY = "fincontrol_backup_snooze";
+let options = { go: () => { } };
+function daysSince(iso) {
+    if (!iso) return null;
+    return Math.floor((Date.now() - Date.parse(iso)) / 86400000);
+}
+function hasData() {
+    try {
+        const t = JSON.parse(localStorage.getItem("fincontrol_transactions") || "[]");
+        return Array.isArray(t) && t.length > 0;
+    } catch (_) { return false; }
+}
+function ago(days) {
+    if (days === null) return "nunca";
+    if (days <= 0) return "hoje";
+    if (days === 1) return "ontem";
+    return `há ${days} dias`;
+}
+function canShareFiles() {
+    try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["{}"], "t.json", { type: "application/json" })] })); }
+    catch (_) { return false; }
+}
+async function doShare() {
+    try {
+        const r = await backup.shareBackup();
+        if (!r) { backup.exportData(); toast.showToast("Backup baixado no aparelho.", "success"); }
+        else toast.showToast("Backup enviado.", "success");
+    } catch (e) {
+        if (e && e.name === "AbortError") return; // usuário cancelou o compartilhar
+        console.error("[FinControl] falha ao enviar backup:", e);
+        toast.showToast("Não foi possível enviar o backup. Tente \"Exportar dados\".", "error");
+    }
+    refreshSafety();
+}
+function refreshSafety() {
+    const last = backup.lastBackupAt();
+    const days = daysSince(last);
+    const status = document.getElementById("fc-backup-status");
+    if (status) status.textContent = `Último backup: ${ago(days)}.`;
+    const slot = document.getElementById("fc-backup-banner-slot");
+    if (!slot) return;
+    let snoozed = false;
+    try { const s = localStorage.getItem(SNOOZE_KEY); snoozed = !!s && Date.now() - Date.parse(s) < 86400000 * 3; } catch (_) { }
+    const need = hasData() && !snoozed && (days === null || days >= REMIND_DAYS);
+    if (!need) { slot.innerHTML = ""; return; }
+    slot.innerHTML = `<div class="fc-backup-banner" role="status"><p>${days === null ? "Você ainda não fez nenhum backup." : `Seu último backup foi ${ago(days)}.`} Se o celular for trocado ou o navegador limpo, os dados se perdem.</p><button type="button" data-act="backup">Fazer backup</button><button type="button" class="ghost" data-act="later">Depois</button></div>`;
+}
+async function requestPersist() {
+    const el = document.getElementById("fc-persist-status");
+    if (!navigator.storage || !navigator.storage.persist) {
+        if (el) el.textContent = "Este navegador não permite proteger o armazenamento. Faça backups com frequência.";
+        return;
+    }
+    try {
+        let ok = await navigator.storage.persisted();
+        if (!ok) ok = await navigator.storage.persist();
+        if (el) el.textContent = ok
+            ? "Armazenamento protegido: o navegador não apaga seus dados sozinho para liberar espaço."
+            : "O navegador ainda não protegeu o armazenamento. Instalar o app na tela inicial ajuda; enquanto isso, faça backups.";
+    } catch (_) { }
+}
+function initSafety(opts = {}) {
+    options = { ...options, ...opts };
+    const share = document.getElementById("share-backup-button");
+    if (share) {
+        share.hidden = !canShareFiles();
+        share.addEventListener("click", doShare);
+    }
+    const slot = document.getElementById("fc-backup-banner-slot");
+    if (slot) slot.addEventListener("click", ev => {
+        const act = ev.target && ev.target.getAttribute && ev.target.getAttribute("data-act");
+        if (act === "backup") doShare();
+        if (act === "later") { try { localStorage.setItem(SNOOZE_KEY, new Date().toISOString()); } catch (_) { } refreshSafety(); }
+    });
+    window.addEventListener("fincontrol:backup-done", refreshSafety);
+    requestPersist();
+    refreshSafety();
+}
+
+},
 "modules/onboarding/ui.js":function(exports,require,module){"use strict";
 // FinControl 3.6 — primeiro acesso: nome e configuração mínima, sempre dispensável.
 Object.defineProperty(exports, "__esModule", { value: true });
@@ -10056,6 +10688,10 @@ const service = require("../recurring/service.js");
 const format = require("../cards/format.js");
 const modal = require("../../utils/modal.js");
 const toast = require("../../utils/toast.js");
+const txStore = require("../../transactions.js");
+const quickAdd = require("../quickadd/ui.js");
+const moneyMod = require("../../core/money.js");
+const datesMod = require("../../core/dates.js");
 const esc = format.esc;
 let options = { onChange: () => { }, getProfileName: () => "", setProfileName: () => false, openSalaryForm: null, openExpenseForm: null };
 let wired = false;
@@ -10102,14 +10738,21 @@ function showWelcome() {
             <h2>Bem-vindo ao FinControl</h2>
             <button type="button" class="fc-welcome-close" data-ob="close" aria-label="Fechar">×</button>
         </div>
-        <p>Você não precisa cadastrar todo o histórico. Comece pelo básico e adicione outras despesas conforme elas acontecerem.</p>
+        <p>Três passos rápidos e o app já mostra quanto você pode gastar por dia. Tudo é opcional.</p>
+        <p class="fc-ob-step"><b>1.</b> Quanto você tem na conta hoje?</p>
         <div class="name-row">
-            <input id="fc-welcome-name" type="text" maxlength="32" autocomplete="name" placeholder="Como quer ser chamado? (opcional)">
-            <button type="button" class="fc-action-btn small" data-ob="name-save">Salvar</button>
+            <input id="fc-welcome-balance" type="text" inputmode="decimal" autocomplete="off" placeholder="Ex.: 1.250,00" aria-label="Saldo atual na conta">
+            <button type="button" class="fc-action-btn small" data-ob="balance-save">Salvar</button>
         </div>
+        <p class="fc-ob-step"><b>2.</b> Seu salário e <b>3.</b> suas contas fixas</p>
         <div class="fc-welcome-actions">
             <button type="button" class="fc-action-btn" data-ob="salary">Cadastrar salário</button>
             <button type="button" class="fc-action-btn" data-ob="expense">Adicionar despesa fixa</button>
+        </div>
+        <p class="fc-ob-step">Seu nome (opcional)</p>
+        <div class="name-row">
+            <input id="fc-welcome-name" type="text" maxlength="32" autocomplete="name" placeholder="Como quer ser chamado?">
+            <button type="button" class="fc-action-btn small" data-ob="name-save">Salvar</button>
         </div>
         <p class="fc-note" style="margin-top:10px">Cada etapa é opcional. O reconhecimento de comprovantes e os seus dados ficam neste aparelho.</p>
         <button type="button" class="fc-welcome-skip" data-ob="close">Agora não</button>`;
@@ -10121,6 +10764,19 @@ function showWelcome() {
         const act = btn.getAttribute("data-ob");
         if (act === "close") {
             panel.remove();
+            return;
+        }
+        if (act === "balance-save") {
+            const input = panel.querySelector("#fc-welcome-balance");
+            const cents = quickAdd.parseAmountCents(input.value);
+            if (!(cents > 0)) { toast.showToast("Digite o valor que você tem na conta hoje.", "warning"); input.focus(); return; }
+            try {
+                txStore.addTransaction({ id: Date.now(), type: "receita", category: "Outros", description: "Saldo inicial", amount: moneyMod.fromCents(cents), date: datesMod.todayISO(),
+                    installment: false, installmentNumber: null, installmentTotal: null, installmentGroupId: null, paymentMethod: "pix", creditCardId: null, paid: true });
+                btn.disabled = true; btn.textContent = "Salvo ✓"; input.disabled = true;
+                toast.showToast(`Saldo inicial de ${moneyMod.formatBRL(cents)} salvo.`, "success");
+                options.onChange();
+            } catch (e) { toast.showToast("Não foi possível salvar o saldo.", "error"); }
             return;
         }
         if (act === "name-save") {
@@ -10146,7 +10802,7 @@ function showWelcome() {
         }
     });
     setTimeout(() => {
-        const input = panel.querySelector("#fc-welcome-name");
+        const input = panel.querySelector("#fc-welcome-balance");
         if (input)
             input.focus();
     }, 250);
@@ -10618,6 +11274,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.renderPlanning = renderPlanning;
 exports.setPlanningMonth = setPlanningMonth;
 exports.longMonth = longMonth;
+exports.readReserved = readReserved;
 const engine = require("./engine.js");
 const transactions_js_1 = require("../../transactions.js");
 const cards_js_1 = require("../../cards.js");
@@ -10884,6 +11541,21 @@ function renderHome() {
         rs.className = result < 0 ? "neg" : "pos";
     // próximos vencimentos (até 3; vencidas primeiro, depois por data)
     const p = engine.planningFor({ txs, cards: (0, cards_js_1.getCards)(), today, month, reservedCents: 0 });
+    // "Quanto posso gastar": projeção do fim do mês (saldo − reservas em metas + a receber − contas/faturas) ÷ dias restantes.
+    try {
+        const reserved = typeof planningUi.readReserved === "function" ? planningUi.readReserved() : 0;
+        const pf = engine.planningFor({ txs, cards: (0, cards_js_1.getCards)(), today, month, reservedCents: reserved });
+        const daysLeft = Math.max(1, (0, dates_js_1.daysInMonth)(month) - Number(today.slice(8, 10)) + 1);
+        const free = pf.projectedCents;
+        const perDay = free > 0 ? Math.floor(free / daysLeft) : 0;
+        const box = document.querySelector(".fc-free");
+        if (box) box.classList.toggle("is-neg", free < 0);
+        set("fc-free-day", free < 0 ? brl(0) : brl(perDay));
+        set("fc-free-note", free < 0
+            ? `Faltam ${brl(-free)} para cobrir as contas e faturas deste mês.`
+            : `${brl(free)} livres até o fim do mês (${daysLeft} ${daysLeft === 1 ? "dia" : "dias"}), já descontando contas, faturas e metas.`);
+    }
+    catch (e) { console.error("[FinControl] quanto posso gastar:", e); }
     const due = [...p.openBills.map(b => ({ ...b, kind: "bill", cents: b.amountCents })), ...p.openInvoices.map(i => ({ ...i, kind: "invoice", cents: i.openCents }))]
         .sort((a, b) => (a.dueDate < b.dueDate ? -1 : a.dueDate > b.dueDate ? 1 : 0)).slice(0, 3);
     set("home-due-list", due.length ? due.map(x => dueRow(x, today)).join("") : `<li class="home-empty">Nenhuma conta ou fatura pendente.</li>`);

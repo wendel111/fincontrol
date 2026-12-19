@@ -5,7 +5,7 @@
 //  - A cada publicação, aumente VERSION aqui E o <meta name="fincontrol-build"> no index.html.
 // IMPORTANTE: este arquivo NUNCA toca em localStorage (os dados financeiros ficam fora do cache) e só apaga
 // caches antigos do próprio FinControl (prefixo abaixo).
-const VERSION = "3.7.1";
+const VERSION = "4.0.0";
 const CACHE_PREFIX = "fincontrol-pwa-";
 const CACHE_NAME = CACHE_PREFIX + VERSION;
 const NETWORK_TIMEOUT_MS = 4000;
@@ -18,7 +18,8 @@ const APP_SHELL = [
   "./icons/icon-192.png",
   "./icons/icon-512.png",
   "./icons/icon-maskable-512.png",
-  "./icons/apple-touch-icon.png"
+  "./icons/apple-touch-icon.png",
+  "./vendor/chartjs/chart.umd.min.js"
 ];
 
 self.addEventListener("install", (event) => {
