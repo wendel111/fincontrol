@@ -2702,6 +2702,15 @@ input,select,textarea{border-radius:14px}
 .fc-qa-error{margin:0;color:var(--danger);font-size:13px}
 .fc-qa-save{width:100%;min-height:48px;font-size:16px;background:var(--primary);color:var(--on-primary,#06110a);border:0;font-weight:700;border-radius:14px}
 .fc-qa-more{width:100%;margin-top:8px;background:transparent;border:1px solid var(--border);color:var(--text-primary)}
+
+.fc-st-note,.fc-st-sum{margin:0 0 10px;font-size:13px;color:var(--text-secondary)}
+.fc-st-card{display:grid;gap:6px;margin:0 0 10px;font-size:13px;color:var(--text-secondary)}
+.fc-st-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.fc-st-row label{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--surface-muted);cursor:pointer}
+.fc-st-row.is-dup{opacity:.55}
+.fc-st-main{display:grid;min-width:0}.fc-st-main strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.fc-st-main small{font-size:12px;color:var(--text-secondary)}
+.fc-st-row b{font-size:14px;white-space:nowrap}.fc-st-row b.neg{color:var(--danger)}.fc-st-row b.pos{color:var(--success)}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -3001,12 +3010,16 @@ input,select,textarea{border-radius:14px}
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>
                     Ler comprovante
                 </button>
+                <button type="button" class="fc-action-btn" data-fc-tool="statement">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="M9 14l3 3 3-3"/></svg>
+                    Importar extrato
+                </button>
                 <button type="button" class="fc-action-btn" data-fc-tool="batch">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/><path d="M18 16v6"/><path d="M15 19h6"/></svg>
                     Várias despesas
                 </button>
             </div>
-            <p class="fc-tools-note">O comprovante é lido neste aparelho. Nada é enviado para servidores.</p>
+            <p class="fc-tools-note">Comprovantes e extratos (CSV/OFX do Nubank e outros bancos) são lidos neste aparelho.</p>
 
             <section class="form-section fc-tx-form" aria-labelledby="new-transaction-title">
                 <h2 id="new-transaction-title"><button type="button" class="fc-form-toggle" aria-expanded="false" aria-controls="transaction-form"><span>Nova transação</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button></h2>
@@ -3373,6 +3386,7 @@ const onboardingUi = require("./modules/onboarding/ui.js");
 const receiptUi = require("./modules/receipt/ui.js");
 const safetyUi = require("./modules/safety/ui.js");
 const quickAdd = require("./modules/quickadd/ui.js");
+const statementUi = require("./modules/statement/ui.js");
 let editingId = null;
 const categories = {
     receita: [
@@ -3581,6 +3595,7 @@ safeInit("cartões", () => (0, ui_js_1.initCardsModule)({ onChange: renderApp })
 safeInit("metas", () => (0, ui_js_2.initGoalsModule)({ onChange: renderApp }));
 safeInit("recorrências", () => recurringUi.initRecurring({ onChange: renderApp, categories }));
 safeInit("comprovantes", () => receiptUi.initReceipt({ onApply: applyTransactionDraft }));
+safeInit("importação de extrato", () => statementUi.initStatementImport({ onChange: renderApp }));
 safeInit("proteção dos dados", () => safetyUi.initSafety({ go: section => { const b = document.querySelector(`.app-nav .nav-btn[data-section="${section}"]`); if (b) b.click(); else if (typeof activateSection === "function") activateSection(section); } }));
 safeInit("primeiro acesso", () => onboardingUi.initOnboarding({
     onChange: renderApp,
@@ -10129,6 +10144,198 @@ function openBatch() {
 }
 },
 
+"modules/statement/parse.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — leitura de extratos (puro, sem DOM). Suporta CSV da conta e do cartão Nubank, OFX e CSV genérico.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.parseStatement = parseStatement;
+exports.guessCategory = guessCategory;
+exports.splitCsvLine = splitCsvLine;
+function splitCsvLine(line, sep) {
+    const out = []; let cur = "", q = false;
+    for (let i = 0; i < line.length; i++) {
+        const c = line[i];
+        if (q) { if (c === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+        else if (c === '"') q = true;
+        else if (c === sep) { out.push(cur); cur = ""; }
+        else cur += c;
+    }
+    out.push(cur);
+    return out.map(x => x.trim());
+}
+const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+function toISO(d) {
+    d = String(d || "").trim();
+    let m = d.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    m = d.match(/^(\d{2})\/(\d{2})\/(\d{4})$/); if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+    m = d.match(/^(\d{4})(\d{2})(\d{2})/); if (m) return `${m[1]}-${m[2]}-${m[3]}`;
+    return null;
+}
+/** "1.234,56" | "-12.34" | "R$ 12,00" -> centavos (com sinal) */
+function cents(v) {
+    let s = String(v || "").replace(/[R$\s]/g, ""); if (!s) return NaN;
+    const neg = /^-|^\(.*\)$/.test(s); s = s.replace(/[-()]/g, "");
+    if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+    const n = Number(s); if (!Number.isFinite(n)) return NaN;
+    const c = Math.round(n * 100); return neg ? -c : c;
+}
+const RULES = [
+    ["Transporte", /uber|\b99\b|99app|99 pop|cabify|posto|combust|shell|ipiranga|petrobras|estaciona|metro|onibus|bilhete unico|sem parar|veloe/],
+    ["Alimentação", /ifood|rappi|restaurante|lanchonete|padaria|mercado|supermerc|atacad|assai|carrefour|hortifruti|acougue|burger|pizza|cafe|bar /],
+    ["Saúde", /farmac|drogaria|droga|raia|pague menos|hospital|clinica|laborat|unimed|hapvida|amil|dentist|odonto/],
+    ["Lazer", /netflix|spotify|disney|prime video|hbo|max\.com|youtube|cinema|ingresso|steam|playstation|xbox|deezer/],
+    ["Educação", /escola|faculdade|curso|udemy|alura|livraria|colegio|universidade/],
+    ["Contas", /energia|enel|cemig|copel|light|sabesp|agua|saneamento|vivo|claro|\btim\b|oi |internet|net servicos|aluguel|condominio|iptu|ipva|seguro/],
+    ["Compras", /amazon|mercado ?livre|mercadolivre|shopee|shein|magalu|magazine|americanas|aliexpress|renner|riachuelo|c&a|centauro|netshoes/]
+];
+function guessCategory(desc, type) {
+    const d = norm(desc);
+    if (type === "receita") return /salario|folha|pagto sal/.test(d) ? "Salário" : "Outros";
+    for (const [cat, re] of RULES) if (re.test(d)) return cat;
+    return "Outros";
+}
+function parseOFX(text) {
+    const items = [];
+    const blocks = text.split(/<STMTTRN>/i).slice(1);
+    const tag = (b, t) => { const m = b.match(new RegExp("<" + t + ">([^<\\r\\n]*)", "i")); return m ? m[1].trim() : ""; };
+    const isCard = /<CCSTMTRS>|<CREDITCARDMSGSRSV1>/i.test(text);
+    for (const b of blocks) {
+        const date = toISO(tag(b, "DTPOSTED")); const c = cents(tag(b, "TRNAMT"));
+        if (!date || !Number.isFinite(c) || c === 0) continue;
+        const desc = tag(b, "MEMO") || tag(b, "NAME") || "Lançamento";
+        items.push({ date, cents: c, description: desc, externalId: tag(b, "FITID") || null });
+    }
+    return { kind: isCard ? "card" : "account", source: "ofx", items };
+}
+function parseStatement(text, fileName = "") {
+    text = String(text || "").replace(/^\uFEFF/, "");
+    if (/<OFX>|OFXHEADER|<STMTTRN>/i.test(text)) return parseOFX(text);
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    if (!lines.length) throw new Error("O arquivo está vazio.");
+    const sep = (lines[0].split(";").length > lines[0].split(",").length) ? ";" : ",";
+    const head = splitCsvLine(lines[0], sep).map(norm);
+    const idx = names => head.findIndex(h => names.includes(h));
+    const iDate = idx(["data", "date", "data lancamento", "data de lancamento"]);
+    const iVal = idx(["valor", "amount", "valor (r$)", "value"]);
+    const iDesc = idx(["descricao", "title", "historico", "description", "lancamento"]);
+    const iId = idx(["identificador", "id"]);
+    if (iDate < 0 || iVal < 0) throw new Error("Não reconheci as colunas de data e valor deste arquivo. Envie o CSV ou OFX exportado pelo banco.");
+    // Cartão Nubank: colunas em inglês (date,title,amount), compras positivas. Conta: Data,Valor,Identificador,Descrição (saídas negativas).
+    const isCard = head.includes("title") && head.includes("amount");
+    const items = [];
+    for (const line of lines.slice(1)) {
+        const col = splitCsvLine(line, sep);
+        const date = toISO(col[iDate]); let c = cents(col[iVal]);
+        if (!date || !Number.isFinite(c) || c === 0) continue;
+        if (isCard) c = -c; // no cartão, positivo = compra (saída)
+        items.push({ date, cents: c, description: (iDesc >= 0 ? col[iDesc] : "") || "Lançamento", externalId: iId >= 0 ? (col[iId] || null) : null });
+    }
+    return { kind: isCard ? "card" : "account", source: isCard ? "nubank-card-csv" : "csv", items };
+}
+
+},
+"modules/statement/ui.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — importar extrato do banco com prévia, categorias sugeridas e proteção contra duplicidade.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initStatementImport = initStatementImport;
+exports.planImport = planImport;
+const parse = require("./parse.js");
+const sheet = require("../ui/sheet.js");
+const format = require("../cards/format.js");
+const money = require("../../core/money.js");
+const tx = require("../../transactions.js");
+const cardsStore = require("../../cards.js");
+const toast = require("../../utils/toast.js");
+const esc = format.esc;
+let options = { onChange: () => { } };
+const keyOf = (date, cents, desc) => `${date}|${Math.abs(cents)}|${String(desc || "").toLowerCase().replace(/\s+/g, " ").trim()}`;
+/** Monta a lista do que seria importado (puro: recebe as transações atuais). */
+function planImport(parsed, existing, cardId = null) {
+    const ext = new Set(), loose = new Set();
+    for (const t of existing) {
+        if (t.importId) ext.add(String(t.importId));
+        loose.add(keyOf(t.date, Math.round(Number(t.amount) * 100), t.description));
+    }
+    return parsed.items.map((it, i) => {
+        const isCard = parsed.kind === "card";
+        const type = it.cents < 0 ? "despesa" : "receita";
+        const importId = it.externalId ? `${parsed.source}:${it.externalId}` : null;
+        const dup = (importId && ext.has(importId)) || loose.has(keyOf(it.date, it.cents, it.description));
+        const d = String(it.description || "");
+        // pagamento da fatura (na conta) ou pagamento recebido/estorno (no cartão) duplicariam valores: desmarcados por padrão
+        const transfer = isCard ? type === "receita" : /pagamento de fatura|pagamento fatura|fatura nubank/i.test(d);
+        return { i, date: it.date, cents: Math.abs(it.cents), type, description: d, importId, dup, transfer,
+            category: parse.guessCategory(d, type), checked: !dup && !transfer, card: isCard, cardId };
+    });
+}
+function toTx(row, n) {
+    const base = { id: Date.now() * 1000 + n, type: row.type, category: row.category, description: row.description, amount: money.fromCents(row.cents), date: row.date,
+        installment: false, installmentNumber: null, installmentTotal: null, installmentGroupId: null, importId: row.importId || undefined, imported: true };
+    if (row.card) return { ...base, paymentMethod: "credito", creditCardId: row.cardId, paid: false };
+    return { ...base, paymentMethod: "pix", creditCardId: null, paid: true };
+}
+function openPreview(parsed, fileName) {
+    const isCard = parsed.kind === "card";
+    const cards = cardsStore.getCards();
+    if (isCard && !cards.length) {
+        toast.showToast("Este é um extrato de cartão. Cadastre o cartão em Cartões e importe de novo.", "warning");
+        return;
+    }
+    let cardId = isCard ? cards[0].id : null;
+    let rows = planImport(parsed, tx.getTransactions(), cardId);
+    if (!rows.length) { toast.showToast("Nenhum lançamento encontrado no arquivo.", "warning"); return; }
+    const cardPick = isCard ? `<label class="fc-st-card">Cartão <select data-st="card">${cards.map(c => `<option value="${esc(c.id)}">${esc(c.name)}</option>`).join("")}</select></label>` : "";
+    const list = () => rows.map(r => `<li class="fc-st-row${r.dup ? " is-dup" : ""}"><label>
+        <input type="checkbox" data-st-i="${r.i}"${r.checked ? " checked" : ""}>
+        <span class="fc-st-main"><strong>${esc(r.description)}</strong><small>${format.shortDate ? format.shortDate(r.date, true) : esc(r.date)} · ${esc(r.category)}${r.dup ? " · já importado" : r.transfer ? (isCard ? " · pagamento/estorno" : " · pagamento de fatura") : ""}</small></span>
+        <b class="${r.type === "receita" ? "pos" : "neg"}">${r.type === "receita" ? "+" : "−"} ${money.formatBRL(r.cents)}</b></label></li>`).join("");
+    const summary = () => { const sel = rows.filter(r => r.checked); return `${sel.length} de ${rows.length} selecionados`; };
+    const body = `<p class="fc-st-note">${esc(fileName)} · ${isCard ? "fatura do cartão" : "extrato da conta"}. Desmarcamos os repetidos e ${isCard ? "pagamentos/estornos" : "pagamentos de fatura"} para não contar duas vezes. Confira antes de importar.</p>${cardPick}<p class="fc-st-sum" data-st="sum">${summary()}</p><ul class="fc-st-list">${list()}</ul>`;
+    const sh = sheet.openSheet({ title: "Importar extrato", body, foot: `<button type="button" class="fc-qa-save" data-st="go">Importar selecionados</button>` });
+    sh.body.addEventListener("change", e => {
+        const i = e.target.getAttribute && e.target.getAttribute("data-st-i");
+        if (i !== null && i !== undefined) { rows[Number(i)].checked = e.target.checked; }
+        if (e.target.getAttribute && e.target.getAttribute("data-st") === "card") {
+            const picked = cards.find(c => String(c.id) === e.target.value); cardId = picked ? picked.id : e.target.value; rows.forEach(r => r.cardId = cardId);
+        }
+        sh.body.querySelector('[data-st="sum"]').textContent = summary();
+    });
+    sh.foot.addEventListener("click", e => {
+        if (!(e.target.closest && e.target.closest('[data-st="go"]'))) return;
+        const sel = rows.filter(r => r.checked);
+        if (!sel.length) { toast.showToast("Nenhum lançamento selecionado.", "warning"); return; }
+        try { tx.addTransactions(sel.map((r, n) => toTx(r, n))); }
+        catch (err) { toast.showToast("Não foi possível importar: " + esc((err && err.message) || "erro"), "error"); return; }
+        sh.close();
+        toast.showToast(`${sel.length} lançamentos importados.`, "success");
+        options.onChange();
+    });
+}
+function pickFile() {
+    const input = document.createElement("input");
+    input.type = "file"; input.accept = ".csv,.ofx,.txt,text/csv,application/x-ofx";
+    input.addEventListener("change", () => {
+        const f = input.files && input.files[0]; if (!f) return;
+        if (f.size > 5 * 1024 * 1024) { toast.showToast("Arquivo grande demais (máx. 5 MB).", "error"); return; }
+        const r = new FileReader();
+        r.onload = () => {
+            let text = String(r.result || "");
+            try {
+                if (/\uFFFD/.test(text)) { /* OFX antigos vêm em Latin-1 */ }
+                const parsed = parse.parseStatement(text, f.name);
+                openPreview(parsed, f.name);
+            } catch (err) { toast.showToast(esc((err && err.message) || "Arquivo não reconhecido."), "error"); }
+        };
+        r.onerror = () => toast.showToast("Não foi possível ler o arquivo.", "error");
+        r.readAsText(f, /\.ofx$/i.test(f.name) ? "ISO-8859-1" : "UTF-8");
+    });
+    input.click();
+}
+function initStatementImport(opts = {}) {
+    options = { ...options, ...opts };
+    document.querySelectorAll('[data-fc-tool="statement"]').forEach(b => b.addEventListener("click", pickFile));
+}
+
+},
 "modules/quickadd/ui.js":function(exports,require,module){"use strict";
 // FinControl 4.0 — lançamento rápido: valor, categoria e pronto (2 toques). Crédito/parcelas usam o formulário completo.
 Object.defineProperty(exports, "__esModule", { value: true });
