@@ -118,3 +118,15 @@ index.html (módulos app, backup, cards, goals, storage, transactions, ui, cards
 - Câmera real de celular (o teste usou imagem escolhida) e precisão do OCR em fotos reais de cupons amassados/escuros.
 - iOS/Safari e Android reais; ciclo de atualização do Service Worker e uso offline do OCR após o primeiro download.
 - Sem Node.js/Python disponível no ambiente: a validação foi feita no navegador, não por suíte automatizada.
+
+---
+# 3.7.0 — Visual "escuro premium" (resumo técnico)
+## Alterações
+- index.html: novo bloco CSS final "FinControl 3.7 — visual escuro premium" (fundo grafite quase preto, destaque verde-limão, roxo como cor secundária, números em Space Grotesk, barra de navegação flutuante no celular, listas e etiquetas mais limpas). Fonte Space Grotesk adicionada ao link do Google Fonts.
+- O tema claro mantém suas cores; recebe só a estrutura nova (barra flutuante, raios, tipografia dos números).
+- Versão 3.7.0 em sw.js, meta `fincontrol-build`, `APP_VERSION` e Ajustes.
+- Não alterados: JavaScript, regras financeiras, formato dos dados, IDs e classes do HTML.
+## Verificado (Playwright/Chromium, 390 px, dados de teste isolados, CDN bloqueada)
+- Início, Transações, Cartões, Análises, Metas e Mais nos temas escuro e claro: sem erros de JS, sem rolagem horizontal visível.
+## NÃO verificado
+- Gráficos (Chart.js não carregou no ambiente de teste), Android real, desktop, ciclo de atualização do Service Worker.

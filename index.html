@@ -1312,7 +1312,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="fincontrol-build" content="3.6.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"><style>/* ============================================================
+    <meta name="fincontrol-build" content="3.7.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -2391,6 +2391,158 @@ body.fc-sheet-open{overflow:hidden}
 @keyframes fcSheetIn{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.fc-sheet{animation:none}}
 [data-theme="light"] .fc-sheet-backdrop{background:rgba(15,23,42,.42)}
+/* ============================================================
+   FinControl 3.7 — visual "escuro premium"
+   Só apresentação: nenhuma regra financeira, ID ou dado muda aqui.
+   Tema escuro: grafite quase preto + verde-limão; tema claro mantém
+   suas cores e ganha só a estrutura nova (tipografia, raios, barra).
+   ============================================================ */
+:root{
+  --font-num:"Space Grotesk",Inter,system-ui,sans-serif;
+  --on-primary:#ffffff;
+  --radius:22px;
+  --radius-sm:14px;
+}
+:root:not([data-theme="light"]){
+  --ink-950:#07080C;
+  --ink-900:#0B0D12;
+  --ink-850:#0F1117;
+  --ink-800:#151821;
+  --ink-700:#1E222D;
+  --lime:#B6F36B;
+  --lime-soft:#D4FF9E;
+  --violet:#8B7CFF;
+  --violet-soft:#B3A9FF;
+
+  --primary:var(--lime);
+  --primary-hover:var(--lime-soft);
+  --primary-2:var(--lime);
+  --on-primary:#0B0D12;
+  --success:#7FE3A8;
+  --green:#7FE3A8;
+  --danger:#FF8A7A;
+  --warning:#FFB86B;
+  --yellow:#FFB86B;
+  --orange:#FFB86B;
+  --info:#7CE0FF;
+  --blue:#7CE0FF;
+  --blue-soft:#7CE0FF;
+
+  --background:var(--ink-950);
+  --surface:var(--ink-850);
+  --surface-raised:var(--ink-800);
+  --surface-muted:var(--ink-900);
+  --text-primary:#F2F3F7;
+  --text-secondary:#9097A6;
+  --border:#1E222D;
+  --border-strong:#2C3140;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset,0 18px 40px rgba(0,0,0,.45);
+  --shadow-hover:0 1px 0 rgba(255,255,255,.04) inset,0 22px 48px rgba(0,0,0,.55);
+  --hero:linear-gradient(155deg,#1A1E29 0%,#10121A 100%);
+  --hero-text:#F2F3F7;
+}
+:root:not([data-theme="light"]) body{
+  background:
+    radial-gradient(520px 420px at 100% -6%,rgba(182,243,107,.10),transparent 62%),
+    radial-gradient(520px 420px at -10% 110%,rgba(139,124,255,.08),transparent 62%),
+    var(--background);
+  background-attachment:fixed;
+}
+:root:not([data-theme="light"]) ::selection{background:rgba(182,243,107,.30)}
+
+/* ---------- números ---------- */
+.balance-value,.card p,.home-trio strong,.home-row-side b,
+#transaction-list li>div:last-child>span,
+.cm-amount,.cm-card-value,.gm-amounts,.gm-kpi b,.metric-value,.pl-amount{
+  font-family:var(--font-num);font-variant-numeric:tabular-nums;
+}
+
+/* ---------- cabeçalho ---------- */
+.app-header h1{font-family:var(--font-num);font-weight:600;letter-spacing:-.025em}
+.eyebrow{letter-spacing:.04em}
+#theme-toggle{border-radius:14px;min-width:44px;min-height:44px}
+
+/* ---------- cartões e superfícies ---------- */
+.card,.home-card,.form-section,.transactions,.chart-section,.goals-section,
+.backup-section,.monthly-report,.payment-summary-section{border-radius:var(--radius)}
+:root:not([data-theme="light"]) .card,
+:root:not([data-theme="light"]) .home-card{box-shadow:none}
+.home-card h2{font-size:15px;font-weight:600}
+.home-trio div{border:1px solid var(--border);border-radius:14px}
+
+/* ---------- saldo (hero) ---------- */
+:root:not([data-theme="light"]) .balance-card{
+  border:1px solid #262B38;
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+}
+:root:not([data-theme="light"]) .balance-card::before{
+  background:radial-gradient(circle,rgba(182,243,107,.16),transparent 62%);
+}
+:root:not([data-theme="light"]) .balance-card::after{
+  background:radial-gradient(circle,rgba(139,124,255,.12),transparent 62%);
+}
+:root:not([data-theme="light"]) .balance-label{color:#9097A6;letter-spacing:.06em}
+:root:not([data-theme="light"]) .balance-note{color:#8A91A0}
+.balance-value{font-weight:600!important;letter-spacing:-.03em!important;text-shadow:none}
+:root:not([data-theme="light"]) .balance-pill{background:var(--lime);border-color:var(--lime);color:#0B0D12}
+:root:not([data-theme="light"]) .primary-cta{background:var(--lime);color:#0B0D12}
+:root:not([data-theme="light"]) .primary-cta:hover{background:var(--lime-soft)}
+.primary-cta{border-radius:16px;min-height:52px}
+
+/* ---------- botões com fundo da cor principal ---------- */
+.cm-btn-primary,.gm-btn-primary,.cm-tab.is-on,.gm-tab.is-on,
+.transaction-method-tab.active,.filter-btn.active,#goal-form button,
+.fc-action-btn.primary,.profile-name-row button{color:var(--on-primary)!important}
+#submit-button,#financial-goal-submit-button{background:var(--primary);color:var(--on-primary);border-radius:16px}
+#submit-button:hover,#financial-goal-submit-button:hover{background:var(--primary-hover)}
+.transaction-method-tab,.filter-btn,.cm-tab,.gm-tab{border-radius:999px}
+:root:not([data-theme="light"]) .home-link{color:var(--lime)}
+
+/* ---------- formulários ---------- */
+input,select,textarea{border-radius:14px}
+:root:not([data-theme="light"]) input:focus-visible,
+:root:not([data-theme="light"]) select:focus-visible,
+:root:not([data-theme="light"]) textarea:focus-visible{box-shadow:0 0 0 4px rgba(182,243,107,.16)}
+
+/* ---------- lista de transações ---------- */
+#transaction-list li{border-radius:18px;padding:14px 16px}
+#transaction-list li.income-item,
+#transaction-list li.expense-item,
+#transaction-list li.warning-item{border-left:1px solid var(--border)!important}
+#transaction-list li.paid-item{opacity:1}
+#transaction-list li.paid-item strong{text-decoration:none}
+#transaction-list li.paid-item>div:first-child strong,
+#transaction-list li.paid-item>div:last-child>span{color:var(--text-secondary)}
+#transaction-list li>div:first-child strong{font-size:14px;font-weight:600}
+:root:not([data-theme="light"]) #transaction-list li.expense-item>div:last-child>span{color:var(--text-primary)}
+.paid-btn,.contribution-btn,.edit-btn,.delete-btn{border-radius:12px;min-height:36px}
+.edit-btn,.delete-btn{width:36px;height:36px}
+.pending-tag,.payment-tag,.invoice-tag,.installment-tag{font-size:10.5px}
+:root:not([data-theme="light"]) .payment-debito{color:var(--violet-soft);border-color:rgba(139,124,255,.32);background:rgba(139,124,255,.12)}
+:root:not([data-theme="light"]) .installment-tag{color:var(--violet-soft)}
+
+/* ---------- barra de navegação flutuante (celular) ---------- */
+@media (max-width:1023px){
+  .app-sidebar{
+    left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));
+    padding:6px;border:1px solid var(--border-strong);border-radius:24px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  :root:not([data-theme="light"]) .app-sidebar{background:rgba(18,20,27,.92)}
+  .nav-btn{border-radius:18px}
+  .nav-btn.active::before{display:none}
+  .app-main{padding-bottom:calc(var(--nav-h) + 40px + env(safe-area-inset-bottom))}
+}
+:root:not([data-theme="light"]) .nav-btn.active{color:var(--lime);background:rgba(182,243,107,.10)}
+
+/* ---------- barra lateral (computador) ---------- */
+@media (min-width:1024px){
+  :root:not([data-theme="light"]) .app-sidebar{background:var(--ink-900);border-right:1px solid var(--border)}
+  .nav-btn{border-radius:14px}
+}
+
+/* ---------- barras de progresso ---------- */
+.progress-fill,.cm-bar-flat>div,.pl-limit i{border-radius:999px}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2949,7 +3101,7 @@ body.fc-sheet-open{overflow:hidden}
 
                 <div class="settings-group">
                     <h3>Sobre</h3>
-                    <p>Versão do aplicativo <strong>3.6.0</strong>. Feito para funcionar offline e instalado como PWA.</p>
+                    <p>Versão do aplicativo <strong>3.7.0</strong>. Feito para funcionar offline e instalado como PWA.</p>
                     <p class="settings-version"><span>Dados salvos localmente</span><span>Sem sincronização</span></p>
                 </div>
             </section>
@@ -4788,7 +4940,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.6.0";
+exports.APP_VERSION = "3.7.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
