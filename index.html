@@ -1312,7 +1312,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="fincontrol-build" content="4.0.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
+    <meta name="fincontrol-build" content="4.0.0"><script>/* Nuvem (Supabase): cole aqui a Project URL e a chave anon public. Vazio = app 100% local. */window.FC_CLOUD={url:"",anonKey:""};</script><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -2703,6 +2703,8 @@ input,select,textarea{border-radius:14px}
 .fc-qa-save{width:100%;min-height:48px;font-size:16px;background:var(--primary);color:var(--on-primary,#06110a);border:0;font-weight:700;border-radius:14px}
 .fc-qa-more{width:100%;margin-top:8px;background:transparent;border:1px solid var(--border);color:var(--text-primary)}
 
+#fc-cloud-group[hidden],#share-backup-button[hidden],.fc-qa-group[hidden],.fc-qa-error[hidden]{display:none!important}
+.fc-cloud-row{display:flex;gap:8px}.fc-cloud-row input{flex:1 1 auto;min-width:0}.fc-cloud-row button{flex:0 0 auto;width:auto}
 .fc-st-note,.fc-st-sum{margin:0 0 10px;font-size:13px;color:var(--text-secondary)}
 .fc-st-card{display:grid;gap:6px;margin:0 0 10px;font-size:13px;color:var(--text-secondary)}
 .fc-st-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -3240,6 +3242,11 @@ input,select,textarea{border-radius:14px}
                     </div>
                 </div>
 
+                <div class="settings-group" id="fc-cloud-group" hidden>
+                    <h3>Conta e sincronização</h3>
+                    <div id="fc-cloud-root"></div>
+                </div>
+
                 <div class="settings-group">
                     <h3>Backup e restauração</h3>
                     <p>Exporte um arquivo JSON para guardar suas transações, cartões, faturas, metas e recorrências. Fotos de comprovantes e o nome de exibição não entram no arquivo.</p>
@@ -3387,6 +3394,7 @@ const receiptUi = require("./modules/receipt/ui.js");
 const safetyUi = require("./modules/safety/ui.js");
 const quickAdd = require("./modules/quickadd/ui.js");
 const statementUi = require("./modules/statement/ui.js");
+const cloud = require("./modules/cloud/sync.js");
 let editingId = null;
 const categories = {
     receita: [
@@ -3595,6 +3603,7 @@ safeInit("cartões", () => (0, ui_js_1.initCardsModule)({ onChange: renderApp })
 safeInit("metas", () => (0, ui_js_2.initGoalsModule)({ onChange: renderApp }));
 safeInit("recorrências", () => recurringUi.initRecurring({ onChange: renderApp, categories }));
 safeInit("comprovantes", () => receiptUi.initReceipt({ onApply: applyTransactionDraft }));
+safeInit("nuvem", () => { cloud.initCloud(); });
 safeInit("importação de extrato", () => statementUi.initStatementImport({ onChange: renderApp }));
 safeInit("proteção dos dados", () => safetyUi.initSafety({ go: section => { const b = document.querySelector(`.app-nav .nav-btn[data-section="${section}"]`); if (b) b.click(); else if (typeof activateSection === "function") activateSection(section); } }));
 safeInit("primeiro acesso", () => onboardingUi.initOnboarding({
@@ -4113,6 +4122,7 @@ function renderApp() {
     (0, ui_js_3.renderApp)();
     refreshCreditCardOptions();
     try { safetyUi.refreshSafety(); } catch (_) { }
+    try { cloud.notifyChange(); } catch (_) { }
 }
 function refreshCreditCardOptions() {
     if (paymentMethodSelect.value !== "credito") {
@@ -4172,6 +4182,8 @@ exports.buildBackup = buildBackup;
 exports.shareBackup = shareBackup;
 exports.lastBackupAt = lastBackupAt;
 exports.markBackupDone = markBackupDone;
+exports.restoreFromPayload = restoreFromPayload;
+exports.dataFingerprint = dataFingerprint;
 exports.LAST_BACKUP_KEY = "fincontrol_last_backup";
 exports.importBackup = importBackup;
 exports.parseBackup = parseBackup;
@@ -4307,6 +4319,23 @@ function buildBackup() {
     const fileName = `fincontrol-backup-${(0, dates_js_1.todayISO)()}.json`;
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     return { payload, fileName, blob, summary: describeCounts(counts), warnings, counts };
+}
+/** Impressão digital dos dados (sem a data de exportação): muda só quando algum dado muda. */
+function dataFingerprint(payload) {
+    const p = payload || buildBackup().payload;
+    const { _fincontrol, ...data } = p;
+    const txt = JSON.stringify(data);
+    let h = 2166136261;
+    for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return (h >>> 0).toString(16) + ":" + txt.length;
+}
+/** Restaura a partir de um objeto já carregado (nuvem). Mesmas validações e reversão do arquivo. */
+function restoreFromPayload(payload) {
+    const parsed = parseBackup(JSON.stringify(payload));
+    const updates = buildUpdates(parsed.values);
+    saveSafetySnapshot();
+    applyUpdates(updates);
+    return parsed.counts;
 }
 /** Envia o backup pelo "Compartilhar" do celular (Drive, WhatsApp, e-mail). Retorna null se o aparelho não suporta. */
 async function shareBackup() {
@@ -10144,6 +10173,148 @@ function openBatch() {
 }
 },
 
+"modules/cloud/sync.js":function(exports,require,module){"use strict";
+// FinControl 4.0 — conta e sincronização com Supabase (opcional).
+// Modelo: o aparelho continua sendo a fonte principal e funciona offline; com login, uma cópia completa
+// (o mesmo formato do backup) é enviada para a nuvem e pode ser baixada em outro aparelho.
+// Conflito: se nuvem e aparelho mudaram desde a última sincronização, a pessoa escolhe qual manter.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.initCloud = initCloud;
+exports.notifyChange = notifyChange;
+exports.isConfigured = isConfigured;
+const backup = require("../../backup.js");
+const toast = require("../../utils/toast.js");
+const modal = require("../../utils/modal.js");
+const format = require("../cards/format.js");
+const esc = format.esc;
+const TABLE = "fincontrol_snapshots";
+const STATE_KEY = "fincontrol_cloud_state"; // { lastSyncAt, lastFingerprint, remoteUpdatedAt }
+let client = null, user = null, busy = false, timer = null;
+function cfg() { const c = window.FC_CLOUD || {}; return { url: String(c.url || "").trim(), key: String(c.anonKey || "").trim() }; }
+function isConfigured() { const c = cfg(); return /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(c.url) && c.key.length > 20; }
+function readState() { try { return JSON.parse(localStorage.getItem(STATE_KEY) || "{}") || {}; } catch (_) { return {}; } }
+function writeState(patch) { try { localStorage.setItem(STATE_KEY, JSON.stringify({ ...readState(), ...patch })); } catch (_) { } }
+function loadLib() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve();
+    return new Promise((ok, fail) => {
+        const sc = document.createElement("script"); sc.src = "./vendor/supabase/supabase.js";
+        sc.onload = () => ok(); sc.onerror = () => fail(new Error("Não foi possível carregar o módulo da nuvem (sem internet?)."));
+        document.head.appendChild(sc);
+    });
+}
+function ago(iso) {
+    if (!iso) return "nunca";
+    const m = Math.round((Date.now() - Date.parse(iso)) / 60000);
+    if (m < 1) return "agora"; if (m < 60) return `há ${m} min`;
+    const h = Math.round(m / 60); if (h < 24) return `há ${h} h`;
+    return `há ${Math.round(h / 24)} dias`;
+}
+function render(msg = "") {
+    const root = document.getElementById("fc-cloud-root"); if (!root) return;
+    if (!user) {
+        root.innerHTML = `<p>Entre com seu e-mail para guardar uma cópia na nuvem e usar em outro celular. Sem senha: você recebe um link de acesso.</p>
+          <div class="name-row fc-cloud-row"><input id="fc-cloud-email" type="email" autocomplete="email" inputmode="email" placeholder="seu@email.com" aria-label="E-mail"><button type="button" data-cloud="login">Receber link</button></div>
+          <p class="fc-backup-status">${esc(msg)}</p>`;
+        return;
+    }
+    const st = readState();
+    root.innerHTML = `<p>Conectado como <b>${esc(user.email || "")}</b>.</p>
+      <p class="fc-backup-status">Última sincronização: ${esc(ago(st.lastSyncAt))}.${msg ? " " + esc(msg) : ""}</p>
+      <div class="settings-row"><button type="button" data-cloud="sync">Sincronizar agora</button><button type="button" data-cloud="logout">Sair</button></div>`;
+}
+async function fetchRemote() {
+    const { data, error } = await client.from(TABLE).select("data,updated_at").eq("user_id", user.id).maybeSingle();
+    if (error) throw error;
+    return data;
+}
+async function push() {
+    const b = backup.buildBackup();
+    const now = new Date().toISOString();
+    const { error } = await client.from(TABLE).upsert({ user_id: user.id, data: b.payload, updated_at: now, device: navigator.userAgent.slice(0, 120) });
+    if (error) throw error;
+    writeState({ lastSyncAt: now, lastFingerprint: backup.dataFingerprint(b.payload), remoteUpdatedAt: now });
+}
+function applyRemote(remote) {
+    backup.restoreFromPayload(remote.data);
+    writeState({ lastSyncAt: new Date().toISOString(), lastFingerprint: backup.dataFingerprint(remote.data), remoteUpdatedAt: remote.updated_at });
+    toast.showToast("Dados da nuvem carregados. Recarregando…", "success");
+    setTimeout(() => location.reload(), 600);
+}
+async function sync({ manual = false } = {}) {
+    if (!client || !user || busy) return;
+    if (!navigator.onLine) { if (manual) toast.showToast("Sem internet. Seus dados continuam salvos no aparelho.", "warning"); return; }
+    busy = true;
+    try {
+        const st = readState();
+        const remote = await fetchRemote();
+        const localFp = backup.dataFingerprint();
+        const localChanged = localFp !== st.lastFingerprint;
+        const remoteChanged = !!remote && remote.updated_at !== st.remoteUpdatedAt;
+        if (!remote) { await push(); if (manual) toast.showToast("Cópia enviada para a nuvem.", "success"); }
+        else if (remoteChanged && !localChanged) { applyRemote(remote); return; }
+        else if (localChanged && !remoteChanged) { await push(); if (manual) toast.showToast("Sincronizado.", "success"); }
+        else if (localChanged && remoteChanged) {
+            const remoteFp = backup.dataFingerprint(remote.data);
+            if (remoteFp === localFp) writeState({ lastFingerprint: localFp, remoteUpdatedAt: remote.updated_at, lastSyncAt: new Date().toISOString() });
+            else {
+                const keepCloud = await modal.showConfirmModal({
+                    title: "Dados diferentes",
+                    message: `Este aparelho e a nuvem (atualizada ${ago(remote.updated_at)}) têm dados diferentes. Qual você quer manter? O outro lado é substituído (uma cópia de segurança fica guardada no aparelho).`,
+                    confirmText: "Usar os da nuvem", cancelText: "Usar os deste aparelho", type: "info"
+                });
+                if (keepCloud) { applyRemote(remote); return; }
+                await push();
+            }
+        }
+        else if (manual) { writeState({ lastSyncAt: new Date().toISOString() }); toast.showToast("Tudo em dia.", "success"); }
+        render();
+    } catch (e) {
+        console.error("[FinControl] sincronização:", e);
+        if (manual) toast.showToast("Falha ao sincronizar: " + esc((e && e.message) || "erro"), "error");
+        render("Falha na última tentativa.");
+    } finally { busy = false; }
+}
+function notifyChange() {
+    if (!client || !user) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => { if (backup.dataFingerprint() !== readState().lastFingerprint) sync(); }, 4000);
+}
+async function onClick(e) {
+    const act = e.target && e.target.getAttribute && e.target.getAttribute("data-cloud"); if (!act) return;
+    if (act === "login") {
+        const email = (document.getElementById("fc-cloud-email") || {}).value || "";
+        if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) { render("Digite um e-mail válido."); return; }
+        e.target.disabled = true;
+        const { error } = await client.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo: location.origin + location.pathname } });
+        render(error ? "Não foi possível enviar: " + error.message : "Link enviado! Abra o e-mail neste aparelho e toque no link.");
+    }
+    if (act === "sync") sync({ manual: true });
+    if (act === "logout") { await client.auth.signOut(); user = null; writeState({ lastFingerprint: null, remoteUpdatedAt: null }); render("Você saiu. Os dados continuam neste aparelho."); }
+}
+async function initCloud() {
+    const group = document.getElementById("fc-cloud-group");
+    if (!isConfigured() || !group) return;
+    group.hidden = false;
+    const root = document.getElementById("fc-cloud-root");
+    root.addEventListener("click", onClick);
+    root.innerHTML = `<p class="fc-backup-status">Carregando…</p>`;
+    try {
+        await loadLib();
+        const c = cfg();
+        client = window.supabase.createClient(c.url, c.key, { auth: { persistSession: true, detectSessionInUrl: true, storageKey: "fincontrol_cloud_auth" } });
+        const { data } = await client.auth.getSession();
+        user = data && data.session ? data.session.user : null;
+        client.auth.onAuthStateChange((_ev, session) => { const was = user; user = session ? session.user : null; render(); if (user && !was) sync({ manual: true }); });
+        render();
+        if (user) sync();
+        window.addEventListener("online", () => sync());
+    } catch (e) {
+        console.error("[FinControl] nuvem:", e);
+        root.innerHTML = `<p class="fc-backup-status">${esc(e.message || "Nuvem indisponível agora.")} O app segue funcionando no aparelho.</p>`;
+    }
+}
+
+},
 "modules/statement/parse.js":function(exports,require,module){"use strict";
 // FinControl 4.0 — leitura de extratos (puro, sem DOM). Suporta CSV da conta e do cartão Nubank, OFX e CSV genérico.
 Object.defineProperty(exports, "__esModule", { value: true });
