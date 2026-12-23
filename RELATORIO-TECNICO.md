@@ -139,3 +139,10 @@ index.html (módulos app, backup, cards, goals, storage, transactions, ui, cards
 - "Vencida" e "Na fatura" são só rótulos calculados na tela (despesa não paga com data passada; compra no crédito não paga). Nada é gravado.
 ## Verificado (Playwright/Chromium, 390 px, temas escuro e claro)
 - Abrir formulário pelo Início, adicionar despesa, marcar como paga pela linha, editar (preenche e abre o formulário), excluir com confirmação; cabeçalhos de dia somem ao ordenar por valor; sem erros de JS.
+
+---
+# 3.8.0 — Início em estilo "painel" (referência: vídeo do app Finest, sem as cores dele)
+- Resumo do mês em 4 cards com faixa colorida e ícone: Receitas, Despesas, Já pago (despesas do mês marcadas como pagas), Resultado.
+- Contas a pagar: Total a pagar, Vencidas, Próximos 7 dias, Próximos 30 dias; rosca por categoria do que está em aberto (faturas = "Cartão de crédito"), feita em CSS (não depende do Chart.js); lista agrupada em Atrasadas / Vence hoje / Próximos 7 dias / Próximos 30 dias / Mais tarde (até 6 itens).
+- "Seus cofrinhos": até 3 metas não concluídas com valor guardado, alvo e barra de progresso (somente leitura, via goals.js + goals/engine.goalMetrics).
+- Tudo calculado na tela a partir dos dados existentes; nada é gravado. Verificado nos temas escuro e claro, sem erros de JS.

@@ -1312,7 +1312,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid 
 @media(max-width:520px){.transaction-method-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.transaction-method-tab{min-height:42px}}
 
 </style>
-    <meta name="fincontrol-build" content="3.7.1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
+    <meta name="fincontrol-build" content="3.8.0"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="FinControl"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/svg+xml" href="./icons/favicon.svg"><link rel="icon" type="image/png" sizes="96x96" href="./icons/icon-96.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"><style>/* ============================================================
    FinControl 3.1 — camada visual (navy + carteira colorida)
    Só apresentação: nenhuma regra financeira vive aqui.
    ============================================================ */
@@ -2664,6 +2664,66 @@ input,select,textarea{border-radius:14px}
 .tx-actions .paid-btn{flex:1.5 1 0!important;background:var(--primary)!important;border-color:var(--primary)!important;color:var(--on-primary)!important}
 .tx-actions .delete-btn{color:var(--danger)!important}
 .transactions{padding-bottom:6px}
+/* ---------- 3.8: estética "painel" (cards com faixa e ícone) ---------- */
+:root{--fx-green:#0f9d6a;--fx-red:#d9483b;--fx-violet:#6d4fe0;--fx-cyan:#0b8fb8;--fx-amber:#c77700}
+:root:not([data-theme="light"]){--fx-green:#7FE3A8;--fx-red:#FF8A7A;--fx-violet:#9D90FF;--fx-cyan:#7CE0FF;--fx-amber:#FFB86B}
+.fx-block .home-head{align-items:center}
+.fx-period{font-size:12px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--primary);color:var(--on-primary)}
+.fx-sub{margin:-4px 0 12px;font-size:12px;color:var(--text-secondary)}
+.fx-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.fx-kpi{
+  position:relative;min-width:0;display:flex;flex-direction:column;gap:6px;padding:14px 14px 13px;
+  border:1px solid var(--border);border-radius:18px;background:var(--surface-muted);overflow:hidden;
+}
+.fx-kpi::before{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--fx-c)}
+.fx-kpi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.fx-kpi-label{font-size:10.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--text-secondary);line-height:1.3}
+.fx-kpi-ico{
+  flex:none;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;color:var(--fx-c);
+  border:1px solid color-mix(in srgb,var(--fx-c) 40%,transparent);background:color-mix(in srgb,var(--fx-c) 10%,transparent);
+}
+.fx-kpi-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fx-kpi strong{font:600 clamp(16px,4.6vw,20px) var(--font-num);font-variant-numeric:tabular-nums;letter-spacing:-.01em;overflow-wrap:anywhere;color:var(--text-primary)}
+.fx-kpi strong.pos{color:var(--fx-green)}
+.fx-kpi strong.neg{color:var(--fx-red)}
+.fx-kpi small{font-size:11.5px;color:var(--text-secondary)}
+.fx-kpis-sm .fx-kpi strong{font-size:clamp(15px,4.2vw,18px)}
+.fx-h3{margin:18px 0 10px;font-size:13.5px;font-weight:600}
+.fx-donut-row{display:flex;align-items:center;gap:18px}
+.fx-donut{flex:none;width:132px;height:132px;border-radius:50%;display:grid;place-items:center}
+.fx-donut-hole{
+  width:96px;height:96px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;text-align:center;
+}
+.fx-donut-hole small{font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)}
+.fx-donut-hole b{font:600 13.5px var(--font-num);font-variant-numeric:tabular-nums}
+.fx-legend{list-style:none;margin:0;padding:0;flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.fx-legend li{display:flex;align-items:center;gap:8px;font-size:12.5px;min-width:0}
+.fx-dot{flex:none;width:9px;height:9px;border-radius:3px}
+.fx-leg-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text-secondary)}
+.fx-legend b{font:600 12.5px var(--font-num)}
+.fx-due-list{margin-top:6px}
+.fx-due-list .fx-group{
+  padding:14px 0 4px;border:0!important;font-size:11px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;color:var(--text-secondary);
+}
+.fx-goals{display:flex;flex-direction:column;gap:10px}
+.fx-goal{
+  position:relative;width:100%;display:flex;flex-direction:column;gap:8px;padding:16px 14px 13px;text-align:left;
+  border:1px solid var(--border);border-radius:18px;background:var(--surface-muted);color:var(--text-primary);
+  font:inherit;cursor:pointer;overflow:hidden;
+}
+.fx-goal::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--fx-c)}
+.fx-goal-name{font-size:14px;font-weight:600}
+.fx-goal-vals{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.fx-goal-vals b{font:600 18px var(--font-num);font-variant-numeric:tabular-nums}
+.fx-goal-vals small,.fx-goal-pct{font-size:11.5px;color:var(--text-secondary)}
+.fx-bar{display:block;height:6px;border-radius:999px;background:var(--border);overflow:hidden}
+.fx-bar i{display:block;height:100%;border-radius:999px;background:var(--fx-c)}
+@media (min-width:1024px){
+  .fx-kpis{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:360px){.fx-donut-row{flex-direction:column;align-items:stretch}.fx-donut{align-self:center}}
 </style>
 
 <link rel="manifest" href="./manifest.webmanifest">
@@ -2746,17 +2806,30 @@ input,select,textarea{border-radius:14px}
       <button type="button" class="fc-quick-btn" data-go="planning-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3z"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span>Planejar</button>
       <button type="button" class="fc-quick-btn" data-go="goals-section"><span class="fc-quick-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>Metas</button>
     </nav>
-    <section class="home-card" aria-labelledby="home-month-title">
-      <div class="home-head"><h2 id="home-month-title">Resumo do mês</h2></div>
-      <div class="home-trio">
-        <div><span>Receitas</span><strong id="home-income" class="pos">R$ 0,00</strong></div>
-        <div><span>Despesas</span><strong id="home-expense">R$ 0,00</strong></div>
-        <div><span>Resultado</span><strong id="home-result">R$ 0,00</strong></div>
+    <section class="home-card fx-block" aria-labelledby="home-month-title">
+      <div class="home-head"><h2 id="home-month-title">Resumo do mês</h2><span class="fx-period" id="home-period">Este mês</span></div>
+      <div class="fx-kpis">
+        <div class="fx-kpi" style="--fx-c:var(--fx-green)"><span class="fx-kpi-top"><span class="fx-kpi-label">Receitas</span><span class="fx-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span></span><strong id="home-income" class="pos">R$ 0,00</strong><small>Entradas no período</small></div>
+        <div class="fx-kpi" style="--fx-c:var(--fx-red)"><span class="fx-kpi-top"><span class="fx-kpi-label">Despesas</span><span class="fx-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></svg></span></span><strong id="home-expense">R$ 0,00</strong><small>Lançadas no mês</small></div>
+        <div class="fx-kpi" style="--fx-c:var(--fx-violet)"><span class="fx-kpi-top"><span class="fx-kpi-label">Já pago</span><span class="fx-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span></span><strong id="home-paid">R$ 0,00</strong><small>Já saiu do banco</small></div>
+        <div class="fx-kpi" style="--fx-c:var(--fx-cyan)"><span class="fx-kpi-top"><span class="fx-kpi-label">Resultado</span><span class="fx-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M16 13h.01"/><path d="M4 11h16"/></svg></span></span><strong id="home-result">R$ 0,00</strong><small>Receitas − despesas</small></div>
       </div>
     </section>
-    <section class="home-card" aria-labelledby="home-due-title">
-      <div class="home-head"><h2 id="home-due-title">Próximos vencimentos</h2><button type="button" class="home-link" data-go="planning-section">Ver planejamento</button></div>
-      <ul id="home-due-list" class="home-list"></ul>
+    <section class="home-card fx-block" aria-labelledby="home-due-title">
+      <div class="home-head"><h2 id="home-due-title">Contas a pagar</h2><button type="button" class="home-link" data-go="planning-section">Ver tudo</button></div>
+      <div class="fx-kpis fx-kpis-sm">
+        <div class="fx-kpi" style="--fx-c:var(--fx-amber)"><span class="fx-kpi-top"><span class="fx-kpi-label">Total a pagar</span><span class="fx-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span></span><strong id="home-due-total">R$ 0,00</strong></div>
+        <div class="fx-kpi" style="--fx-c:var(--fx-red)"><span class="fx-kpi-top"><span class="fx-kpi-label">Vencidas</span><span class="fx-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span></span><strong id="home-due-late">R$ 0,00</strong></div>
+        <div class="fx-kpi" style="--fx-c:var(--fx-violet)"><span class="fx-kpi-top"><span class="fx-kpi-label">Próximos 7 dias</span><span class="fx-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3z"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></span><strong id="home-due-7">R$ 0,00</strong></div>
+        <div class="fx-kpi" style="--fx-c:var(--fx-cyan)"><span class="fx-kpi-top"><span class="fx-kpi-label">Próximos 30 dias</span><span class="fx-kpi-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5h18v16H3z"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></span><strong id="home-due-30">R$ 0,00</strong></div>
+      </div>
+      <div id="home-due-chart" class="fx-donut-wrap"></div>
+      <ul id="home-due-list" class="home-list fx-due-list"></ul>
+    </section>
+    <section class="home-card fx-block" id="home-goals-card" aria-labelledby="home-goals-title" hidden>
+      <div class="home-head"><h2 id="home-goals-title">Seus cofrinhos</h2><button type="button" class="home-link" data-go="goals-section">Gerenciar</button></div>
+      <p class="fx-sub">Reservas e metas de poupança</p>
+      <div id="home-goals-list" class="fx-goals"></div>
     </section>
     <section class="home-card" aria-labelledby="home-recent-title">
       <div class="home-head"><h2 id="home-recent-title">Transações recentes</h2><button type="button" class="home-link" data-go="transactions-section">Ver todas</button></div>
@@ -3228,7 +3301,7 @@ input,select,textarea{border-radius:14px}
 
                 <div class="settings-group">
                     <h3>Sobre</h3>
-                    <p>Versão do aplicativo <strong>3.7.1</strong>. Feito para funcionar offline e instalado como PWA.</p>
+                    <p>Versão do aplicativo <strong>3.8.0</strong>. Feito para funcionar offline e instalado como PWA.</p>
                     <p class="settings-version"><span>Dados salvos localmente</span><span>Sem sincronização</span></p>
                 </div>
             </section>
@@ -5083,7 +5156,7 @@ exports.KEYS = {
     preMigrationBackup: "fincontrol_backup_pre_v3" // cópia bruta das chaves legadas, nunca apagada automaticamente
 };
 exports.LEGACY_KEYS = [exports.KEYS.transactions, exports.KEYS.cards, exports.KEYS.categoryGoals, exports.KEYS.savingsGoals, exports.KEYS.theme];
-exports.APP_VERSION = "3.7.1";
+exports.APP_VERSION = "3.8.0";
 
 },
 "goals.js":function(exports,require,module){"use strict";
@@ -10823,6 +10896,8 @@ const cards_js_1 = require("../../cards.js");
 const format_js_1 = require("../cards/format.js");
 const money_js_1 = require("../../core/money.js");
 const dates_js_1 = require("../../core/dates.js");
+const goals_js_1 = require("../../goals.js");
+const goals_engine = require("../goals/engine.js");
 const esc = format_js_1.esc, brl = money_js_1.formatBRL;
 let wired = false;
 const METHOD = { pix: "Pix", debito: "Débito", credito: "Crédito", dinheiro: "Dinheiro" };
@@ -10847,6 +10922,100 @@ function recentRow(t) {
       <span class="home-ico${income ? " is-in" : ""}" aria-hidden="true">${typeof window.__fcTxIcon === "function" ? window.__fcTxIcon(t) : ""}</span>
       <span class="home-row-main"><strong>${esc(t.description || "Sem descrição")}</strong><small>${meta}</small></span>
       <span class="home-row-side"><b class="${income ? "pos" : "neg"}">${income ? "+" : "−"} ${brl((0, money_js_1.toCents)(t.amount))}</b></span></button></li>`;
+}
+/* ===== 3.8: blocos do Início no estilo "painel" (somente leitura; nada é gravado) ===== */
+const FX_COLORS = ["var(--fx-violet)", "var(--fx-cyan)", "var(--fx-amber)", "var(--fx-green)", "var(--fx-red)", "var(--text-secondary)"];
+function addDaysISO(iso, n) {
+    const d = (0, dates_js_1.parseISODate)(iso);
+    return (0, dates_js_1.toISODate)(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n));
+}
+function renderDueBlock(p, today, set) {
+    const items = [...p.openBills.map(b => ({ ...b, kind: "bill", cents: b.amountCents })), ...p.openInvoices.map(i => ({ ...i, kind: "invoice", cents: i.openCents }))]
+        .sort((a, b) => (a.dueDate < b.dueDate ? -1 : a.dueDate > b.dueDate ? 1 : 0));
+    const d7 = addDaysISO(today, 7), d30 = addDaysISO(today, 30);
+    const sum = list => list.reduce((s, x) => s + x.cents, 0);
+    const late = items.filter(x => x.dueDate < today);
+    const in7 = items.filter(x => x.dueDate >= today && x.dueDate <= d7);
+    const in30 = items.filter(x => x.dueDate >= today && x.dueDate <= d30);
+    set("home-due-total", brl(sum(items)));
+    set("home-due-late", brl(sum(late)));
+    set("home-due-7", brl(sum(in7)));
+    set("home-due-30", brl(sum(in30)));
+    // rosca por categoria (faturas entram como "Cartão de crédito")
+    const chart = document.getElementById("home-due-chart");
+    if (chart) {
+        const total = sum(items);
+        if (!total) {
+            chart.innerHTML = "";
+        }
+        else {
+            const byCat = new Map();
+            for (const x of items) {
+                const k = x.kind === "invoice" ? "Cartão de crédito" : (x.category || "Outros");
+                byCat.set(k, (byCat.get(k) || 0) + x.cents);
+            }
+            let parts = [...byCat.entries()].sort((a, b) => b[1] - a[1]);
+            if (parts.length > 5) {
+                const rest = parts.slice(4).reduce((s, x) => s + x[1], 0);
+                parts = [...parts.slice(0, 4), ["Outras", rest]];
+            }
+            let acc = 0;
+            const stops = parts.map(([, v], i) => {
+                const a = acc / total * 360;
+                acc += v;
+                const b = acc / total * 360;
+                return `${FX_COLORS[i % FX_COLORS.length]} ${a.toFixed(2)}deg ${b.toFixed(2)}deg`;
+            }).join(",");
+            const legend = parts.map(([k, v], i) => `<li><span class="fx-dot" style="background:${FX_COLORS[i % FX_COLORS.length]}"></span><span class="fx-leg-name">${esc(k)}</span><b>${Math.round(v / total * 100)}%</b></li>`).join("");
+            chart.innerHTML = `<h3 class="fx-h3">Distribuição do que está em aberto</h3>
+              <div class="fx-donut-row">
+                <div class="fx-donut" style="background:conic-gradient(${stops})" role="img" aria-label="Total em aberto ${brl(total)}"><div class="fx-donut-hole"><small>Total</small><b>${brl(total)}</b></div></div>
+                <ul class="fx-legend">${legend}</ul>
+              </div>`;
+        }
+    }
+    // lista agrupada por prazo
+    const groups = [
+        ["Atrasadas", x => x.dueDate < today],
+        ["Vence hoje", x => x.dueDate === today],
+        ["Próximos 7 dias", x => x.dueDate > today && x.dueDate <= d7],
+        ["Próximos 30 dias", x => x.dueDate > d7 && x.dueDate <= d30],
+        ["Mais tarde", x => x.dueDate > d30]
+    ];
+    let shown = 0, html = "";
+    for (const [label, test] of groups) {
+        if (shown >= 6)
+            break;
+        const list = items.filter(test).slice(0, 6 - shown);
+        if (!list.length)
+            continue;
+        shown += list.length;
+        html += `<li class="fx-group">${label}</li>` + list.map(x => dueRow(x, today)).join("");
+    }
+    set("home-due-list", html || `<li class="home-empty">Nenhuma conta ou fatura pendente.</li>`);
+}
+function renderGoalsBlock(today) {
+    const card = document.getElementById("home-goals-card");
+    const box = document.getElementById("home-goals-list");
+    if (!card || !box)
+        return;
+    let views = [];
+    try {
+        views = goals_js_1.getSavingsGoals().filter(g => g.status !== "concluida")
+            .map(goal => ({ goal, m: goals_engine.goalMetrics(goal, goals_js_1.getGoalEntries(goal.id), today) }))
+            .slice(0, 3);
+    }
+    catch (error) {
+        console.error("[FinControl] cofrinhos no Início:", error);
+        views = [];
+    }
+    card.hidden = !views.length;
+    box.innerHTML = views.map(({ goal, m }, i) => `<button type="button" class="fx-goal" data-go="goals-section" style="--fx-c:${FX_COLORS[i % 4]}">
+        <span class="fx-goal-name">${esc(goal.name || "Meta")}</span>
+        <span class="fx-goal-vals"><b>${brl(m.accumulatedCents)}</b><small>de ${brl(m.targetCents || 0)}</small></span>
+        <span class="fx-bar"><i style="width:${Math.max(0, Math.min(100, m.progressPercent || 0))}%"></i></span>
+        <small class="fx-goal-pct">${Math.round(m.progressPercent || 0)}% do objetivo</small>
+      </button>`).join("");
 }
 function renderHome() {
     const root = document.getElementById("home-root");
@@ -10884,9 +11053,15 @@ function renderHome() {
         rs.className = result < 0 ? "neg" : "pos";
     // próximos vencimentos (até 3; vencidas primeiro, depois por data)
     const p = engine.planningFor({ txs, cards: (0, cards_js_1.getCards)(), today, month, reservedCents: 0 });
-    const due = [...p.openBills.map(b => ({ ...b, kind: "bill", cents: b.amountCents })), ...p.openInvoices.map(i => ({ ...i, kind: "invoice", cents: i.openCents }))]
-        .sort((a, b) => (a.dueDate < b.dueDate ? -1 : a.dueDate > b.dueDate ? 1 : 0)).slice(0, 3);
-    set("home-due-list", due.length ? due.map(x => dueRow(x, today)).join("") : `<li class="home-empty">Nenhuma conta ou fatura pendente.</li>`);
+    // 3.8: "já pago" = despesas do mês marcadas como pagas (mesma base de datas do resumo)
+    let paidOut = 0;
+    for (const t of txs) {
+        if (t.type === "despesa" && t.paid === true && t.date && t.date.startsWith(month))
+            paidOut += (0, money_js_1.toCents)(t.amount);
+    }
+    set("home-paid", brl(paidOut));
+    renderDueBlock(p, today, set);
+    renderGoalsBlock(today);
     const recent = txs.filter(t => t.date && t.date <= today && t.historicalOnly !== true)
         .map((t, i) => ({ t, i })).sort((a, b) => (a.t.date < b.t.date ? 1 : a.t.date > b.t.date ? -1 : b.i - a.i)).slice(0, 5).map(x => x.t);
     set("home-recent-list", recent.length ? recent.map(recentRow).join("") : `<li class="home-empty">Nenhuma transação ainda. Toque em “Nova transação”.</li>`);
